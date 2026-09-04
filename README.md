@@ -4,7 +4,7 @@
 
 - **GitHub**: https://github.com/playskang-svg/japantravelsite (private)
 - **배포 URL**: https://japantravel-site.playskang.workers.dev
-- **기존 사이트**: https://japantravel.adbles.com (ChatGPT Sites, 레거시)
+- **기존 사이트**: https://japantravel.adbles.com (ChatGPT Sites, 레거시) → **japan.noluga.com** 으로 이전
 
 ## 이 패키지의 기준
 
@@ -112,7 +112,7 @@ node --test skills/japantravelsite/scripts/check-public.test.mjs
 공개 페이지의 읽기 전용 HTML 검사 예시:
 
 ```bash
-node skills/japantravelsite/scripts/check-public.mjs --base https://japantravel.adbles.com --path /guide/japan-filial-trip-70s --fresh
+node skills/japantravelsite/scripts/check-public.mjs --base https://japan.noluga.com --path /guide/japan-filial-trip-70s --fresh
 ```
 
 이 검사는 브라우저 화면·Core Web Vitals·검색 색인을 증명하지 않습니다. `SOURCE-MANIFEST.json`은 내보낸 파일의 크기와 SHA-256을 기록하며, 이후 소스를 수정하면 원래 해시와 달라지는 것이 정상입니다.

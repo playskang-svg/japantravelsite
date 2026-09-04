@@ -54,7 +54,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const paceNotes = isEightiesGuide
     ? ['하루 한 장소', '숙소 한 곳 연박', '이동마다 앉을 곳 확인']
     : ['하루 핵심 두 곳 이하', '점심 뒤 60~90분 휴식', '숙소 한 곳 연박'];
-  const siteUrl = 'https://japantravel.adbles.com';
+  const siteUrl = 'https://japan.noluga.com';
   const canonicalUrl = `${siteUrl}/guide/${item.slug}`;
   const structuredData = {
     '@context': 'https://schema.org',

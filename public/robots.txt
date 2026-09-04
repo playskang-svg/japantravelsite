@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://japantravel.adbles.com/sitemap.xml
+Sitemap: https://japan.noluga.com/sitemap.xml
