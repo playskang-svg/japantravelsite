@@ -10,15 +10,6 @@ const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === 'seatbelt';
 
 const localBindingConfig = {
   main: 'vinext/server/fetch-handler',
-  compatibility_date: '2026-05-22',
-  compatibility_flags: ['nodejs_compat'],
-  d1_databases: [
-    {
-      binding: 'DB',
-      database_name: 'japantravel-db',
-      database_id: LOCAL_DEV_DATABASE_ID,
-    },
-  ],
 };
 
 export default defineConfig(async () => {
