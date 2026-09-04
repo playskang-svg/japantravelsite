@@ -1,11 +1,11 @@
 ---
-name: cloudflare-worker-publish
+name: publish
 description: Complete build, verification, custom domain setup, secret provisioning, and deployment workflow for Next.js / Vinext sites on Cloudflare Workers and D1. Use in any project deploying to Cloudflare Workers with custom domains, affiliate APIs, and automated verification.
 ---
 
-# 배포스킬 (Cloudflare Worker + D1 웹사이트 배포 가이드)
+# publish — Cloudflare Worker + D1 웹사이트 배포 가이드
 
-스킬 이름: `cloudflare-worker-publish` (한글 별칭: `배포스킬`) · 호출: `$cloudflare-worker-publish` 또는 `배포스킬 실행해줘`
+스킬 이름: `publish` · 호출: `$publish` 또는 `publish 실행해줘`
 
 이 스킬은 **Vinext / Next.js + Cloudflare Workers / D1** 스택 기반의 웹사이트를 다른 프로젝트나 새 도메인에서도 안전하고 일관되게 배포할 수 있도록 정리한 표준 워크플로우입니다.
 
