@@ -1,6 +1,10 @@
 # japantravelsite — 일본여행 준비의 모든 것
 
-GitHub 저장 및 로컬 개발을 위한 전체 소스 패키지입니다. 기존 일본여행 사이트의 콘텐츠·화면·제휴 API 코드를 포함하며, 새 서버로의 이전이나 자동 배포 설정을 완료한 패키지는 아닙니다.
+일본여행 준비의 모든 것 — Cloudflare Workers로 배포되는 풀스택 사이트입니다.
+
+- **GitHub**: https://github.com/playskang-svg/japantravelsite (private)
+- **배포 URL**: https://japantravel-site.playskang.workers.dev
+- **기존 사이트**: https://japantravel.adbles.com (ChatGPT Sites, 레거시)
 
 ## 이 패키지의 기준
 
@@ -17,8 +21,8 @@ GitHub 저장 및 로컬 개발을 위한 전체 소스 패키지입니다. 기�
 |---|---|
 | 화면 | React 19, TypeScript, Vinext의 Next 호환 App Router |
 | 스타일 | Tailwind CSS 4, 직접 작성한 CSS, Lucide, 공통 UI 컴포넌트 |
-| 서버 | Cloudflare Worker 호환 실행 환경 |
-| 기존 배포 | Sites, `.openai/hosting.json` |
+| 서버 | Cloudflare Workers (독립 배포) |
+| 배포 설정 | `wrangler.json` (D1 바인딩 포함) |
 | DB | Cloudflare D1, Drizzle SQLite 스키마 |
 | 콘텐츠 | `lib/*.ts`의 데이터 파일. 별도 DB CMS가 아님 |
 | 상품 API | 서버 측 쿠팡 검색·HMAC 서명·사진·캐시 |
@@ -74,34 +78,27 @@ npm run lint
 
 현재 호텔·입장권 링크 맵은 비어 있습니다. 다중 제휴 오퍼, CSV 관리자, 클릭·수익 리포트, 권한·감사로그 전체가 구현된 것은 아닙니다.
 
-## GitHub로 옮기기
+## 배포
 
-1. 새 저장소를 만든 후, 압축 안의 **japantravelsite 폴더 내용**을 저장소 루트로 사용합니다. `package.json`이 루트에 있어야 합니다.
-2. 웹 업로드에서 누락되기 쉬운 `.gitignore`, `.env.example`, `.openai/hosting.json`, 린트 설정 등 숨김 파일도 포함합니다. Git을 통한 업로드가 파일 보존에 편리합니다.
-3. `.env.local`, API 키, `node_modules`, `dist`, `.wrangler`, `.git` 사본은 올리지 않습니다.
-4. 이미지 재배포 권한과 계정 연결 정보의 공개 범위를 검토합니다. 이 패키지는 별도의 오픈소스 라이선스를 부여하지 않습니다.
-
-빈 GitHub 저장소 URL을 준비했다면 이 폴더에서 다음 순서를 사용할 수 있습니다. 마지막 URL은 실제 저장소 URL로 바꿉니다.
+Cloudflare Workers에 직접 배포합니다. ChatGPT Sites 의존성은 제거되었습니다.
 
 ```bash
-git init -b main
-git add .
-git status --short
-git commit -m "Import Japan travel site source"
-git remote add origin <GITHUB_REPOSITORY_URL>
-git push -u origin main
+npm run deploy   # vinext build && wrangler deploy
 ```
 
-이 패키지는 기존 `.git` 이력이나 인증 설정을 포함하지 않습니다. 기존 GitHub 저장소 위에 덮어쓰거나 force-push하지 마세요. 저장소 공개 여부·업로드·배포는 사용자가 별도로 결정합니다.
+배포 전 Cloudflare 인증이 필요합니다: `npx wrangler login`
 
-## 기존 운영 유지 / 새 서버 이전
+환경 변수는 Cloudflare 대시보드 또는 `wrangler secret put`으로 설정합니다:
+```bash
+npx wrangler secret put COUPANG_ACCESS_KEY
+npx wrangler secret put COUPANG_SECRET_KEY
+```
 
-**GitHub는 소스 저장소입니다. 이 파일을 올리는 것만으로 기존 사이트, DB, 도메인, 배포 대상이 바뀌지 않습니다.** CI/CD 자동 배포도 넣지 않았습니다.
+## 레거시 참고
 
-- 기존 사이트 유지: `.openai/hosting.json`의 프로젝트 연결을 보존합니다. 이 ID는 인증 비밀은 아니지만 기존 사이트를 가리키므로 임의로 새 프로젝트 생성에 재사용하지 않습니다. 배포에는 해당 Sites 권한과 별도 배포 절차가 필요합니다.
-- 다른 서버로 이전: 현재 코드는 `cloudflare:workers`, D1, Sites/Vite 플러그인과 Worker 출력에 의존합니다. 일반 Next.js/Vercel/Node 서버용으로 자동 변환된 것이 아닙니다. 목적 서버를 먼저 정하고 실행·DB·환경 변수를 별도 이관합니다.
-- 새 브랜드/도메인: `NEXT_PUBLIC_SITE_URL`만 변경해서 모든 canonical이 바뀌는 구조가 아닙니다. `app/`와 `public/robots.txt`, `public/sitemap.xml`의 현재 도메인 참조를 함께 확인합니다.
-- `public/`의 IndexNow 소유권 파일은 이미 웹에 공개된 확인 파일이며 로그인/API 비밀키가 아닙니다. 같은 사이트 보존용으로 포함했습니다. 다른 도메인·사이트에는 기존 소유권 설정을 그대로 재사용하지 않습니다.
+- `.openai/hosting.json`은 기존 ChatGPT Sites 연결 기록으로 보존합니다. 현재 배포에는 사용하지 않습니다.
+- `@openai/sites-vite-plugin`은 제거되었습니다. `vite.config.ts`는 `@cloudflare/vite-plugin`만 사용합니다.
+- 새 브랜드/도메인 전환 시 `NEXT_PUBLIC_SITE_URL`, `public/robots.txt`, `public/sitemap.xml`의 도메인 참조를 함께 확인합니다.
 - 새 배포와 DB 확인 전에 기존 서비스/DB를 삭제하거나 DNS를 전환하지 않습니다.
 
 ## 개발 스킬과 검사
