@@ -1,0 +1,518 @@
+import { priorityGuides } from '@/lib/priority-guides';
+import { seniorFilialGuides } from '@/lib/senior-filial-guides';
+import type { Guide, Source } from '@/lib/guide-types';
+
+export type { Guide, Source } from '@/lib/guide-types';
+
+export type Deal = {
+  title: string;
+  summary: string;
+  conditions: string;
+  status: '확인됨' | '비교 필요' | '기간 확인';
+  source: Source;
+};
+
+export type City = {
+  slug: string;
+  name: string;
+  localName: string;
+  accent: string;
+  label: string;
+  image: { src: string; alt: string; caption: string };
+  intro: string;
+  idealFor: string[];
+  stay: string;
+  airport: string;
+  areas: { name: string; fit: string; caution: string }[];
+  decisions: { title: string; answer: string }[];
+  landmarkSlugs: string[];
+  guideSlugs: string[];
+  hotels: HotelPick[];
+  tickets: TicketPick[];
+  deal?: Deal;
+  sources: Source[];
+};
+
+export type HotelPick = {
+  id: string;
+  name: string;
+  localName: string;
+  area: string;
+  fit: string;
+  decision: string;
+  caution: string;
+  official: Source;
+};
+
+export type TicketPick = {
+  id: string;
+  name: string;
+  category: string;
+  fit: string;
+  decision: string;
+  caution: string;
+  official: Source;
+};
+
+export type Landmark = {
+  slug: string;
+  citySlug: string;
+  name: string;
+  localName: string;
+  category: string;
+  summary: string;
+  fit: string;
+  skip: string;
+  access: string;
+  hours: string;
+  duration: string;
+  booking: string;
+  facility: string[];
+  rules: string[];
+  deal: Deal;
+  official: Source;
+};
+
+export const cities: City[] = [
+  {
+    slug: 'tokyo',
+    name: '도쿄',
+    localName: '東京',
+    accent: '#c94d38',
+    label: '처음 가도 선택지가 많은 도시',
+    image: {
+      src: '/images/cities/tokyo-editorial.jpg',
+      alt: '푸른 저녁 하늘 아래 철도와 도로가 교차하는 도쿄 도심 풍경',
+      caption: '도쿄의 복합적인 철도·도심 동선을 보여주는 편집 이미지',
+    },
+    intro: '지역별 성격이 뚜렷해 숙소 위치와 하루 동선을 먼저 결정하면 이동 낭비가 크게 줄어드는 도시입니다.',
+    idealFor: ['첫 일본여행', '쇼핑과 전시', '야경과 랜드마크', '대중교통 중심'],
+    stay: '핵심 지역만 보면 3박4일, 근교를 더하면 4박5일 이상이 편합니다.',
+    airport: '나리타·하네다 중 공항과 숙소 지역 조합에 따라 이동 방식이 달라집니다.',
+    areas: [
+      { name: '신주쿠', fit: '서쪽·근교 이동과 늦은 저녁 일정', caution: '큰 역 안에서 환승 동선이 길 수 있음' },
+      { name: '우에노', fit: '나리타 이동과 박물관·아사쿠사 동선', caution: '서쪽 지역 일정이 많으면 왕복 이동 증가' },
+      { name: '시부야', fit: '쇼핑·야경·젊은 분위기', caution: '숙박비와 혼잡을 함께 비교' },
+    ],
+    decisions: [
+      { title: '숙소부터 고르기', answer: '가장 자주 갈 지역보다 공항 도착 시각과 마지막 일정의 이동을 함께 봅니다.' },
+      { title: '전망대 예약', answer: '일몰 시간대는 빨리 차므로 날짜보다 입장 시간 선택이 핵심입니다.' },
+      { title: '교통패스 판단', answer: '정액권 가격보다 실제 이동 구간과 민영·JR 노선 포함 여부를 먼저 확인합니다.' },
+    ],
+    landmarkSlugs: ['shibuya-sky'],
+    guideSlugs: ['shibuya-sky-official-vs-klook', 'tokyo-first-trip-neighborhood'],
+    hotels: [
+      {
+        id: 'hotel-gracery-shinjuku',
+        name: '호텔 그레이서리 신주쿠',
+        localName: 'Hotel Gracery Shinjuku',
+        area: '신주쿠·가부키초',
+        fit: '신주쿠를 밤 일정의 중심으로 두고 JR 신주쿠역 동쪽과 세이부신주쿠역을 자주 이용하는 여행자',
+        decision: '공식 안내 기준 JR 신주쿠역 동쪽 출구에서 도보 약 5분입니다. 공항버스는 호텔 앞이 아니라 인근 도큐 가부키초 타워 정류장을 함께 확인합니다.',
+        caution: '신주쿠역은 출구가 많습니다. 예약 전 동쪽 출구에서 호텔 입구까지의 실제 보행 경로와 늦은 밤 귀가 동선을 지도에서 확인하세요.',
+        official: { label: '호텔 그레이서리 신주쿠 공식 교통안내', url: 'https://gracery.com/shinjuku/access/', checkedAt: '2026-09-01' },
+      },
+      {
+        id: 'shibuya-excel-hotel-tokyu',
+        name: '시부야 엑셀 호텔 도큐',
+        localName: 'Shibuya Excel Hotel Tokyu',
+        area: '시부야 마크시티',
+        fit: '시부야 야간 일정과 게이오 이노카시라선·JR·도쿄메트로 환승을 한곳에서 해결하고 싶은 여행자',
+        decision: '시부야역 노선별 출구가 다르므로 자신이 이용할 노선의 공식 동선을 확인합니다. JR 중앙개찰구에서는 공식 안내 기준 도보 약 3분입니다.',
+        caution: '“역 직결”만 보고 예약하지 말고 객실까지 이동하는 층과 엘리베이터, 공항버스의 운행일·예약 조건을 출발 전에 확인하세요.',
+        official: { label: '시부야 엑셀 호텔 도큐 공식 교통안내', url: 'https://www.tokyuhotels.co.jp/en/shibuya-e/access/index.html', checkedAt: '2026-09-01' },
+      },
+    ],
+    tickets: [
+      {
+        id: 'shibuya-sky-ticket',
+        name: 'SHIBUYA SKY 입장권',
+        category: '지정시간 전망대',
+        fit: '시부야 일정과 일몰·야경을 한 번에 묶으려는 여행자',
+        decision: '날짜보다 입장시간이 핵심입니다. 공식 웹 티켓과 세시간전 제휴 판매처의 같은 날짜·연령·시간대·취소 조건을 맞춰 비교합니다.',
+        caution: '옥상 구역은 날씨에 따라 운영이 달라질 수 있고, 지정 입장시간 지각 규정을 결제 전에 확인해야 합니다.',
+        official: { label: 'SHIBUYA SKY 공식 티켓', url: 'https://shibuya-scramble-square.com/sky/ticket/', checkedAt: '2026-09-01' },
+      },
+      {
+        id: 'tokyo-skytree-combo-ticket',
+        name: '도쿄 스카이트리 천망데크·천망회랑 세트권',
+        category: '전망대 세트권',
+        fit: '아사쿠사·오시아게 일정에 350m 천망데크와 450m 천망회랑을 모두 넣으려는 여행자',
+        decision: '천망데크 단독권과 천망데크·천망회랑 세트권을 구분합니다. 웹 예매와 현장 발권의 수수료·입장시간을 같은 조건으로 비교하세요.',
+        caution: '상부 천망회랑만 단독으로 입장할 수 있는 상품으로 오해하지 말고, 연령 구분과 날짜별 요금을 결제 화면에서 다시 확인하세요.',
+        official: { label: '도쿄 스카이트리 공식 티켓', url: 'https://www.tokyo-skytree.jp/ticket/', checkedAt: '2026-09-01' },
+      },
+      {
+        id: 'teamlab-planets-entrance-pass',
+        name: 'teamLab Planets TOKYO 엔트런스 패스',
+        category: '시간지정 미술관',
+        fit: '도요스 시장·오다이바 방면과 몰입형 전시를 묶으려는 여행자',
+        decision: '일반 엔트런스 패스와 프리미엄 패스를 구분하고, 방문 날짜의 입장시간과 연령별 표를 확인합니다.',
+        caution: '물에 들어가는 작품이 있으므로 현장 복장 안내와 입장시간 변경 가능 횟수·마감시각을 공식 판매처에서 확인하세요.',
+        official: { label: 'teamLab Planets 공식 티켓 스토어', url: 'https://teamlabplanets.dmm.com/', checkedAt: '2026-09-01' },
+      },
+    ],
+    sources: [
+      { label: 'GO TOKYO 도쿄 공식 관광정보', url: 'https://www.gotokyo.org/kr/', checkedAt: '2026-09-01' },
+    ],
+  },
+  {
+    slug: 'osaka',
+    name: '오사카',
+    localName: '大阪',
+    accent: '#d6882f',
+    label: '공항·테마파크·교토 이동의 중심',
+    image: {
+      src: '/images/cities/osaka-editorial.jpg',
+      alt: '이른 저녁 불빛이 수면에 반사되는 오사카 도심 운하 풍경',
+      caption: '오사카 도심의 야간 보행과 수변 분위기를 보여주는 편집 이미지',
+    },
+    intro: '난바와 우메다의 역할이 달라 숙소 위치를 잘 고르면 간사이공항과 교토·USJ 이동을 함께 줄일 수 있습니다.',
+    idealFor: ['첫 간사이 여행', 'USJ', '교토와 묶는 일정', '먹거리'],
+    stay: '오사카 중심 2박3일, 교토·고베를 묶으면 4박5일 이상이 안정적입니다.',
+    airport: '간사이공항에서 난바는 난카이, 우메다·신오사카는 JR·버스 등 숙소 위치에 맞춰 고릅니다.',
+    areas: [
+      { name: '난바', fit: '간사이공항·도톤보리·남부 일정', caution: '교토·신오사카 이동은 환승 비교 필요' },
+      { name: '우메다', fit: '교토·고베·신칸센 연계', caution: '역과 지하상가가 넓어 출구 확인 필요' },
+      { name: '혼마치', fit: '난바와 우메다 사이의 균형', caution: '늦은 밤 관광 중심지 분위기는 약함' },
+    ],
+    decisions: [
+      { title: '밤 11시 공항 도착', answer: '항공편 도착만 보지 말고 입국·수하물 시간을 더해 공식 막차와 심야 대안을 확인합니다.' },
+      { title: 'USJ 익스프레스 패스', answer: '입장권과 별도이며, 반드시 탈 시설과 지정 시간 충돌 여부로 판단합니다.' },
+      { title: '오사카 패스', answer: '무료입장 개수보다 실제 하루 동선에 포함되는 시설만 합산합니다.' },
+    ],
+    landmarkSlugs: ['usj'],
+    guideSlugs: ['osaka-namba-vs-umeda-hotel', 'usj-studio-pass-vs-express', 'kix-late-arrival', 'usj-battery-day'],
+    hotels: [
+      {
+        id: 'hotel-monterey-grasmere-osaka',
+        name: '호텔 몬토레 그라스미어 오사카',
+        localName: 'Hotel Monterey Grasmere Osaka',
+        area: 'JR 난바·OCAT',
+        fit: 'JR 난바와 공항 리무진버스 OCAT를 이용하고 도톤보리까지 도보 이동을 고려하는 여행자',
+        decision: 'JR 난바역과 연결되고 OCAT가 인접합니다. 난카이 난바역 이용이 중심이라면 공식 안내의 실제 도보거리를 따로 비교하세요.',
+        caution: '“난바역”은 JR·난카이·오사카메트로·긴테쓰가 서로 다른 위치입니다. 본인이 탈 공항 노선과 호텔 연결 출구를 맞춰야 합니다.',
+        official: { label: '호텔 몬토레 그라스미어 오사카 공식 교통안내', url: 'https://www.hotelmonterey.co.jp/grasmere_osaka/access/', checkedAt: '2026-09-01' },
+      },
+      {
+        id: 'hotel-hankyu-respire-osaka',
+        name: '호텔 한큐 레스파이어 오사카',
+        localName: 'Hotel Hankyu RESPIRE OSAKA',
+        area: '오사카역·우메다',
+        fit: '교토·고베·신오사카 이동이 많고 JR 오사카역을 일정의 중심으로 두는 여행자',
+        decision: '공식 안내 기준 JR 오사카역 연결교 출구에서 약 3분이며 LINKS UMEDA 위에 있습니다. 이용 열차의 개찰구에서 호텔까지의 층 이동을 확인하세요.',
+        caution: '오사카역·우메다역 지하공간이 넓습니다. 공항버스 정류장과 호텔 로비가 같은 위치라고 가정하지 말고 도착 정류장을 확인하세요.',
+        official: { label: '호텔 한큐 레스파이어 오사카 공식 교통안내', url: 'https://www.hankyu-hotel.com/en/hotel/respire/osaka/access', checkedAt: '2026-09-01' },
+      },
+      {
+        id: 'park-front-hotel-usj',
+        name: '더 파크 프론트 호텔 앳 유니버설 스튜디오 재팬',
+        localName: 'The Park Front Hotel at Universal Studios Japan',
+        area: '유니버설시티',
+        fit: 'USJ 개장 전 도착과 폐장 후 귀가를 최우선으로 하고 하루를 테마파크에 집중하는 가족·커플 여행자',
+        decision: 'USJ 공식 호텔이며 유니버설시티역과 파크 입구 사이 동선을 확인하기 쉽습니다. 오사카 시내 관광일의 왕복시간도 함께 계산하세요.',
+        caution: 'USJ에 가까운 대신 난바·우메다 중심 일정에는 이동이 추가됩니다. 객실 정원, 아동 조식·침구, 입장권 포함 여부는 객실 상품별로 다릅니다.',
+        official: { label: '더 파크 프론트 호텔 공식 사이트', url: 'https://en.parkfront-hotel.com/', checkedAt: '2026-09-01' },
+      },
+    ],
+    tickets: [
+      {
+        id: 'usj-one-day-studio-pass',
+        name: '유니버설 스튜디오 재팬 1 Day Studio Pass',
+        category: '파크 입장권',
+        fit: 'USJ 입장 자체가 필요한 모든 방문자',
+        decision: '입장권인 Studio Pass와 대기시간을 줄이는 Universal Express Pass는 서로 다른 상품입니다. 날짜·연령·입장권 포함 여부를 확인합니다.',
+        caution: '익스프레스 패스만 구매해 입장할 수 있다고 오해하지 마세요. 파크 입장권이 별도로 필요한 상품인지 결제 화면에서 확인해야 합니다.',
+        official: { label: 'USJ 공식 티켓 안내', url: 'https://www.usj.co.jp/web/en/us/tickets', checkedAt: '2026-09-01' },
+      },
+      {
+        id: 'usj-universal-express-pass',
+        name: '유니버설 익스프레스 패스',
+        category: '대기시간 단축권',
+        fit: '반드시 탈 인기 시설이 있고 지정시간에 맞춰 하루 동선을 짤 수 있는 여행자',
+        decision: 'Express Pass 4·7 등 숫자만 보지 말고 포함 어트랙션과 지정시간을 비교합니다. 같은 이름이라도 날짜별 구성이 달라질 수 있습니다.',
+        caution: '입장권 별도, 지정시간 지각, 운휴 시 처리, 취소 가능 여부를 모두 확인한 뒤 구매하세요.',
+        official: { label: 'USJ 공식 익스프레스 패스', url: 'https://www.usj.co.jp/web/en/us/tickets/express-pass', checkedAt: '2026-09-01' },
+      },
+      {
+        id: 'osaka-amazing-pass',
+        name: '오사카 어메이징 패스 1일권·2일권',
+        category: '교통·관광지 패스',
+        fit: '오사카성·전망대·크루즈 등 참여 시설을 하루에 여러 곳 이용하고 지정 노선 교통을 함께 탈 여행자',
+        decision: '가고 싶은 참여 시설만 골라 일반 입장료와 실제 교통비를 합산한 뒤 1일권·2일권 가격과 비교합니다.',
+        caution: '일부 시설은 시간 제한·사전예약·휴관일이 있고, 이용하지 못해도 환불되지 않을 수 있습니다. 참여 시설 목록을 여행 날짜에 다시 확인하세요.',
+        official: { label: '오사카 어메이징 패스 공식 사이트', url: 'https://osaka-amazing-pass.com/en/', checkedAt: '2026-09-01' },
+      },
+    ],
+    sources: [
+      { label: 'OSAKA-INFO 오사카 공식 관광정보', url: 'https://osaka-info.jp/ko/', checkedAt: '2026-09-01' },
+      { label: '간사이공항 공식 교통안내', url: 'https://www.kansai-airport.or.jp/en/access/train', checkedAt: '2026-09-01' },
+    ],
+  },
+  {
+    slug: 'fukuoka',
+    name: '후쿠오카',
+    localName: '福岡',
+    accent: '#4d6750',
+    label: '짧은 일정과 부모님 여행에 쉬운 도시',
+    image: {
+      src: '/images/cities/fukuoka-editorial.jpg',
+      alt: '맑은 오후 바다와 산책로가 이어지는 후쿠오카 해안 도심 풍경',
+      caption: '후쿠오카의 여유로운 해안 동선을 보여주는 편집 이미지',
+    },
+    intro: '공항과 도심이 가깝고 핵심 지역이 모여 있어 2박3일에도 무리 없이 계획하기 좋습니다.',
+    idealFor: ['2박3일', '부모님 동반', '첫 자유여행', '맛집과 근교'],
+    stay: '도심만 보면 2박3일, 다자이후·유후인 등을 더하면 3박4일이 편합니다.',
+    airport: '지하철을 쓰기 쉬우나 숙소가 텐진 남부라면 역에서 걷는 거리까지 확인합니다.',
+    areas: [
+      { name: '하카타', fit: '공항·신칸센·근교 이동', caution: '텐진 중심 일정은 지하철 이동이 추가됨' },
+      { name: '텐진', fit: '쇼핑·저녁·버스 이동', caution: '숙소별 지하철 출구와 도보 거리 차이' },
+      { name: '나카스', fit: '야간 식사와 강변 산책', caution: '가족 여행은 밤 소음 후기 확인' },
+    ],
+    decisions: [
+      { title: '하카타 vs 텐진', answer: '부모님 동반이면 역 이름보다 실제 출구부터 호텔까지의 평지·횡단보도·도보시간을 봅니다.' },
+      { title: '시티패스', answer: '하루 이동 구간과 다자이후 포함 여부, 단기체류 외국인 자격을 함께 확인합니다.' },
+      { title: 'eSIM 데이터', answer: '지도·번역 중심인지 영상까지 보는지로 하루 사용량을 먼저 나눕니다.' },
+    ],
+    landmarkSlugs: ['dazaifu'],
+    guideSlugs: ['fukuoka-hakata-vs-tenjin-hotel', 'fukuoka-parents-esim'],
+    hotels: [
+      {
+        id: 'jr-kyushu-hotel-blossom-hakata-chuo',
+        name: 'JR 큐슈 호텔 블라섬 하카타 센트럴',
+        localName: 'JR Kyushu Hotel Blossom Hakata Chuo',
+        area: '하카타역 하카타구치',
+        fit: '공항·신칸센·고속버스를 이용하고 하카타역을 이동의 기준으로 삼는 여행자',
+        decision: '공식 안내 기준 하카타역 하카타구치에서 도보 약 2분입니다. 이름이 비슷한 블라섬 후쿠오카는 반대편 치쿠시구치에 있으니 지점을 구분하세요.',
+        caution: '예약 확인서의 영문 호텔명과 출구를 함께 저장하세요. 렌터카 이용자는 호텔 내 주차장이 아닌 제휴 주차장 조건을 확인해야 합니다.',
+        official: { label: 'JR 큐슈 호텔 블라섬 하카타 센트럴 공식 교통안내', url: 'https://www.jrk-hotels.co.jp/en/Hakatachuo/access/', checkedAt: '2026-09-01' },
+      },
+      {
+        id: 'the-blossom-hakata-premier',
+        name: '더 블라섬 하카타 프리미어',
+        localName: 'THE BLOSSOM HAKATA Premier',
+        area: '하카타역·구시다신사마에',
+        fit: '하카타역과 캐널시티·구시다신사 방면을 함께 걷고 싶은 여행자',
+        decision: '공식 안내 기준 JR 하카타역에서는 도보 약 7분, 지하철 구시다신사마에역 5번 출구에서는 약 2분입니다. 일정의 주 이동수단으로 판단하세요.',
+        caution: '하카타역 바로 앞 숙소로 생각하면 짐이 있을 때 체감거리가 달라질 수 있습니다. 엘리베이터 출구와 체크인 동선을 확인하세요.',
+        official: { label: '더 블라섬 하카타 프리미어 공식 교통안내', url: 'https://www.jrk-hotels.co.jp/Hakata_premier/en/access/', checkedAt: '2026-09-01' },
+      },
+      {
+        id: 'hotel-monterey-fukuoka',
+        name: '호텔 몬토레 후쿠오카',
+        localName: 'Hotel Monterey Fukuoka',
+        area: '와타나베도리·텐진 남부',
+        fit: '텐진 쇼핑과 야쿠인 식당가를 함께 보고 지하철 나나쿠마선을 이용하려는 여행자',
+        decision: '공식 안내 기준 와타나베도리역 2번 출구에서 도보 약 2분입니다. 텐진역이 아니라 와타나베도리역을 기준으로 동선을 계산하세요.',
+        caution: '공항선에서 바로 연결되는 숙소로 오해하지 말고 하카타역 환승을 포함해 계산하세요. 텐진 중심까지의 실제 도보거리도 확인합니다.',
+        official: { label: '호텔 몬토레 후쿠오카 공식 교통안내', url: 'https://www.hotelmonterey.co.jp/fukuoka/access/', checkedAt: '2026-09-01' },
+      },
+    ],
+    tickets: [
+      {
+        id: 'fukuoka-tourist-city-pass',
+        name: 'FUKUOKA TOURIST CITY PASS',
+        category: '외국인 관광객 교통패스',
+        fit: '하루 동안 버스·지하철·전철·페리를 여러 번 이용하고 참여 시설 혜택을 함께 쓸 단기체류 여행자',
+        decision: '후쿠오카 시내형과 다자이후 포함형을 구분하고, 실제 이동 구간과 일반 운임을 합산해 비교합니다.',
+        caution: '단기체류 외국인 자격과 여권·앱 제시 조건, 제외 노선을 구매 전에 확인하세요.',
+        official: { label: '후쿠오카시 공식 관광패스', url: 'https://www.gofukuoka.jp/citypass.html', checkedAt: '2026-09-01' },
+      },
+      {
+        id: 'fukuoka-tower-observation-ticket',
+        name: '후쿠오카 타워 전망 입장권',
+        category: '전망대 입장권',
+        fit: '모모치 해변·후쿠오카시박물관·PayPay 돔 방면 일정에 전망대를 더하려는 여행자',
+        decision: '일반권·아동권·할인 대상과 온라인 사전권을 같은 날짜 조건으로 비교합니다. 돔 행사일에는 교통과 주차 혼잡도 함께 봅니다.',
+        caution: '운영시간·최종 입장·휴관일은 바뀔 수 있습니다. 제휴권을 살 때 연령 기준과 사용기한을 확인하세요.',
+        official: { label: '후쿠오카 타워 공식 요금·운영시간', url: 'https://www.fukuokatower.co.jp/charge/', checkedAt: '2026-09-01' },
+      },
+      {
+        id: 'marine-world-uminonakamichi-ticket',
+        name: '마린월드 우미노나카미치 입장권',
+        category: '수족관 입장권',
+        fit: '아이 동반 가족이 우미노나카미치 해변공원 방면에 반나절 이상 배정할 때',
+        decision: '일반 입장권과 디지털 티켓·세트권을 구분하고, 하카타·텐진에서 왕복 교통시간까지 일정에 포함합니다.',
+        caution: '계절별 운영시간과 쇼 시간, 휴관일이 달라질 수 있습니다. 입장권 이름뿐 아니라 사용 날짜와 교환 여부를 확인하세요.',
+        official: { label: '마린월드 우미노나카미치 공식 안내', url: 'https://marine-world.jp/for-foreigners/en/', checkedAt: '2026-09-01' },
+      },
+    ],
+    deal: {
+      title: 'FUKUOKA TOURIST CITY PASS',
+      summary: '버스·지하철·전철·페리의 하루 이동을 묶고 일부 관광시설 혜택을 제공하는 공식 패스입니다.',
+      conditions: '일본에 단기체류하는 해외 관광객 대상. 여권 제시 또는 지원 앱 조건을 결제 전 확인하세요.',
+      status: '확인됨',
+      source: { label: '후쿠오카시 공식 패스 안내', url: 'https://www.gofukuoka.jp/citypass.html', checkedAt: '2026-09-01' },
+    },
+    sources: [
+      { label: 'FUKUOKA CITY 공식 관광가이드', url: 'https://www.gofukuoka.jp/', checkedAt: '2026-09-01' },
+    ],
+  },
+];
+
+export const landmarks: Landmark[] = [
+  {
+    slug: 'shibuya-sky',
+    citySlug: 'tokyo',
+    name: '시부야 스카이',
+    localName: 'SHIBUYA SKY',
+    category: '전망대',
+    summary: '시부야역과 바로 연결되는 전망 시설. 시간대별 요금과 야외 옥상 운영 여부를 함께 봐야 합니다.',
+    fit: '도쿄 야경을 한 번만 볼 여행자, 시부야 일정과 묶으려는 여행자',
+    skip: '높은 곳을 선호하지 않거나 날씨 변수 없이 실내 전망만 원하는 경우',
+    access: '시부야 스크램블 스퀘어 14층 입구. 시부야역 B6 출구와 연결됩니다.',
+    hours: '공식 페이지 기준 10:00~22:30, 최종 입장 21:20. 당일 변경을 다시 확인하세요.',
+    duration: '입장·관람·사진 촬영을 합쳐 약 1~2시간을 잡고 다음 예약과 간격을 둡니다.',
+    booking: '공식 웹 티켓은 2주 앞 날짜까지 판매하며 지정 입장시간에 늦으면 입장이 제한될 수 있습니다.',
+    facility: ['옥상 반입 제한 물품 보관 필요', '큰 짐은 주변 보관함 이용 권장', '실내 전망 구역 있음'],
+    rules: ['옥상은 날씨에 따라 예고 없이 닫힐 수 있음', '음식물 반입 제한', '상업 촬영 제한'],
+    deal: {
+      title: '공식 웹 예매와 현장 구매 비교',
+      summary: '현재 공식 웹 성인권은 시간대별로 현장 성인권보다 300엔 낮게 안내됩니다.',
+      conditions: '입장 시간대별 가격이 다르며 웹 매진 시 현장도 매진됩니다. 어린이권 판매 방식은 별도 확인이 필요합니다.',
+      status: '확인됨',
+      source: { label: 'SHIBUYA SKY 공식 티켓', url: 'https://shibuya-scramble-square.com/sky/ticket/', checkedAt: '2026-09-01' },
+    },
+    official: { label: 'SHIBUYA SKY 공식 사이트', url: 'https://www.shibuya-scramble-square.com/sky/', checkedAt: '2026-09-01' },
+  },
+  {
+    slug: 'usj',
+    citySlug: 'osaka',
+    name: '유니버설 스튜디오 재팬',
+    localName: 'UNIVERSAL STUDIOS JAPAN',
+    category: '테마파크',
+    summary: '입장권과 익스프레스 패스의 역할이 달라, 타고 싶은 시설과 지정시간을 먼저 정해야 비용 낭비를 줄일 수 있습니다.',
+    fit: '테마파크가 여행의 핵심이고 인기 구역·시설을 우선하는 여행자',
+    skip: '하루 대부분을 대기와 이동에 쓰기 어렵거나 놀이기구 이용 제한이 많은 경우',
+    access: 'JR 유니버설시티역에서 접근. 숙소와 첫차 동선을 함께 확인하세요.',
+    hours: '운영시간과 휴장 시설은 날짜별로 달라 공식 캘린더를 방문 전날과 당일 확인합니다.',
+    duration: '핵심 일정이면 개장 전 도착부터 저녁까지 하루를 따로 배정하는 편이 안전합니다.',
+    booking: '익스프레스 패스는 입장권과 별도이며 상품별 지정시간·대상 시설·가격이 날짜에 따라 달라집니다.',
+    facility: ['물품보관함 위치 사전 확인', '모바일 티켓 화면 전체 저장', '유아·키 제한 시설 별도 확인'],
+    rules: ['지정시간 지각 시 변경·환불 불가', '각 이용자별 티켓 필요', '재판매 티켓 사용 금지'],
+    deal: {
+      title: '익스프레스 패스가 이득인 날 판단',
+      summary: '할인권이 아니라 대기시간을 줄이는 별도 유료 상품입니다. 반드시 탈 시설과 지정시간 가치로 판단합니다.',
+      conditions: '입장권 별도. 가격·구성은 날짜별 변동. 구매 후 취소 조건과 시설 운휴 시 처리 조건을 확인하세요.',
+      status: '비교 필요',
+      source: { label: 'USJ 공식 익스프레스 패스', url: 'https://www.usj.co.jp/web/en/us/tickets/express-pass', checkedAt: '2026-09-01' },
+    },
+    official: { label: 'USJ 공식 사이트', url: 'https://www.usj.co.jp/web/ko/kr', checkedAt: '2026-09-01' },
+  },
+  {
+    slug: 'dazaifu',
+    citySlug: 'fukuoka',
+    name: '다자이후',
+    localName: '太宰府',
+    category: '근교·신사',
+    summary: '후쿠오카 도심에서 반나절로 다녀오기 좋지만 이동 패스와 다른 일정의 교통비를 합쳐야 절약 여부가 보입니다.',
+    fit: '후쿠오카 3일 이상 일정, 역사·산책·근교 분위기를 원하는 여행자',
+    skip: '2박3일에 쇼핑과 도심 일정이 이미 빽빽한 경우',
+    access: '니시테츠 전철·버스 등 출발지에 따라 선택지가 달라 하카타·텐진 숙소 위치를 기준으로 비교합니다.',
+    hours: '시설별 운영시간이 다르므로 신사·박물관·상점의 공식 안내를 각각 확인합니다.',
+    duration: '왕복 이동을 포함해 반나절을 기본으로 잡고 박물관을 더하면 여유를 둡니다.',
+    booking: '일반 산책은 예약이 필요 없지만 전시·체험은 개별 공식 안내를 확인합니다.',
+    facility: ['역 주변 보관함 확인', '보행 구간이 있어 편한 신발 권장', '관광안내소 이용'],
+    rules: ['신사 예절과 촬영 제한 표지 확인', '주말·행사일 교통 혼잡 확인'],
+    deal: {
+      title: '후쿠오카 시티패스 다자이후 포함형',
+      summary: '후쿠오카시와 다자이후 이동을 포함하는 하루권이 별도로 안내됩니다.',
+      conditions: '단기체류 외국인 대상이며 다자이후 라이너 버스 Tabito는 포함되지 않습니다. 실제 이동 구간을 합산하세요.',
+      status: '확인됨',
+      source: { label: '후쿠오카시 공식 패스 안내', url: 'https://www.gofukuoka.jp/citypass.html', checkedAt: '2026-09-01' },
+    },
+    official: { label: '다자이후 공식 관광정보', url: 'https://www.dazaifu-info.or.jp/', checkedAt: '2026-09-01' },
+  },
+];
+
+const baseGuides: Guide[] = [
+  {
+    slug: 'kix-late-arrival',
+    citySlug: 'osaka',
+    category: '공항 이동',
+    eyebrow: '오사카 · 밤 11시 도착',
+    title: '간사이공항 밤 11시 도착, 난바 이동을 어떻게 준비할까?',
+    summary: '도착시각만 보고 막차를 예약하면 입국·수하물 지연을 놓치기 쉽습니다. 열차와 심야 대안을 순서대로 확인합니다.',
+    answer: '입국과 수하물 시간을 보수적으로 더한 뒤, 같은 날짜의 공식 열차 시간표를 확인하세요. 난바 심야 버스를 당연히 있다고 가정하지 말고 숙소·우메다행·공항 인근 숙박까지 계획 B로 비교하는 것이 안전합니다.',
+    steps: [
+      { title: '실제 출국장 통과 예상시각 계산', body: '항공기 착륙시각에 입국심사·수하물·터미널 이동 시간을 더합니다. 위탁수하물이 있으면 여유를 더 둡니다.' },
+      { title: '난카이와 JR의 마지막 연결 확인', body: '공항 공식 교통 페이지에서 이동 목적지와 연결된 운영사 시간표로 다시 들어가 당일 막차를 확인합니다.' },
+      { title: '실패했을 때의 비용까지 비교', body: '우메다행 심야편, 공항 인근 숙박, 택시의 총비용과 다음 날 동선을 함께 비교합니다.' },
+    ],
+    checklist: ['터미널 번호', '위탁수하물 여부', '숙소 체크인 마감', '당일 공식 시간표', '플랜 B 비용'],
+    source: { label: '간사이공항 공식 심야·새벽 교통', url: 'https://www.kansai-airport.or.jp/en/morning-midnight/access', checkedAt: '2026-09-01' },
+  },
+  {
+    slug: 'usj-battery-day',
+    citySlug: 'osaka',
+    category: '준비물',
+    eyebrow: '오사카 · USJ 하루 일정',
+    title: 'USJ에서 아이폰을 하루 종일 쓸 때 보조배터리는 어느 정도가 필요할까?',
+    summary: '지도·QR 티켓·대기시간 확인·사진 촬영을 함께 쓰면 평소보다 배터리 소모가 큽니다. 용량보다 충전 속도와 무게까지 봅니다.',
+    answer: '휴대폰 한 대를 중간에 한 번 충분히 보충하려면 자신의 배터리 용량과 충전 손실을 기준으로 선택하세요. 가족 기기를 함께 충전한다면 포트 수와 총출력을 먼저 확인합니다.',
+    steps: [
+      { title: '사용량 나누기', body: 'QR 티켓, 공식 앱, 사진·영상, 지도, 번역 중 무엇을 많이 쓸지 정합니다.' },
+      { title: '실제 들고 다닐 무게 확인', body: '큰 용량이라도 하루 종일 들기 어렵다면 작은 제품 두 개보다 효율이 떨어질 수 있습니다.' },
+      { title: '항공 반입 규정 재확인', body: '보조배터리는 항공사와 출발 공항의 최신 휴대 규정을 여행 전에 확인합니다.' },
+    ],
+    checklist: ['기기 배터리 용량', 'USB-C PD 지원', '케이블 포함 여부', '실제 무게', '항공사 반입 기준'],
+    source: { label: 'USJ 공식 익스프레스 패스·모바일 티켓 안내', url: 'https://www.usj.co.jp/web/en/us/tickets/express-pass', checkedAt: '2026-09-01' },
+    relatedProduct: { name: '여행용 보조배터리', reason: 'QR 티켓과 공식 앱을 하루 동안 안정적으로 사용하기 위한 준비물', cta: '조건에 맞는 제품 비교하기' },
+  },
+  {
+    slug: 'fukuoka-parents-esim',
+    citySlug: 'fukuoka',
+    category: '통신',
+    eyebrow: '후쿠오카 · 부모님 동반 2박3일',
+    title: '부모님과 후쿠오카 2박3일, eSIM 데이터는 몇 GB가 필요할까?',
+    summary: '지도·번역 위주인지 영상·사진 백업까지 하는지에 따라 필요한 데이터가 크게 달라집니다.',
+    answer: '각자 개통이 필요한지, 한 명이 길찾기를 맡을지부터 정하세요. 사용량이 적어도 비상 연락을 위해 동행자별 연결 방법을 준비하는 편이 안전합니다.',
+    steps: [
+      { title: '역할 정하기', body: '길찾기·예약 확인을 누가 맡을지 정하면 중복 데이터 구매를 줄일 수 있습니다.' },
+      { title: '기기 지원 확인', body: '구매 전 휴대폰의 eSIM 지원, 통신사 잠금, 설치 가능 시점을 확인합니다.' },
+      { title: '설치 도움 준비', body: 'QR 코드와 설치 안내를 오프라인에 저장하고 출국 전에 설치 순서를 공유합니다.' },
+    ],
+    checklist: ['eSIM 지원 기기', '통신사 잠금', '핫스팟 필요 여부', 'QR 오프라인 저장', '고객지원 시간'],
+    source: { label: '일본정부관광국 여행 기본정보', url: 'https://www.japan.travel/ko/plan/', checkedAt: '2026-09-01' },
+    relatedProduct: { name: '일본 eSIM 서비스', reason: '부모님과 이동 중 지도·번역·연락을 유지하기 위한 통신 수단', cta: '기간별 eSIM 비교하기' },
+  },
+  {
+    slug: 'tokyo-first-trip-neighborhood',
+    citySlug: 'tokyo',
+    category: '숙소 위치',
+    eyebrow: '도쿄 · 첫 여행',
+    title: '도쿄 첫 여행 숙소, 신주쿠·우에노·시부야 중 어디가 편할까?',
+    summary: '호텔 등급보다 공항 이동과 하루 마지막 일정에서 돌아오는 시간을 함께 비교해야 합니다.',
+    answer: '나리타 이동이 중요하면 우에노, 서쪽과 근교가 많으면 신주쿠, 쇼핑·야간 일정이 중심이면 시부야부터 비교하세요. 같은 동네라도 실제 역 출구까지의 거리가 더 중요합니다.',
+    steps: [
+      { title: '공항과 도착시각', body: '공항 노선이 숙소까지 한 번에 연결되는지, 늦은 체크인 가능한지 확인합니다.' },
+      { title: '일정의 중심축', body: '가고 싶은 곳을 동·서·남부로 나누고 가장 많은 날의 출발점을 정합니다.' },
+      { title: '역 출구부터 호텔까지', body: '지도상 직선거리 대신 엘리베이터 출구와 횡단보도, 경사를 확인합니다.' },
+    ],
+    checklist: ['공항 노선', '마지막 일정', '역 출구', '엘리베이터', '밤 귀가 동선'],
+    source: { label: 'GO TOKYO 도쿄 공식 관광정보', url: 'https://www.gotokyo.org/kr/', checkedAt: '2026-09-01' },
+  },
+];
+
+export const guides: Guide[] = [...seniorFilialGuides, ...priorityGuides, ...baseGuides];
+
+export const essentials = [
+  { icon: '入', title: '입국·세관', description: '방문 목적과 일정에 맞는 최신 입국·세관 절차를 공식 사이트에서 확인합니다.' },
+  { icon: '荷', title: '항공·수하물', description: '항공사·운임별 규정과 보조배터리·액체류 휴대 기준을 따로 확인합니다.' },
+  { icon: '円', title: '환전·결제', description: '현금이 필요한 장소와 해외결제 수수료를 나눠 준비합니다.' },
+  { icon: '通', title: '통신', description: 'eSIM·로밍·포켓와이파이를 기기와 동행 인원 기준으로 비교합니다.' },
+  { icon: '安', title: '안전·응급', description: '여행보험, 상비 준비, 긴급 연락과 병원 이용 방법을 정리합니다.' },
+  { icon: '礼', title: '예절·현장 규칙', description: '시설별 촬영·음식·수하물·온천 규칙을 방문 전에 확인합니다.' },
+];
+
+export function getCity(slug: string) {
+  return cities.find((city) => city.slug === slug);
+}
+
+export function getLandmark(slug: string) {
+  return landmarks.find((landmark) => landmark.slug === slug);
+}
+
+export function getGuide(slug: string) {
+  return guides.find((guide) => guide.slug === slug);
+}

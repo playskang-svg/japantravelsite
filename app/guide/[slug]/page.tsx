@@ -1,0 +1,335 @@
+import type { Metadata } from 'next';
+import { ArrowRight, Check, CircleAlert, MapPinned, ShieldAlert, TriangleAlert } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { CoupangProductRecommendations } from '@/components/coupang-product-recommendations';
+import { PageShell } from '@/components/site-shell';
+import { SourceLink } from '@/components/source-link';
+import { cities, getGuide, guides } from '@/lib/travel-data';
+
+export function generateStaticParams() {
+  return guides.map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const item = getGuide((await params).slug);
+  if (!item) return {};
+  const canonical = `/guide/${item.slug}`;
+  return {
+    title: `${item.title} | 일본여행 준비의 모든 것`,
+    description: item.summary,
+    alternates: { canonical },
+    openGraph: { type: 'article', title: item.title, description: item.summary, url: canonical, images: ['/og.png'] },
+    twitter: { card: 'summary_large_image', title: item.title, description: item.summary, images: ['/og.png'] },
+  };
+}
+
+export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
+  const item = getGuide((await params).slug);
+  if (!item) notFound();
+  const city = item.citySlug ? cities.find((cityItem) => cityItem.slug === item.citySlug) : undefined;
+  const regionName = city?.name ?? item.regionName ?? '일본';
+  const sources = [item.source, ...(item.sources ?? [])].filter(
+    (entry, index, all) => all.findIndex((candidate) => candidate.url === entry.url) === index,
+  );
+  const relatedGuides = (item.relatedGuideSlugs ?? []).map((slug) => getGuide(slug)).filter(Boolean);
+  const isFilialGuide = item.slug.includes('filial-trip');
+  const isFilialPillar = item.slug.startsWith('japan-filial-trip');
+  const isEightiesGuide = isFilialGuide && item.slug.includes('80s');
+  const filialTheme = item.slug.includes('osaka')
+    ? 'osaka'
+    : item.slug.includes('tokyo')
+      ? 'tokyo'
+      : item.slug.includes('kyushu')
+        ? 'kyushu'
+        : isEightiesGuide
+          ? 'pillar-80'
+          : 'pillar-70';
+  const themeCity = filialTheme === 'osaka'
+    ? cities.find((candidate) => candidate.slug === 'osaka')
+    : filialTheme === 'tokyo'
+      ? cities.find((candidate) => candidate.slug === 'tokyo')
+      : cities.find((candidate) => candidate.slug === 'fukuoka');
+  const paceNotes = isEightiesGuide
+    ? ['하루 한 장소', '숙소 한 곳 연박', '이동마다 앉을 곳 확인']
+    : ['하루 핵심 두 곳 이하', '점심 뒤 60~90분 휴식', '숙소 한 곳 연박'];
+  const siteUrl = 'https://japantravel.adbles.com';
+  const canonicalUrl = `${siteUrl}/guide/${item.slug}`;
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: item.title,
+        description: item.summary,
+        inLanguage: 'ko-KR',
+        mainEntityOfPage: canonicalUrl,
+        author: { '@type': 'Organization', name: '일본여행 준비의 모든 것' },
+        publisher: { '@type': 'Organization', name: '일본여행 준비의 모든 것', url: `${siteUrl}/` },
+        about: [item.category, item.targetKeyword].filter(Boolean),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '홈', item: `${siteUrl}/` },
+          { '@type': 'ListItem', position: 2, name: '핵심 주제글', item: `${siteUrl}/guides` },
+          { '@type': 'ListItem', position: 3, name: item.title, item: canonicalUrl },
+        ],
+      },
+      ...(item.faq ? [{
+        '@type': 'FAQPage',
+        mainEntity: item.faq.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      }] : []),
+    ],
+  };
+
+  return (
+    <PageShell>
+      <article className={`guide-page${isFilialGuide ? ` guide-page--filial guide-page--${filialTheme}` : ''}`}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c') }} />
+        {isFilialPillar && !isEightiesGuide ? (
+          <header className="senior-guide-hero senior-guide-hero--atlas">
+            <div className="senior-hero-copy">
+              <p className="breadcrumb"><Link href="/">홈</Link> / {regionName} / {item.category}</p>
+              <p className="kicker">{item.eyebrow}</p>
+              <h1>{item.title}</h1>
+              <p className="senior-hero-summary">{item.summary}</p>
+              <div className="senior-pace-notes">{paceNotes.map((note, index) => <span key={note}><b>0{index + 1}</b>{note}</span>)}</div>
+            </div>
+            <div className="senior-city-collage" aria-label="오사카, 도쿄, 규슈 여행 이미지">
+              {cities.slice(0, 3).map((candidate, index) => (
+                <figure key={candidate.slug}>
+                  <Image src={candidate.image.src} alt={candidate.image.alt} fill sizes="(max-width: 700px) 34vw, 18vw" priority={index === 0} />
+                  <figcaption><span>0{index + 1}</span>{candidate.name}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </header>
+        ) : isFilialPillar ? (
+          <header className="senior-guide-hero senior-guide-hero--care">
+            <div className="care-age-mark" aria-hidden="true"><strong>80</strong><span>SLOW JOURNEY</span></div>
+            <div className="senior-hero-copy">
+              <p className="breadcrumb"><Link href="/">홈</Link> / {regionName} / {item.category}</p>
+              <p className="kicker">{item.eyebrow}</p>
+              <h1>{item.title}</h1>
+              <p className="senior-hero-summary">{item.summary}</p>
+              <div className="senior-pace-notes">{paceNotes.map((note) => <span key={note}><Check size={15} />{note}</span>)}</div>
+            </div>
+            <figure className="care-hero-visual">
+              <Image src="/images/cities/fukuoka-editorial.jpg" alt="여유로운 부모님 여행을 계획하기 좋은 규슈 후쿠오카 해안 풍경" fill priority sizes="(max-width: 760px) 100vw, 34vw" />
+              <figcaption>관광지 수보다 돌아오기 쉬운 동선을 먼저 봅니다</figcaption>
+            </figure>
+          </header>
+        ) : isFilialGuide && themeCity ? (
+          <header className={`destination-guide-hero destination-guide-hero--${filialTheme}`}>
+            {filialTheme === 'tokyo' && (
+              <figure><Image src={themeCity.image.src} alt={themeCity.image.alt} fill priority sizes="(max-width: 760px) 100vw, 45vw" /></figure>
+            )}
+            <div className="destination-hero-copy">
+              <p className="breadcrumb"><Link href="/">홈</Link> / <Link href={`/city/${themeCity.slug}`}>{themeCity.name}</Link> / {item.category}</p>
+              <span className="destination-wordmark" aria-hidden="true">{filialTheme === 'kyushu' ? '九州' : themeCity.localName}</span>
+              <p className="kicker">{item.eyebrow}</p>
+              <h1>{item.title}</h1>
+              <p>{item.summary}</p>
+              <div className="destination-route-notes">{paceNotes.map((note) => <span key={note}>{note}</span>)}</div>
+            </div>
+            {filialTheme !== 'tokyo' && (
+              <figure><Image src={themeCity.image.src} alt={themeCity.image.alt} fill priority sizes="(max-width: 760px) 100vw, 45vw" /></figure>
+            )}
+          </header>
+        ) : (
+          <header className="article-hero">
+            <p className="breadcrumb"><Link href="/">홈</Link> / {city ? <Link href={`/city/${city.slug}`}>{city.name}</Link> : regionName} / {item.category}</p>
+            <p className="kicker">{item.eyebrow}</p>
+            <h1>{item.title}</h1>
+            <p>{item.summary}</p>
+            {(item.targetKeyword || item.audience) && (
+              <div className="article-meta">
+                {item.targetKeyword && <span>핵심 검색어 · {item.targetKeyword}</span>}
+                {item.audience && <span>대상 · {item.audience}</span>}
+              </div>
+            )}
+          </header>
+        )}
+
+        {item.relatedProduct?.coupangCategory && (
+          <aside className="affiliate-page-notice" aria-label="쿠팡파트너스 수익 고지">
+            <strong>쿠팡파트너스 고지</strong>
+            <span>이 글은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+          </aside>
+        )}
+
+        <div className="article-layout content-section">
+          <div className="article-column">
+            <section className="direct-answer" id="answer">
+              <span>먼저 답부터</span>
+              <p>{item.answer}</p>
+            </section>
+
+            {isEightiesGuide && item.cautions && (
+              <section className="senior-caution-section senior-caution-section--early" id="cautions">
+                <p className="kicker">일정보다 먼저 확인</p>
+                <h2>부모님 여행 유의사항</h2>
+                <div className="senior-caution-grid">
+                  {item.cautions.map((caution) => (
+                    <article key={caution.title}><ShieldAlert size={20} /><div><h3>{caution.title}</h3><p>{caution.body}</p></div></article>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {item.journeyTree && (
+              <section className="journey-tree-section" id="route-tree">
+                <p className="kicker">지역을 눌러 세부 동선 보기</p>
+                <h2>오사카·도쿄·규슈 여행 트리</h2>
+                <p className="journey-tree-intro">도시 이름을 누르면 관련 지역이 펼쳐집니다. 상위 글에서 조건을 비교한 뒤, 지역별 글의 해당 지점으로 바로 이동할 수 있습니다.</p>
+                <div className="journey-tree">
+                  {item.journeyTree.map((branch, index) => (
+                    <details key={branch.label} open={index === 0}>
+                      <summary>
+                        <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                        <div><strong>{branch.label}</strong><small>{branch.summary}</small></div>
+                      </summary>
+                      <div className="journey-tree-branch">
+                        <Link className="journey-tree-main" href={branch.href}>{branch.label} 전체 일정 읽기 <ArrowRight size={16} /></Link>
+                        <ul>
+                          {branch.children.map((child) => (
+                            <li key={child.href}>
+                              <Link href={child.href}><span>{child.label}</span><small>{child.note}</small></Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <section id="steps">
+              <p className="kicker">결정 순서</p>
+              <h2>이 순서로 확인하세요</h2>
+              <div className="step-list">
+                {item.steps.map((step, index) => (
+                  <article key={step.title}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></article>
+                ))}
+              </div>
+            </section>
+
+            {item.comparison && (
+              <section id="compare">
+                <p className="kicker">한눈에 비교</p>
+                <h2>{item.comparison.caption}</h2>
+                <div className="guide-table-wrap">
+                  <table className="guide-table">
+                    <thead><tr>{item.comparison.headers.map((header) => <th key={header}>{header}</th>)}</tr></thead>
+                    <tbody>{item.comparison.rows.map((row) => <tr key={row.join('-')}>{row.map((cell, index) => <td key={`${row[0]}-${index}`}>{cell}</td>)}</tr>)}</tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            <section id="check">
+              <p className="kicker">출발 전 체크</p>
+              <h2>내 조건에 대입할 항목</h2>
+              <ul className="check-grid">{item.checklist.map((text) => <li key={text}><Check size={17} />{text}</li>)}</ul>
+            </section>
+
+            {item.sections?.map((section, index) => (
+              <section className="guide-detail-section" id={section.id ?? `detail-${index + 1}`} key={section.title}>
+                <p className="kicker">실전 판단 {String(index + 1).padStart(2, '0')}</p>
+                <h2>{section.title}</h2>
+                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+              </section>
+            ))}
+
+            {item.mistakes && (
+              <section className="mistake-box" id="mistakes">
+                <div><CircleAlert size={23} /><h2>이렇게 결정하면 실패하기 쉽습니다</h2></div>
+                <ul>{item.mistakes.map((mistake) => <li key={mistake}>{mistake}</li>)}</ul>
+              </section>
+            )}
+
+            {relatedGuides.length > 0 && (
+              <section className="related-guide-section" id="related-guides">
+                <p className="kicker">다음 판단으로 이어가기</p>
+                <h2>함께 보면 일정이 연결되는 글</h2>
+                <div className="related-guide-web">
+                  {relatedGuides.map((guide) => guide && (
+                    <Link href={`/guide/${guide.slug}`} key={guide.slug}>
+                      <span>{guide.category}</span>
+                      <strong>{guide.title}</strong>
+                      <small>{guide.summary}</small>
+                      <ArrowRight size={16} />
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {!isEightiesGuide && item.cautions && (
+              <section className="senior-caution-section" id="cautions">
+                <p className="kicker">출발 전에 꼭 확인</p>
+                <h2>부모님 여행 유의사항</h2>
+                <div className="senior-caution-grid">
+                  {item.cautions.map((caution) => (
+                    <article key={caution.title}><ShieldAlert size={20} /><div><h3>{caution.title}</h3><p>{caution.body}</p></div></article>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {item.relatedProduct?.coupangCategory && (
+              <div id="products">
+                <CoupangProductRecommendations initialCategory={item.relatedProduct.coupangCategory} />
+              </div>
+            )}
+
+            <section id="sources">
+              <div className="warning-box">
+                <TriangleAlert size={22} />
+                <p>시간표·가격·입장·반입 규정은 바뀔 수 있습니다. 여행 날짜의 최신 조건을 아래 공식 페이지에서 다시 확인하세요.</p>
+              </div>
+              <div className="guide-sources">
+                {sources.map((entry) => <SourceLink key={entry.url} source={entry} />)}
+              </div>
+            </section>
+
+            {item.faq && (
+              <section id="faq">
+                <p className="kicker">자주 묻는 질문</p>
+                <h2>마지막으로 많이 묻는 질문</h2>
+                <div className="guide-faq">
+                  {item.faq.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+                </div>
+              </section>
+            )}
+          </div>
+
+          <aside className="article-toc">
+            <strong>이 글에서 확인할 것</strong>
+            <a href="#answer">핵심 답</a>
+            {item.journeyTree && <a href="#route-tree"><MapPinned size={13} /> 지역 여행 트리</a>}
+            <a href="#steps">결정 순서</a>
+            {item.comparison && <a href="#compare">비교표</a>}
+            <a href="#check">내 조건 체크</a>
+            {item.mistakes && <a href="#mistakes">흔한 실수</a>}
+            {relatedGuides.length > 0 && <a href="#related-guides">연결해서 볼 글</a>}
+            {item.cautions && <a href="#cautions">여행 유의사항</a>}
+            {item.relatedProduct?.coupangCategory && <a href="#products">준비물 상품</a>}
+            <a href="#sources">공식 출처</a>
+            {item.faq && <a href="#faq">자주 묻는 질문</a>}
+            {city && <Link href={`/city/${city.slug}`}>{city.name} 전체 가이드</Link>}
+            <Link href="/guides">핵심 주제글 전체</Link>
+          </aside>
+        </div>
+      </article>
+    </PageShell>
+  );
+}

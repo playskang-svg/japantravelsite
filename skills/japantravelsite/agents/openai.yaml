@@ -1,0 +1,6 @@
+interface:
+  display_name: "일본여행 사이트 개발"
+  short_description: "콘텐츠·제휴링크·화면 설계부터 검증과 승인된 배포까지 재사용"
+  default_prompt: "$japantravelsite 스킬을 사용해 현재 프로젝트와 요청 범위를 확인하고, 일본여행 사이트의 기획·구현·검증을 진행해줘. 공개 반영은 직전에 승인받아."
+policy:
+  allow_implicit_invocation: true

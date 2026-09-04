@@ -1,0 +1,148 @@
+import { ArrowRight, BadgeJapaneseYen, CheckCircle2, ExternalLink, MapPinned, Route, TicketCheck } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { HomeExplorer } from '@/components/home-explorer';
+import { PageShell } from '@/components/site-shell';
+import { cities, essentials, guides, landmarks } from '@/lib/travel-data';
+
+const latestSlugs = [
+  'japan-filial-trip-70s',
+  'japan-filial-trip-80s',
+  'osaka-namba-vs-umeda-hotel',
+  'usj-studio-pass-vs-express',
+  'takamatsu-station-kawaramachi-port-hotel',
+];
+const latest = latestSlugs.map((slug) => guides.find((guide) => guide.slug === slug)!).filter(Boolean);
+
+export default function Home() {
+  return (
+    <PageShell>
+      <HomeExplorer />
+
+      <section className="answer-strip" aria-label="사이트 정보 원칙">
+        <span><CheckCircle2 size={15} /> 공식 출처 확인일 표시</span>
+        <span><BadgeJapaneseYen size={15} /> 같은 조건으로 할인 비교</span>
+        <span><Route size={15} /> 필요하지 않은 선택지도 설명</span>
+      </section>
+
+      <section className="content-section city-section" id="cities">
+        <div className="section-heading">
+          <div><p className="kicker">도시부터 결정하기</p><h2>공항에서 숙소, 하루 동선까지</h2></div>
+          <p className="section-note">도시 소개가 아니라 어디에 묵고 어떻게 움직일지 판단하는 정보입니다.</p>
+        </div>
+        <div className="city-grid">
+          {cities.map((city, index) => (
+            <Link className="city-card" href={`/city/${city.slug}`} key={city.slug} style={{ '--city-accent': city.accent } as React.CSSProperties}>
+              <figure className="city-card-visual">
+                <Image src={city.image.src} alt={city.image.alt} width={480} height={320} sizes="(max-width: 620px) 112px, (max-width: 900px) 150px, 180px" />
+                <figcaption>0{index + 1}</figcaption>
+              </figure>
+              <div>
+                <p>{city.localName}</p>
+                <h3>{city.name}</h3>
+                <span>{city.label}</span>
+              </div>
+              <ul>{city.idealFor.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul>
+              <ArrowRight size={20} />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="dark-section" id="landmarks">
+        <div className="content-section">
+          <div className="section-heading inverse">
+            <div><p className="kicker">랜드마크 방문 전 결정</p><h2>갈지, 언제 갈지, 어떤 표를 살지</h2></div>
+            <MapPinned size={34} />
+          </div>
+          <div className="landmark-grid">
+            {landmarks.map((item) => (
+              <Link className="landmark-card" href={`/landmark/${item.slug}`} key={item.slug}>
+                <div className="landmark-label"><span>{item.category}</span><small>{item.localName}</small></div>
+                <h3>{item.name}</h3>
+                <p>{item.summary}</p>
+                <dl>
+                  <div><dt>권장 체류</dt><dd>{item.duration}</dd></div>
+                  <div><dt>예약 판단</dt><dd>{item.booking}</dd></div>
+                </dl>
+                <span className="card-link">방문 판단표 보기 <ArrowRight size={16} /></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="content-section" id="essentials">
+        <div className="section-heading">
+          <div><p className="kicker">모든 여행자에게 필요한 기본정보</p><h2>출발 전에 놓치지 말아야 할 것</h2></div>
+          <Link href="/essentials">기본정보 전체 보기 <ArrowRight size={17} /></Link>
+        </div>
+        <div className="essential-grid">
+          {essentials.map((item) => (
+            <article key={item.title}>
+              <span>{item.icon}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="deal-section" id="deals">
+        <div className="content-section deal-layout">
+          <div className="deal-intro">
+            <p className="kicker">할인은 가격보다 조건이 먼저</p>
+            <h2>같은 날짜·인원·옵션으로 비교합니다</h2>
+            <p>공식 사전예매, 자격 할인, 도시패스, 콤보권, 결제 혜택, 제휴 예약까지 확인하되 수수료와 취소 조건이 다르면 따로 표시합니다.</p>
+            <Link className="primary-link" href="/deals">할인 확인법과 현재 정보 보기 <ArrowRight size={17} /></Link>
+          </div>
+          <div className="deal-list">
+            {[landmarks[0].deal, cities[2].deal!, landmarks[1].deal].map((deal) => (
+              <article key={deal.title}>
+                <div><span>{deal.status}</span><small>확인 {deal.source.checkedAt}</small></div>
+                <h3>{deal.title}</h3>
+                <p>{deal.summary}</p>
+                <a href={deal.source.url} target="_blank" rel="noopener noreferrer">공식 근거 <ExternalLink size={14} /></a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="editorial-section content-section">
+        <Image
+          src="/og.png"
+          alt="일본 도심과 철도 노선 모티프가 담긴 일본여행 준비의 모든 것 이미지"
+          width={1731}
+          height={909}
+          sizes="(max-width: 760px) calc(100vw - 28px), 52vw"
+        />
+        <div>
+          <p className="kicker">이 사이트의 작성 원칙</p>
+          <h2>추천 목록보다 결정 근거를 남깁니다</h2>
+          <ul>
+            <li><TicketCheck size={18} /> 할인이 없으면 없다고 말하고 일반 예매를 안내합니다.</li>
+            <li><MapPinned size={18} /> 랜드마크 주변 동선과 실제 체류시간을 함께 봅니다.</li>
+            <li><BadgeJapaneseYen size={18} /> 제휴 상품은 독자 문제를 해결하는 위치에만 연결합니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="content-section latest-section">
+        <div className="section-heading">
+          <div><p className="kicker">조건별로 이어서 보기</p><h2>추천 여행 주제</h2></div>
+          <Link href="/guides">핵심 주제글 전체 <ArrowRight size={17} /></Link>
+        </div>
+        <div className="latest-list">
+          {latest.map((item) => (
+            <Link href={`/guide/${item.slug}`} key={item.title}>
+              <span>{item.category}</span>
+              <strong>{item.title}</strong>
+              <ArrowRight size={17} />
+            </Link>
+          ))}
+        </div>
+      </section>
+    </PageShell>
+  );
+}
