@@ -79,11 +79,11 @@ export default function Home() {
         </div>
         <div className="essential-grid">
           {essentials.map((item) => (
-            <article key={item.title}>
+            <Link href="/essentials" key={item.title} className="essential-card">
               <span>{item.icon}</span>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
-            </article>
+            </Link>
           ))}
         </div>
       </section>

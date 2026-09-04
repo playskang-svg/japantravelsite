@@ -24,6 +24,27 @@ const filialSlugs = [
   '80s-filial-trip-osaka', '80s-filial-trip-tokyo', '80s-filial-trip-kyushu-onsen',
 ];
 
+const filialClusters = [
+  {
+    pillarSlug: 'japan-filial-trip-70s',
+    label: '70대 비교 가이드 전체 읽기',
+    children: [
+      { name: '오사카 편', slug: '70s-filial-trip-osaka' },
+      { name: '도쿄 편', slug: '70s-filial-trip-tokyo' },
+      { name: '규슈 온천 편', slug: '70s-filial-trip-kyushu-onsen' },
+    ],
+  },
+  {
+    pillarSlug: 'japan-filial-trip-80s',
+    label: '80대 비교 가이드 전체 읽기',
+    children: [
+      { name: '오사카 편', slug: '80s-filial-trip-osaka' },
+      { name: '도쿄 편', slug: '80s-filial-trip-tokyo' },
+      { name: '규슈 온천 편', slug: '80s-filial-trip-kyushu-onsen' },
+    ],
+  },
+];
+
 export default function GuidesPage() {
   const items = guides.filter((guide) => prioritySlugs.has(guide.slug));
   const filialItems = filialSlugs.map((slug) => guides.find((guide) => guide.slug === slug)!).filter(Boolean);
@@ -43,14 +64,29 @@ export default function GuidesPage() {
             <p className="section-note">두 필러 글에서 도시를 비교한 뒤 오사카·도쿄·규슈의 세부 동선으로 이어집니다.</p>
           </div>
           <div className="filial-pillar-grid">
-            {filialItems.slice(0, 2).map((guide) => (
-              <article key={guide.slug}>
-                <span>{guide.eyebrow}</span>
-                <h2><Link href={`/guide/${guide.slug}`}>{guide.title}</Link></h2>
-                <p>{guide.summary}</p>
-                <Link className="card-link" href={`/guide/${guide.slug}`}>오사카·도쿄·규슈 비교하기 <ArrowRight size={16} /></Link>
-              </article>
-            ))}
+            {filialClusters.map((cluster) => {
+              const guide = guides.find((g) => g.slug === cluster.pillarSlug);
+              if (!guide) return null;
+              return (
+                <article key={guide.slug} className="filial-pillar-card">
+                  <Link href={`/guide/${guide.slug}`} className="filial-pillar-main-link" aria-label={guide.title} />
+                  <span>{guide.eyebrow}</span>
+                  <h2><Link href={`/guide/${guide.slug}`}>{guide.title}</Link></h2>
+                  <p>{guide.summary}</p>
+                  <div className="filial-card-footer">
+                    <span className="card-link">{cluster.label} <ArrowRight size={16} /></span>
+                    <div className="filial-sub-chips">
+                      <span className="sub-chips-label">도시별 세부 동선:</span>
+                      {cluster.children.map((child) => (
+                        <Link key={child.slug} href={`/guide/${child.slug}`} className="filial-sub-chip">
+                          {child.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
           <div className="filial-child-grid">
             {filialItems.slice(2).map((guide) => (
@@ -67,12 +103,13 @@ export default function GuidesPage() {
           {items.map((guide) => {
             const city = guide.citySlug ? cities.find((candidate) => candidate.slug === guide.citySlug) : undefined;
             return (
-              <article key={guide.slug}>
+              <article key={guide.slug} className="guide-topic-card">
+                <Link href={`/guide/${guide.slug}`} className="guide-card-overlay-link" aria-label={guide.title} />
                 <div><span>{guide.category}</span><small>{city?.name ?? guide.regionName ?? '일본'}</small></div>
                 <h2><Link href={`/guide/${guide.slug}`}>{guide.title}</Link></h2>
                 <p>{guide.summary}</p>
                 {guide.audience && <strong>이런 독자에게 · {guide.audience}</strong>}
-                <Link className="card-link" href={`/guide/${guide.slug}`}>비교 기준과 체크리스트 보기 <ArrowRight size={16} /></Link>
+                <span className="card-link">비교 기준과 체크리스트 보기 <ArrowRight size={16} /></span>
               </article>
             );
           })}
