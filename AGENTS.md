@@ -13,3 +13,5 @@
 - 원본 캐시 DB·키·Git 인증은 들어 있지 않다. 비밀 값은 로그/본문/브라우저/커밋에 넣지 않는다.
 - 테스트: `npm run content:check`, `npm run build`, 필요 시 `npm run lint`, 도우미는 `node --test skills/japantravelsite/scripts/check-public.test.mjs`. 실행하지 않은 검사를 통과했다고 하지 않는다.
 - 기존 요청 범위 밖의 공개 배포, GitHub push, DNS·DB 변경, IndexNow 제출에는 별도 권한을 확인한다.
+- **[이미지 소싱 원칙 - 숙소 및 항공권]**: 새로운 숙소나 항공권을 등록하거나 사진을 교체할 때는, 해당 카드에서 **가장 상단 버튼(1순위 메인 추천 플랫폼)**으로 배치된 사이트(아고다, 트립닷컴, 호텔스닷컴, 야놀자, 여기어때 등)의 공식 상세 페이지에서 대표 고화질 사진을 직접 추출·확보하여 `public/images/`에 최적화하여 등록한다.
+
