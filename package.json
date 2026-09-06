@@ -10,6 +10,10 @@
     "build": "vinext build",
     "start": "wrangler dev",
     "deploy": "vinext build && wrangler deploy",
+    "content:new": "node scripts/new-guide.mjs",
+    "content:check": "node scripts/check-content.mjs",
+    "prebuild": "node scripts/check-content.mjs",
+    "predeploy": "node scripts/check-content.mjs",
     "db:generate": "drizzle-kit generate",
     "lint": "oxlint",
     "format": "oxfmt"

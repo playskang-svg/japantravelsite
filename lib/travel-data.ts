@@ -1,5 +1,4 @@
-import { priorityGuides } from '@/lib/priority-guides';
-import { seniorFilialGuides } from '@/lib/senior-filial-guides';
+import { allGuides } from '@/lib/guides-loader';
 import type { Guide, Source } from '@/lib/guide-types';
 
 export type { Guide, Source } from '@/lib/guide-types';
@@ -425,76 +424,7 @@ export const landmarks: Landmark[] = [
   },
 ];
 
-const baseGuides: Guide[] = [
-  {
-    slug: 'kix-late-arrival',
-    citySlug: 'osaka',
-    category: '공항 이동',
-    eyebrow: '오사카 · 밤 11시 도착',
-    title: '간사이공항 밤 11시 도착, 난바 이동을 어떻게 준비할까?',
-    summary: '도착시각만 보고 막차를 예약하면 입국·수하물 지연을 놓치기 쉽습니다. 열차와 심야 대안을 순서대로 확인합니다.',
-    answer: '입국과 수하물 시간을 보수적으로 더한 뒤, 같은 날짜의 공식 열차 시간표를 확인하세요. 난바 심야 버스를 당연히 있다고 가정하지 말고 숙소·우메다행·공항 인근 숙박까지 계획 B로 비교하는 것이 안전합니다.',
-    steps: [
-      { title: '실제 출국장 통과 예상시각 계산', body: '항공기 착륙시각에 입국심사·수하물·터미널 이동 시간을 더합니다. 위탁수하물이 있으면 여유를 더 둡니다.' },
-      { title: '난카이와 JR의 마지막 연결 확인', body: '공항 공식 교통 페이지에서 이동 목적지와 연결된 운영사 시간표로 다시 들어가 당일 막차를 확인합니다.' },
-      { title: '실패했을 때의 비용까지 비교', body: '우메다행 심야편, 공항 인근 숙박, 택시의 총비용과 다음 날 동선을 함께 비교합니다.' },
-    ],
-    checklist: ['터미널 번호', '위탁수하물 여부', '숙소 체크인 마감', '당일 공식 시간표', '플랜 B 비용'],
-    source: { label: '간사이공항 공식 심야·새벽 교통', url: 'https://www.kansai-airport.or.jp/en/morning-midnight/access', checkedAt: '2026-09-01' },
-  },
-  {
-    slug: 'usj-battery-day',
-    citySlug: 'osaka',
-    category: '준비물',
-    eyebrow: '오사카 · USJ 하루 일정',
-    title: 'USJ에서 아이폰을 하루 종일 쓸 때 보조배터리는 어느 정도가 필요할까?',
-    summary: '지도·QR 티켓·대기시간 확인·사진 촬영을 함께 쓰면 평소보다 배터리 소모가 큽니다. 용량보다 충전 속도와 무게까지 봅니다.',
-    answer: '휴대폰 한 대를 중간에 한 번 충분히 보충하려면 자신의 배터리 용량과 충전 손실을 기준으로 선택하세요. 가족 기기를 함께 충전한다면 포트 수와 총출력을 먼저 확인합니다.',
-    steps: [
-      { title: '사용량 나누기', body: 'QR 티켓, 공식 앱, 사진·영상, 지도, 번역 중 무엇을 많이 쓸지 정합니다.' },
-      { title: '실제 들고 다닐 무게 확인', body: '큰 용량이라도 하루 종일 들기 어렵다면 작은 제품 두 개보다 효율이 떨어질 수 있습니다.' },
-      { title: '항공 반입 규정 재확인', body: '보조배터리는 항공사와 출발 공항의 최신 휴대 규정을 여행 전에 확인합니다.' },
-    ],
-    checklist: ['기기 배터리 용량', 'USB-C PD 지원', '케이블 포함 여부', '실제 무게', '항공사 반입 기준'],
-    source: { label: 'USJ 공식 익스프레스 패스·모바일 티켓 안내', url: 'https://www.usj.co.jp/web/en/us/tickets/express-pass', checkedAt: '2026-09-01' },
-    relatedProduct: { name: '여행용 보조배터리', reason: 'QR 티켓과 공식 앱을 하루 동안 안정적으로 사용하기 위한 준비물', cta: '조건에 맞는 제품 비교하기' },
-  },
-  {
-    slug: 'fukuoka-parents-esim',
-    citySlug: 'fukuoka',
-    category: '통신',
-    eyebrow: '후쿠오카 · 부모님 동반 2박3일',
-    title: '부모님과 후쿠오카 2박3일, eSIM 데이터는 몇 GB가 필요할까?',
-    summary: '지도·번역 위주인지 영상·사진 백업까지 하는지에 따라 필요한 데이터가 크게 달라집니다.',
-    answer: '각자 개통이 필요한지, 한 명이 길찾기를 맡을지부터 정하세요. 사용량이 적어도 비상 연락을 위해 동행자별 연결 방법을 준비하는 편이 안전합니다.',
-    steps: [
-      { title: '역할 정하기', body: '길찾기·예약 확인을 누가 맡을지 정하면 중복 데이터 구매를 줄일 수 있습니다.' },
-      { title: '기기 지원 확인', body: '구매 전 휴대폰의 eSIM 지원, 통신사 잠금, 설치 가능 시점을 확인합니다.' },
-      { title: '설치 도움 준비', body: 'QR 코드와 설치 안내를 오프라인에 저장하고 출국 전에 설치 순서를 공유합니다.' },
-    ],
-    checklist: ['eSIM 지원 기기', '통신사 잠금', '핫스팟 필요 여부', 'QR 오프라인 저장', '고객지원 시간'],
-    source: { label: '일본정부관광국 여행 기본정보', url: 'https://www.japan.travel/ko/plan/', checkedAt: '2026-09-01' },
-    relatedProduct: { name: '일본 eSIM 서비스', reason: '부모님과 이동 중 지도·번역·연락을 유지하기 위한 통신 수단', cta: '기간별 eSIM 비교하기' },
-  },
-  {
-    slug: 'tokyo-first-trip-neighborhood',
-    citySlug: 'tokyo',
-    category: '숙소 위치',
-    eyebrow: '도쿄 · 첫 여행',
-    title: '도쿄 첫 여행 숙소, 신주쿠·우에노·시부야 중 어디가 편할까?',
-    summary: '호텔 등급보다 공항 이동과 하루 마지막 일정에서 돌아오는 시간을 함께 비교해야 합니다.',
-    answer: '나리타 이동이 중요하면 우에노, 서쪽과 근교가 많으면 신주쿠, 쇼핑·야간 일정이 중심이면 시부야부터 비교하세요. 같은 동네라도 실제 역 출구까지의 거리가 더 중요합니다.',
-    steps: [
-      { title: '공항과 도착시각', body: '공항 노선이 숙소까지 한 번에 연결되는지, 늦은 체크인 가능한지 확인합니다.' },
-      { title: '일정의 중심축', body: '가고 싶은 곳을 동·서·남부로 나누고 가장 많은 날의 출발점을 정합니다.' },
-      { title: '역 출구부터 호텔까지', body: '지도상 직선거리 대신 엘리베이터 출구와 횡단보도, 경사를 확인합니다.' },
-    ],
-    checklist: ['공항 노선', '마지막 일정', '역 출구', '엘리베이터', '밤 귀가 동선'],
-    source: { label: 'GO TOKYO 도쿄 공식 관광정보', url: 'https://www.gotokyo.org/kr/', checkedAt: '2026-09-01' },
-  },
-];
-
-export const guides: Guide[] = [...seniorFilialGuides, ...priorityGuides, ...baseGuides];
+export const guides: Guide[] = allGuides;
 
 export const essentials = [
   { icon: '入', title: '입국·세관', description: '방문 목적과 일정에 맞는 최신 입국·세관 절차를 공식 사이트에서 확인합니다.' },
@@ -516,3 +446,20 @@ export function getLandmark(slug: string) {
 export function getGuide(slug: string) {
   return guides.find((guide) => guide.slug === slug);
 }
+
+export function getHotel(id: string): (HotelPick & { citySlug: string; cityName: string }) | undefined {
+  for (const city of cities) {
+    const found = city.hotels.find((h) => h.id === id);
+    if (found) return { ...found, citySlug: city.slug, cityName: city.name };
+  }
+  return undefined;
+}
+
+export function getTicket(id: string): (TicketPick & { citySlug: string; cityName: string }) | undefined {
+  for (const city of cities) {
+    const found = city.tickets.find((t) => t.id === id);
+    if (found) return { ...found, citySlug: city.slug, cityName: city.name };
+  }
+  return undefined;
+}
+

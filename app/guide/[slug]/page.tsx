@@ -4,8 +4,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CoupangProductRecommendations } from '@/components/coupang-product-recommendations';
+import { AffiliateRecommendations } from '@/components/affiliate-recommendations';
 import { PageShell } from '@/components/site-shell';
 import { SourceLink } from '@/components/source-link';
+import { getAffiliateRecommendationsForGuide } from '@/lib/guide-affiliate-mapping';
 import { cities, getGuide, guides } from '@/lib/travel-data';
 
 export function generateStaticParams() {
@@ -54,6 +56,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const paceNotes = isEightiesGuide
     ? ['하루 한 장소', '숙소 한 곳 연박', '이동마다 앉을 곳 확인']
     : ['하루 핵심 두 곳 이하', '점심 뒤 60~90분 휴식', '숙소 한 곳 연박'];
+  const affiliateItems = getAffiliateRecommendationsForGuide(item);
   const siteUrl = 'https://japan.noluga.com';
   const canonicalUrl = `${siteUrl}/guide/${item.slug}`;
   const structuredData = {
@@ -256,6 +259,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               </section>
             )}
 
+            {affiliateItems.length > 0 && (
+              <AffiliateRecommendations items={affiliateItems} />
+            )}
+
             {relatedGuides.length > 0 && (
               <section className="related-guide-section" id="related-guides">
                 <p className="kicker">다음 판단으로 이어가기</p>
@@ -320,6 +327,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             {item.comparison && <a href="#compare">비교표</a>}
             <a href="#check">내 조건 체크</a>
             {item.mistakes && <a href="#mistakes">흔한 실수</a>}
+            {affiliateItems.length > 0 && <a href="#affiliate-picks">추천 숙소·예약</a>}
             {relatedGuides.length > 0 && <a href="#related-guides">연결해서 볼 글</a>}
             {item.cautions && <a href="#cautions">여행 유의사항</a>}
             {item.relatedProduct?.coupangCategory && <a href="#products">준비물 상품</a>}

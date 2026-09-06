@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Accessibility, ArrowRight, BadgeJapaneseYen, Clock3, MapPin, TicketCheck, TriangleAlert } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import { AffiliateRecommendations } from '@/components/affiliate-recommendations';
 import { PageShell } from '@/components/site-shell';
 import { SourceLink } from '@/components/source-link';
 import { cities, getLandmark, landmarks } from '@/lib/travel-data';
@@ -73,6 +74,42 @@ export default async function LandmarkPage({ params }: { params: Promise<{ slug:
               <SourceLink source={item.deal.source} />
             </div>
           </section>
+
+          {item.slug === 'shibuya-sky' && (
+            <AffiliateRecommendations
+              title="시부야 스카이 및 인근 추천 숙소"
+              description="공식 제휴 판매처에서 실시간 잔여 시간대와 가격을 확인하세요."
+              items={[
+                { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '일몰·야경 인기 시간대 빠른 예매 권장' },
+                { id: 'shibuya-excel-hotel-tokyu', type: 'hotel', highlightReason: '시부야 스카이 관람 후 도보 1분 귀가' },
+                { id: 'tokyo-skytree-combo-ticket', type: 'ticket', highlightReason: '도쿄 대표 랜드마크 비교 티켓' },
+              ]}
+            />
+          )}
+
+          {item.slug === 'usj' && (
+            <AffiliateRecommendations
+              title="유니버설 스튜디오 재팬 티켓 & 파트너 호텔"
+              description="입장권과 익스프레스 패스는 조기 매진될 수 있으니 여행 일정이 정해지면 먼저 확보하세요."
+              items={[
+                { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: '파크 입장 필수 1일 스튜디오 패스' },
+                { id: 'usj-universal-express-pass', type: 'ticket', highlightReason: '대기시간을 획기적으로 줄여주는 익스프레스' },
+                { id: 'park-front-hotel-usj', type: 'hotel', highlightReason: 'USJ 메인 게이트 바로 앞 공식 파트너 호텔' },
+              ]}
+            />
+          )}
+
+          {item.slug === 'dazaifu' && (
+            <AffiliateRecommendations
+              title="다자이후 및 후쿠오카 추천 패스 & 숙소"
+              description="후쿠오카 도심에서 다자이후 왕복 이동에 가장 알맞은 패스와 숙소입니다."
+              items={[
+                { id: 'fukuoka-tourist-city-pass', type: 'ticket', highlightReason: '후쿠오카 시내 + 다자이후 전철/버스 이용권' },
+                { id: 'jr-kyushu-hotel-blossom-hakata-chuo', type: 'hotel', highlightReason: '다자이후 라이너 버스 탑승 하카타역 인근' },
+                { id: 'fukuoka-tower-observation-ticket', type: 'ticket', highlightReason: '다자이후 관람 후 추천 야경 명소' },
+              ]}
+            />
+          )}
         </div>
         <aside className="sticky-aside">
           <p className="kicker">방문 전 최종 확인</p>

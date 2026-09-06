@@ -997,3 +997,239 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   .guide-page--osaka .step-list article + article { margin-left: 0; }
   .guide-page--tokyo .guide-detail-section, .guide-page--kyushu .guide-detail-section { padding: 23px 19px; }
 }
+
+/* ==========================================================================
+   Affiliate Recommendations & CTA Buttons (Agoda / Klook via 3HoursAhead)
+   ========================================================================== */
+.affiliate-recs-section {
+  margin: 48px 0;
+  padding: 36px 32px;
+  background: #fdfbf7;
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--paper-deep, #e6ded1);
+  position: relative;
+}
+
+.affiliate-recs-header {
+  margin-bottom: 28px;
+}
+
+.affiliate-recs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--ink);
+  color: var(--yellow, #e8c36a);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.affiliate-recs-header h2 {
+  margin: 0 0 8px 0;
+  font-family: Georgia, 'Noto Serif KR', serif;
+  font-size: clamp(22px, 2.5vw, 30px);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.affiliate-recs-header p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.affiliate-recs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.affiliate-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.affiliate-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.08);
+  border-color: var(--ink);
+}
+
+.affiliate-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.affiliate-kind-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: #f0f0eb;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.affiliate-provider-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+.provider-아고다 {
+  background: #e6f7fa;
+  color: #0b7285;
+  border: 1px solid #c5edf2;
+}
+
+.provider-클룩 {
+  background: #fff4ed;
+  color: #d9480f;
+  border: 1px solid #ffd8bf;
+}
+
+.affiliate-card-body {
+  flex: 1;
+}
+
+.affiliate-card-title {
+  margin: 0 0 4px 0;
+  font-family: Georgia, 'Noto Serif KR', serif;
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.affiliate-card-local {
+  margin: 0 0 12px 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.affiliate-card-highlight {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: #faf8f2;
+  border-left: 3px solid var(--red);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.affiliate-card-highlight strong {
+  color: var(--red-dark);
+}
+
+.affiliate-card-fit {
+  margin: 10px 0 16px 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.affiliate-card-fit span {
+  display: inline-block;
+  font-weight: 800;
+  color: var(--ink);
+  margin-right: 4px;
+}
+
+.affiliate-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dotted var(--line);
+}
+
+.affiliate-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--red, #c94d38);
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none !important;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(201, 77, 56, 0.25);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.affiliate-card--ticket .affiliate-primary-btn {
+  background: #ff5b00;
+  box-shadow: 0 2px 4px rgba(255, 91, 0, 0.25);
+}
+
+.affiliate-primary-btn:hover {
+  background: var(--red-dark, #a83522);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
+}
+
+.affiliate-card--ticket .affiliate-primary-btn:hover {
+  background: #e04e00;
+}
+
+.affiliate-primary-btn svg {
+  transition: transform 0.2s ease;
+}
+
+.affiliate-primary-btn:hover svg {
+  transform: translateX(3px);
+}
+
+.affiliate-official-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.affiliate-official-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.affiliate-legal-notice {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: #889290;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .affiliate-recs-section {
+    padding: 24px 18px;
+    margin: 36px 0;
+  }
+  .affiliate-recs-grid {
+    grid-template-columns: 1fr;
+  }
+}

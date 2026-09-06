@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ArrowRight, BadgeJapaneseYen, Check, CircleSlash2, ExternalLink } from 'lucide-react';
 import { PageShell } from '@/components/site-shell';
+import { AffiliateRecommendations } from '@/components/affiliate-recommendations';
 import { cities, landmarks } from '@/lib/travel-data';
 
 export const metadata: Metadata = {
@@ -65,6 +66,21 @@ export default function DealsPage() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="content-section">
+        <AffiliateRecommendations
+          title="검증된 공식 제휴 숙소 & 패스 예매처"
+          description="세시간전 공식 어필리에이트 파트너십을 통해 신뢰할 수 있는 아고다·클룩 직결 예약처입니다."
+          items={[
+            { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '도쿄 일몰 명소 실시간 예약' },
+            { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: '오사카 유니버설 1일 스튜디오 패스' },
+            { id: 'osaka-amazing-pass', type: 'ticket', highlightReason: '오사카 전철 및 40곳 무료입장' },
+            { id: 'hotel-hankyu-respire-osaka', type: 'hotel', highlightReason: '우메다역 직결 인기 숙소' },
+            { id: 'hotel-gracery-shinjuku', type: 'hotel', highlightReason: '신주쿠 랜드마크 호텔' },
+            { id: 'fukuoka-tourist-city-pass', type: 'ticket', highlightReason: '후쿠오카 시티패스' },
+          ]}
+        />
       </section>
 
       <section className="content-section no-deal-section">
