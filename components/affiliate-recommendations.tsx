@@ -106,7 +106,6 @@ export function AffiliateRecommendations({
                             offer.provider === '호텔스컴바인' ? 'hotelscombined' : 'hotelscom'
                           } ${offer.isPrimary ? 'is-primary' : ''}`}
                         >
-                          <span className="ota-pill-brand">{offer.provider}</span>
                           <span className="ota-pill-label">{offer.label}</span>
                           <ArrowRight size={13} />
                         </a>
@@ -120,7 +119,7 @@ export function AffiliateRecommendations({
                     rel="sponsored noopener noreferrer"
                     className="affiliate-primary-btn"
                   >
-                    <span>{affiliate.label ?? (isHotel ? '아고다 최저가 확인' : '클룩 최저가 확인')}</span>
+                    <span>{affiliate.label ?? (isHotel ? '아고다 지금 최저가보기' : '클룩 지금 최저가보기')}</span>
                     <ArrowRight size={16} />
                   </a>
                 )}

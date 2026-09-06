@@ -178,11 +178,8 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                         target="_blank"
                         rel="sponsored noopener noreferrer"
                       >
-                        <span className="ota-btn-provider">{offer.provider}</span>
-                        <span className="ota-btn-label">
-                          {offer.label}
-                          <ArrowRight size={13} />
-                        </span>
+                        <span className="ota-btn-label">{offer.label}</span>
+                        <ArrowRight size={14} className="ota-btn-arrow" />
                       </a>
                     ))}
                   </div>
@@ -226,7 +223,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                   <div>
                     {affiliate && (
                       <a className="affiliate-cta light" href={affiliate.url} target="_blank" rel="sponsored noopener noreferrer">
-                        {affiliate.label ?? `${affiliate.provider} 최저가 확인`} <ArrowRight size={15} />
+                        {affiliate.label ?? `${affiliate.provider} 지금 최저가보기`} <ArrowRight size={15} />
                       </a>
                     )}
                     <a href={ticket.official.url} target="_blank" rel="noopener noreferrer">공식 조건 <ExternalLink size={14} /></a>
