@@ -752,7 +752,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 
 .hotel-showcase-card {
   display: grid;
-  grid-template-columns: 310px minmax(0, 1fr) 250px;
+  grid-template-columns: 310px minmax(0, 1fr) 268px;
   gap: 28px;
   align-items: stretch;
   background: var(--white);
@@ -1008,6 +1008,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-width: 0;
   padding: 12px 18px;
   border-radius: 9px;
   color: #ffffff !important;
@@ -1040,6 +1041,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 }
 
 .ota-btn-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 13.5px;
   font-weight: 800;
   letter-spacing: -0.2px;
@@ -1072,7 +1076,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 
 .affiliate-ota-pills-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 8px;
 }
 
@@ -1081,6 +1085,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-width: 0;
   padding: 11px 14px;
   border-radius: 8px;
   color: #ffffff !important;
@@ -1107,6 +1112,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 }
 
 .ota-pill-label {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1257,7 +1263,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   .city-card ul { grid-column: 2 / -1; }
   .landmark-grid, .essential-grid { grid-template-columns: 1fr 1fr; }
   .deal-layout, .editorial-section, .detail-hero, .source-section { grid-template-columns: 1fr; gap: 35px; }
-  .two-column-section, .landmark-body, .article-layout, .deal-method-layout { grid-template-columns: 1fr; gap: 45px; }
+  .two-column-section, .landmark-body, .article-layout, .deal-method-layout { grid-template-columns: minmax(0, 1fr); gap: 45px; }
   .sticky-aside, .article-toc { position: static; }
   .feature-deal { grid-template-columns: auto 1fr; }
   .feature-deal .source-link { grid-column: 1 / -1; }
@@ -1268,10 +1274,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   .deals-page .verified-deal-grid article { grid-template-columns: 130px 1fr; }
   .deals-page .verified-deal-grid article > p, .deals-page .verified-deal-grid article > dl, .deals-page .verified-deal-grid article > a { grid-column: 2; }
   .deals-page .compare-rule { position: static; }
-  .guide-page .article-layout { justify-content: stretch; }
+  .deals-page .deal-method-layout { grid-template-columns: minmax(0, 1fr); }
+  .guide-page .article-layout { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
   .hotel-showcase-card { grid-template-columns: 280px minmax(0,1fr); }
   .hotel-card-actions { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 12px; }
-  .hotel-ota-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .hotel-ota-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 8px; }
   .ticket-product-grid, .departure-stage-grid { grid-template-columns: 1fr; }
   .ticket-product-grid > article, .departure-stage-grid > article { border-right: 0; }
   .ticket-product-grid h3 { min-height: 0; }
@@ -1287,7 +1294,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   .destination-guide-hero--tokyo figure { grid-row: 1; min-height: 350px; }
   .destination-guide-hero--tokyo .destination-hero-copy { grid-row: 2; }
   .destination-guide-hero--kyushu figure { min-height: 360px; margin: 0; border-radius: 50px 0 0 0; }
-  .guide-page--filial .article-layout, .guide-page--pillar-80 .article-layout, .guide-page--tokyo .article-layout, .guide-page--kyushu .article-layout { grid-template-columns: 1fr; }
+  .guide-page--filial .article-layout, .guide-page--pillar-80 .article-layout, .guide-page--tokyo .article-layout, .guide-page--kyushu .article-layout { grid-template-columns: minmax(0, 1fr); }
   .guide-page--pillar-80 .article-column, .guide-page--tokyo .article-column { grid-column: 1; grid-row: 1; }
   .guide-page--pillar-80 .article-toc, .guide-page--tokyo .article-toc { grid-column: 1; grid-row: 2; }
 }
@@ -1326,7 +1333,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   .city-watermark { top: -22px; font-size: 82px; }
   .city-page .simple-card-grid { grid-template-columns: 1fr; }
   .city-page .simple-card-grid > a:first-child { grid-row: auto; min-height: 240px; }
-  .city-page .decision-grid { border-left-width: 4px; }
+  .city-page .decision-grid { grid-template-columns: 1fr; border-left-width: 4px; }
   .city-page .area-table article { grid-template-columns: 1fr; padding: 20px 14px; }
   .city-hero-visual { width: calc(100% - 28px); margin-top: -10px; margin-bottom: 54px; }
   .city-hero-visual img { aspect-ratio: 1.45; }
@@ -1368,7 +1375,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   .hotel-specs-list > div { grid-template-columns: 1fr; gap: 2px; }
   .hotel-card-actions { grid-column: 1; flex-direction: column; align-items: stretch; padding: 18px 16px; }
   .hotel-ota-group { display: flex; flex-direction: column; width: 100%; gap: 8px; }
-  .affiliate-ota-pills-grid { grid-template-columns: 1fr; }
   .ticket-ledger .content-section { padding-top: 58px; padding-bottom: 56px; }
   .ticket-product-grid { grid-template-columns: 1fr; }
   .departure-stage-grid, .scenario-check-grid, .coupang-product-grid, .product-skeleton-grid { grid-template-columns: 1fr; }
@@ -1451,7 +1457,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 
 .affiliate-recs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -1632,10 +1638,13 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 
 @media (max-width: 700px) {
   .affiliate-recs-section {
-    padding: 24px 18px;
+    padding: 24px 14px;
     margin: 36px 0;
   }
   .affiliate-recs-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .affiliate-card {
+    padding: 20px 16px;
   }
 }
