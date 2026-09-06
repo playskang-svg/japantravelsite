@@ -1,6 +1,5 @@
 import { ArrowRight, BadgeJapaneseYen, CheckCircle2, ExternalLink, MapPinned, Route, TicketCheck } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { HomeExplorer } from '@/components/home-explorer';
 import { PageShell } from '@/components/site-shell';
 import { cities, essentials, guides, landmarks } from '@/lib/travel-data';
@@ -32,7 +31,7 @@ export default function Home() {
         </div>
         <div className="city-grid">
           {cities.map((city, index) => (
-            <Link className="city-card" href={`/city/${city.slug}`} key={city.slug} style={{ '--city-accent': city.accent } as React.CSSProperties}>
+            <a className="city-card" href={`/city/${city.slug}`} key={city.slug} style={{ '--city-accent': city.accent } as React.CSSProperties}>
               <figure className="city-card-visual">
                 <Image src={city.image.src} alt={city.image.alt} width={480} height={320} sizes="(max-width: 620px) 112px, (max-width: 900px) 150px, 180px" />
                 <figcaption>0{index + 1}</figcaption>
@@ -44,7 +43,7 @@ export default function Home() {
               </div>
               <ul>{city.idealFor.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul>
               <ArrowRight size={20} />
-            </Link>
+            </a>
           ))}
         </div>
       </section>
@@ -57,7 +56,7 @@ export default function Home() {
           </div>
           <div className="landmark-grid">
             {landmarks.map((item) => (
-              <Link className="landmark-card" href={`/landmark/${item.slug}`} key={item.slug}>
+              <a className="landmark-card" href={`/landmark/${item.slug}`} key={item.slug}>
                 <div className="landmark-label"><span>{item.category}</span><small>{item.localName}</small></div>
                 <h3>{item.name}</h3>
                 <p>{item.summary}</p>
@@ -66,7 +65,7 @@ export default function Home() {
                   <div><dt>예약 판단</dt><dd>{item.booking}</dd></div>
                 </dl>
                 <span className="card-link">방문 판단표 보기 <ArrowRight size={16} /></span>
-              </Link>
+              </a>
             ))}
           </div>
         </div>
@@ -75,15 +74,15 @@ export default function Home() {
       <section className="content-section" id="essentials">
         <div className="section-heading">
           <div><p className="kicker">모든 여행자에게 필요한 기본정보</p><h2>출발 전에 놓치지 말아야 할 것</h2></div>
-          <Link href="/essentials">기본정보 전체 보기 <ArrowRight size={17} /></Link>
+          <a href="/essentials">기본정보 전체 보기 <ArrowRight size={17} /></a>
         </div>
         <div className="essential-grid">
           {essentials.map((item) => (
-            <Link href="/essentials" key={item.title} className="essential-card">
+            <a href="/essentials" key={item.title} className="essential-card">
               <span>{item.icon}</span>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
-            </Link>
+            </a>
           ))}
         </div>
       </section>
@@ -94,7 +93,7 @@ export default function Home() {
             <p className="kicker">할인은 가격보다 조건이 먼저</p>
             <h2>같은 날짜·인원·옵션으로 비교합니다</h2>
             <p>공식 사전예매, 자격 할인, 도시패스, 콤보권, 결제 혜택, 제휴 예약까지 확인하되 수수료와 취소 조건이 다르면 따로 표시합니다.</p>
-            <Link className="primary-link" href="/deals">할인 확인법과 현재 정보 보기 <ArrowRight size={17} /></Link>
+            <a className="primary-link" href="/deals">할인 확인법과 현재 정보 보기 <ArrowRight size={17} /></a>
           </div>
           <div className="deal-list">
             {[landmarks[0].deal, cities[2].deal!, landmarks[1].deal].map((deal) => (
@@ -131,15 +130,15 @@ export default function Home() {
       <section className="content-section latest-section">
         <div className="section-heading">
           <div><p className="kicker">조건별로 이어서 보기</p><h2>추천 여행 주제</h2></div>
-          <Link href="/guides">핵심 주제글 전체 <ArrowRight size={17} /></Link>
+          <a href="/guides">핵심 주제글 전체 <ArrowRight size={17} /></a>
         </div>
         <div className="latest-list">
           {latest.map((item) => (
-            <Link href={`/guide/${item.slug}`} key={item.title}>
+            <a href={`/guide/${item.slug}`} key={item.title}>
               <span>{item.category}</span>
               <strong>{item.title}</strong>
               <ArrowRight size={17} />
-            </Link>
+            </a>
           ))}
         </div>
       </section>
