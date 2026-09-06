@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BedDouble, Building2, Clock3, ExternalLink, MapPin, PlaneLanding, Route, TicketCheck, TicketPercent } from 'lucide-react';
+import { ArrowRight, BedDouble, Building2, CheckCircle2, Clock3, ExternalLink, MapPin, PlaneLanding, Route, Sparkles, Star, TicketCheck, TicketPercent } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { PageShell } from '@/components/site-shell';
 import { SourceLink } from '@/components/source-link';
@@ -90,31 +90,107 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
 
       <section className="content-section named-product-section" id="hotels">
         <div className="section-heading">
-          <div><p className="kicker">정확한 호텔명으로 비교</p><h2>{city.name} 숙소 후보와 선택 조건</h2></div>
-          <p className="section-note">평점 순위가 아니라 공항·역 출구·마지막 일정에 맞는지 확인합니다.</p>
+          <div><p className="kicker">정확한 호텔명과 위치로 선택</p><h2>{city.name} 숙소 추천 & 핵심 조건 비교</h2></div>
+          <p className="section-note">평점 순위가 아니라 공항·역 출구·마지막 일정에 맞는지 직접 확인하고 선택합니다.</p>
         </div>
-        <div className="named-product-list">
+        <div className="hotel-showcase-list">
           {city.hotels.map((hotel) => {
             const affiliate = getAffiliateLink(hotel.id);
             return (
-              <article key={hotel.id}>
-                <div className="named-product-index"><Building2 size={20} /><span>{hotel.area}</span></div>
-                <div className="named-product-copy">
-                  <p>{hotel.localName}</p>
-                  <h3>{hotel.name}</h3>
-                  <dl>
+              <article key={hotel.id} className="hotel-showcase-card">
+                <div className="hotel-card-media">
+                  {hotel.image && (
+                    <div className="hotel-image-wrapper">
+                      <Image
+                        src={hotel.image.src}
+                        alt={hotel.image.alt}
+                        width={640}
+                        height={360}
+                        className="hotel-thumb-img"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1080px) 300px, 340px"
+                      />
+                      {hotel.hookBadge && (
+                        <span className="hotel-media-hook-badge">{hotel.hookBadge}</span>
+                      )}
+                    </div>
+                  )}
+                  <div className="hotel-media-footer">
+                    <span className="hotel-area-badge">
+                      <Building2 size={13} />
+                      {hotel.area}
+                    </span>
+                    {hotel.rating && (
+                      <span className="hotel-rating-badge">
+                        <Star size={12} className="star-icon" />
+                        <strong>{hotel.rating}</strong>
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="hotel-card-body">
+                  <div className="hotel-title-group">
+                    <span className="hotel-local-name">{hotel.localName}</span>
+                    <h3 className="hotel-korean-name">{hotel.name}</h3>
+                  </div>
+
+                  {hotel.hookHeadline && (
+                    <div className="hotel-hook-banner">
+                      <Sparkles size={15} className="sparkle-icon" />
+                      <p>{hotel.hookHeadline}</p>
+                    </div>
+                  )}
+
+                  {hotel.perks && hotel.perks.length > 0 && (
+                    <ul className="hotel-perks-list">
+                      {hotel.perks.map((perk) => (
+                        <li key={perk}>
+                          <CheckCircle2 size={13} className="perk-check-icon" />
+                          <span>{perk}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <dl className="hotel-specs-list">
                     <div><dt>이런 일정에 맞음</dt><dd>{hotel.fit}</dd></div>
                     <div><dt>선택 근거</dt><dd>{hotel.decision}</dd></div>
                     <div><dt>예약 전 확인</dt><dd>{hotel.caution}</dd></div>
                   </dl>
                 </div>
-                <div className="named-product-actions">
+
+                <div className="hotel-card-actions">
+                  <div className="hotel-action-header">
+                    <span className="hotel-provider-pill">AGODA SPECIAL</span>
+                    {hotel.reviewCount && <small className="review-meta">{hotel.reviewCount}</small>}
+                  </div>
+
                   {affiliate && (
-                    <a className="affiliate-cta" href={affiliate.url} target="_blank" rel="sponsored noopener noreferrer">
-                      {affiliate.label ?? `${affiliate.provider}에서 객실 확인`} <ArrowRight size={15} />
-                    </a>
+                    <div className="hotel-cta-box">
+                      <a
+                        className="hotel-cta-primary"
+                        href={affiliate.url}
+                        target="_blank"
+                        rel="sponsored noopener noreferrer"
+                      >
+                        <span>{affiliate.label ?? '아고다에서 객실 확인'}</span>
+                        <ArrowRight size={15} />
+                      </a>
+                      {hotel.ctaSubtext && (
+                        <p className="hotel-cta-urgency">{hotel.ctaSubtext}</p>
+                      )}
+                    </div>
                   )}
-                  <a href={hotel.official.url} target="_blank" rel="noopener noreferrer">공식 위치 확인 <ExternalLink size={14} /></a>
+
+                  <a
+                    href={hotel.official.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hotel-official-link"
+                  >
+                    <span>공식 위치·교통 안내</span>
+                    <ExternalLink size={12} />
+                  </a>
                 </div>
               </article>
             );

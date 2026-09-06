@@ -740,22 +740,328 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .essentials-page .paper-section .source-card-grid p { color: #cbd7d6; }
 .essentials-page .paper-section .source-card-grid span { color: var(--yellow); }
 
-/* city products — exact names first, affiliate links second */
+/* city products — hotel showcase cards with rich images & high-converting hooks */
 .named-product-section { padding-top: 82px; padding-bottom: 84px; }
-.named-product-list { border-top: 2px solid var(--ink); }
-.named-product-list > article { display: grid; grid-template-columns: 150px minmax(0,1fr) 185px; gap: 28px; align-items: start; padding: 28px 5px; border-bottom: 1px solid var(--line); }
-.named-product-index { display: flex; align-items: center; gap: 9px; color: var(--red); }
-.named-product-index span { color: var(--ink-soft); font-size: 12px; font-weight: 800; }
-.named-product-copy > p { margin: 0 0 3px; color: var(--ink-soft); font-size: 12px; }
-.named-product-copy h3 { margin: 0 0 16px; font-family: Georgia, 'Noto Serif KR', serif; font-size: 27px; line-height: 1.25; }
-.named-product-copy dl { margin: 0; }
-.named-product-copy dl > div { display: grid; grid-template-columns: 105px 1fr; gap: 12px; padding: 8px 0; border-top: 1px dotted var(--line); }
-.named-product-copy dt { color: var(--red-dark); font-size: 12px; font-weight: 800; }
-.named-product-copy dd { margin: 0; color: var(--ink-soft); font-size: 13px; line-height: 1.65; }
-.named-product-actions { display: grid; gap: 12px; }
-.named-product-actions a, .ticket-product-grid article > div a { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 800; }
-.affiliate-cta { padding: 11px 13px; background: var(--red); color: white; }
-.affiliate-cta:hover { background: var(--red-dark); }
+.hotel-showcase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  border-top: 2px solid var(--ink);
+  padding-top: 36px;
+}
+
+.hotel-showcase-card {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) 230px;
+  gap: 28px;
+  align-items: stretch;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(35, 45, 45, 0.05);
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.hotel-showcase-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(35, 45, 45, 0.1);
+  border-color: #cbb89f;
+}
+
+/* Media Column */
+.hotel-card-media {
+  display: flex;
+  flex-direction: column;
+  background: #f7f3ec;
+  border-right: 1px solid var(--line);
+}
+
+.hotel-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e8e2d5;
+}
+
+.hotel-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.hotel-showcase-card:hover .hotel-thumb-img {
+  transform: scale(1.045);
+}
+
+.hotel-media-hook-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 11px;
+  background: linear-gradient(135deg, #d33c23, #a72310);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 20px;
+  box-shadow: 0 3px 10px rgba(167, 35, 16, 0.4);
+  letter-spacing: -0.2px;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.hotel-media-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  gap: 8px;
+  background: #fdfbf7;
+  border-top: 1px solid var(--line);
+}
+
+.hotel-area-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.hotel-area-badge svg {
+  color: var(--red);
+}
+
+.hotel-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff8e8;
+  color: #92580a;
+  border: 1px solid #f2da9d;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+}
+
+.hotel-rating-badge .star-icon {
+  color: #e59819;
+  fill: #e59819;
+}
+
+/* Body Column */
+.hotel-card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 4px 22px 0;
+  gap: 14px;
+}
+
+.hotel-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hotel-local-name {
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.2px;
+}
+
+.hotel-korean-name {
+  margin: 0;
+  font-family: Georgia, 'Noto Serif KR', serif;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+/* Hook Headline Banner */
+.hotel-hook-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 14px;
+  background: #fcf6ec;
+  border-left: 3.5px solid var(--red);
+  border-radius: 0 8px 8px 0;
+}
+
+.hotel-hook-banner .sparkle-icon {
+  color: var(--red);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.hotel-hook-banner p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #78350f;
+  line-height: 1.5;
+}
+
+/* Perks List */
+.hotel-perks-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.hotel-perks-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: #f2f6f5;
+  border: 1px solid #d5e5e2;
+  border-radius: 6px;
+  color: #275249;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hotel-perks-list .perk-check-icon {
+  color: #1e705b;
+}
+
+/* Specs List */
+.hotel-specs-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+
+.hotel-specs-list > div {
+  display: grid;
+  grid-template-columns: 95px 1fr;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.hotel-specs-list dt {
+  color: var(--red-dark);
+  font-weight: 800;
+}
+
+.hotel-specs-list dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* Actions Column */
+.hotel-card-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 20px;
+  background: #faf6f0;
+  border-left: 1px solid var(--line);
+  gap: 16px;
+}
+
+.hotel-action-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hotel-provider-pill {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 9px;
+  background: #eef3fc;
+  color: #2b56a3;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  border: 1px solid #c7d8f5;
+}
+
+.review-meta {
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+
+.hotel-cta-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hotel-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #d83b23, #ba2510);
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 900;
+  border-radius: 8px;
+  text-decoration: none !important;
+  box-shadow: 0 4px 12px rgba(186, 37, 16, 0.28);
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hotel-cta-primary:hover {
+  background: linear-gradient(135deg, #ba2510, #961a08);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(186, 37, 16, 0.4);
+}
+
+.hotel-cta-primary svg {
+  transition: transform 0.2s ease;
+}
+
+.hotel-cta-primary:hover svg {
+  transform: translateX(4px);
+}
+
+.hotel-cta-urgency {
+  margin: 0;
+  color: #b8321e;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.hotel-official-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.hotel-official-link:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.ticket-product-grid article > div a { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 800; }
 .ticket-ledger { background: var(--ink); color: white; }
 .ticket-ledger .content-section { padding-top: 82px; padding-bottom: 76px; }
 .ticket-product-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid #ffffff55; }
@@ -881,8 +1187,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   .deals-page .verified-deal-grid article > p, .deals-page .verified-deal-grid article > dl, .deals-page .verified-deal-grid article > a { grid-column: 2; }
   .deals-page .compare-rule { position: static; }
   .guide-page .article-layout { justify-content: stretch; }
-  .named-product-list > article { grid-template-columns: 125px minmax(0,1fr); }
-  .named-product-actions { grid-column: 2; }
+  .hotel-showcase-card { grid-template-columns: 280px minmax(0,1fr); }
+  .hotel-card-actions { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .hotel-cta-box { flex-direction: row; align-items: center; flex-wrap: wrap; }
   .ticket-product-grid, .departure-stage-grid { grid-template-columns: 1fr; }
   .ticket-product-grid > article, .departure-stage-grid > article { border-right: 0; }
   .ticket-product-grid h3 { min-height: 0; }
@@ -972,9 +1279,14 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   .policy-page .policy-grid article { grid-template-columns: 42px 1fr; gap: 9px 12px; }
   .policy-page .policy-grid article > p { grid-column: 2; }
   .named-product-section { padding-top: 58px; padding-bottom: 58px; }
-  .named-product-list > article { grid-template-columns: 1fr; gap: 12px; padding: 22px 0; }
-  .named-product-actions { grid-column: 1; }
-  .named-product-copy dl > div { grid-template-columns: 1fr; gap: 3px; }
+  .hotel-showcase-list { gap: 24px; padding-top: 24px; }
+  .hotel-showcase-card { grid-template-columns: 1fr; gap: 0; }
+  .hotel-card-media { border-right: 0; border-bottom: 1px solid var(--line); }
+  .hotel-card-body { padding: 18px 16px; }
+  .hotel-specs-list > div { grid-template-columns: 1fr; gap: 2px; }
+  .hotel-card-actions { grid-column: 1; flex-direction: column; align-items: stretch; padding: 18px 16px; }
+  .hotel-cta-box { flex-direction: column; width: 100%; }
+  .hotel-cta-primary { width: 100%; justify-content: center; }
   .ticket-ledger .content-section { padding-top: 58px; padding-bottom: 56px; }
   .ticket-product-grid { grid-template-columns: 1fr; }
   .departure-stage-grid, .scenario-check-grid, .coupang-product-grid, .product-skeleton-grid { grid-template-columns: 1fr; }
