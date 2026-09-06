@@ -90,15 +90,40 @@ export function AffiliateRecommendations({
               </div>
 
               <div className="affiliate-card-actions">
-                <a
-                  href={affiliate.url}
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                  className="affiliate-primary-btn"
-                >
-                  <span>{affiliate.label ?? (isHotel ? '아고다에서 객실 확인' : '클룩에서 예매하기')}</span>
-                  <ArrowRight size={16} />
-                </a>
+                {isHotel && affiliate.offers && affiliate.offers.length > 1 ? (
+                  <div className="affiliate-ota-multi-box">
+                    <span className="affiliate-ota-box-title">플랫폼별 실시간 최저가 비교</span>
+                    <div className="affiliate-ota-pills-grid">
+                      {affiliate.offers.map((offer) => (
+                        <a
+                          key={offer.provider}
+                          href={offer.url}
+                          target="_blank"
+                          rel="sponsored noopener noreferrer"
+                          className={`affiliate-ota-pill-btn ota-btn--${
+                            offer.provider === '아고다' ? 'agoda' :
+                            offer.provider === '트립닷컴' ? 'tripcom' :
+                            offer.provider === '호텔스컴바인' ? 'hotelscombined' : 'hotelscom'
+                          } ${offer.isPrimary ? 'is-primary' : ''}`}
+                        >
+                          <span className="ota-pill-brand">{offer.provider}</span>
+                          <span className="ota-pill-label">{offer.label}</span>
+                          <ArrowRight size={13} />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <a
+                    href={affiliate.url}
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                    className="affiliate-primary-btn"
+                  >
+                    <span>{affiliate.label ?? (isHotel ? '아고다 최저가 확인' : '클룩 최저가 확인')}</span>
+                    <ArrowRight size={16} />
+                  </a>
+                )}
 
                 {'official' in data && data.official && (
                   <a

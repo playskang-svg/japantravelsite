@@ -976,17 +976,18 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   gap: 4px;
 }
 
-.hotel-provider-pill {
-  display: inline-block;
-  align-self: flex-start;
-  padding: 3px 9px;
-  background: #eef3fc;
-  color: #2b56a3;
-  font-size: 11px;
+.hotel-compare-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: #fdf3e7;
+  color: #934608;
+  font-size: 11.5px;
   font-weight: 900;
-  letter-spacing: 0.5px;
-  border-radius: 4px;
-  border: 1px solid #c7d8f5;
+  border-radius: 6px;
+  border: 1px solid #f2cfa2;
+  letter-spacing: -0.2px;
 }
 
 .review-meta {
@@ -995,40 +996,132 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   margin-top: 2px;
 }
 
-.hotel-cta-box {
+.hotel-ota-group {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
+  width: 100%;
 }
 
-.hotel-cta-primary {
+.hotel-ota-btn {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 14px 16px;
-  background: linear-gradient(135deg, #d83b23, #ba2510);
-  color: #ffffff !important;
-  font-size: 13px;
-  font-weight: 900;
+  padding: 11px 14px;
   border-radius: 8px;
+  color: #ffffff !important;
   text-decoration: none !important;
-  box-shadow: 0 4px 12px rgba(186, 37, 16, 0.28);
-  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.hotel-cta-primary:hover {
-  background: linear-gradient(135deg, #ba2510, #961a08);
+.hotel-ota-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(186, 37, 16, 0.4);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+  opacity: 0.96;
 }
 
-.hotel-cta-primary svg {
-  transition: transform 0.2s ease;
+.ota-btn--agoda {
+  background: linear-gradient(135deg, #e33e24, #be260f);
 }
 
-.hotel-cta-primary:hover svg {
-  transform: translateX(4px);
+.ota-btn--tripcom {
+  background: linear-gradient(135deg, #1b5bb5, #0c3e85);
+}
+
+.ota-btn--hotelscombined {
+  background: linear-gradient(135deg, #0e78c8, #055392);
+}
+
+.ota-btn--hotelscom {
+  background: linear-gradient(135deg, #d32f2f, #991b1b);
+}
+
+.ota-btn-provider {
+  display: inline-block;
+  padding: 2px 7px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+}
+
+.ota-btn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.ota-btn-label svg {
+  transition: transform 0.18s ease;
+}
+
+.hotel-ota-btn:hover .ota-btn-label svg {
+  transform: translateX(3px);
+}
+
+/* Guide Affiliate Multi-OTA Box */
+.affiliate-ota-multi-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.affiliate-ota-box-title {
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.affiliate-ota-pills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.affiliate-ota-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.affiliate-ota-pill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.15);
+}
+
+.affiliate-ota-pill-btn svg {
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.affiliate-ota-pill-btn:hover svg {
+  transform: translateX(3px);
+}
+
+.ota-pill-brand {
+  display: none;
+}
+
+.ota-pill-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .hotel-cta-urgency {
@@ -1188,8 +1281,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   .deals-page .compare-rule { position: static; }
   .guide-page .article-layout { justify-content: stretch; }
   .hotel-showcase-card { grid-template-columns: 280px minmax(0,1fr); }
-  .hotel-card-actions { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-  .hotel-cta-box { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .hotel-card-actions { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 12px; }
+  .hotel-ota-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
   .ticket-product-grid, .departure-stage-grid { grid-template-columns: 1fr; }
   .ticket-product-grid > article, .departure-stage-grid > article { border-right: 0; }
   .ticket-product-grid h3 { min-height: 0; }
@@ -1285,8 +1378,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   .hotel-card-body { padding: 18px 16px; }
   .hotel-specs-list > div { grid-template-columns: 1fr; gap: 2px; }
   .hotel-card-actions { grid-column: 1; flex-direction: column; align-items: stretch; padding: 18px 16px; }
-  .hotel-cta-box { flex-direction: column; width: 100%; }
-  .hotel-cta-primary { width: 100%; justify-content: center; }
+  .hotel-ota-group { display: flex; flex-direction: column; width: 100%; gap: 8px; }
+  .affiliate-ota-pills-grid { grid-template-columns: 1fr; }
   .ticket-ledger .content-section { padding-top: 58px; padding-bottom: 56px; }
   .ticket-product-grid { grid-template-columns: 1fr; }
   .departure-stage-grid, .scenario-check-grid, .coupang-product-grid, .product-skeleton-grid { grid-template-columns: 1fr; }

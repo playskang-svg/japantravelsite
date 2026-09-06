@@ -5,7 +5,7 @@ import { ArrowRight, BedDouble, Building2, CheckCircle2, Clock3, ExternalLink, M
 import { notFound } from 'next/navigation';
 import { PageShell } from '@/components/site-shell';
 import { SourceLink } from '@/components/source-link';
-import { getAffiliateLink } from '@/lib/affiliate-links';
+import { getAffiliateLink, getHotelOffers } from '@/lib/affiliate-links';
 import { cities, getCity, guides, landmarks } from '@/lib/travel-data';
 
 export function generateStaticParams() {
@@ -161,25 +161,34 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
 
                 <div className="hotel-card-actions">
                   <div className="hotel-action-header">
-                    <span className="hotel-provider-pill">AGODA SPECIAL</span>
+                    <span className="hotel-compare-badge">실시간 최저가 비교</span>
                     {hotel.reviewCount && <small className="review-meta">{hotel.reviewCount}</small>}
                   </div>
 
-                  {affiliate && (
-                    <div className="hotel-cta-box">
+                  <div className="hotel-ota-group">
+                    {getHotelOffers(hotel.id).map((offer) => (
                       <a
-                        className="hotel-cta-primary"
-                        href={affiliate.url}
+                        key={offer.provider}
+                        className={`hotel-ota-btn ota-btn--${
+                          offer.provider === '아고다' ? 'agoda' :
+                          offer.provider === '트립닷컴' ? 'tripcom' :
+                          offer.provider === '호텔스컴바인' ? 'hotelscombined' : 'hotelscom'
+                        } ${offer.isPrimary ? 'is-primary' : ''}`}
+                        href={offer.url}
                         target="_blank"
                         rel="sponsored noopener noreferrer"
                       >
-                        <span>{affiliate.label ?? '아고다에서 객실 확인'}</span>
-                        <ArrowRight size={15} />
+                        <span className="ota-btn-provider">{offer.provider}</span>
+                        <span className="ota-btn-label">
+                          {offer.label}
+                          <ArrowRight size={13} />
+                        </span>
                       </a>
-                      {hotel.ctaSubtext && (
-                        <p className="hotel-cta-urgency">{hotel.ctaSubtext}</p>
-                      )}
-                    </div>
+                    ))}
+                  </div>
+
+                  {hotel.ctaSubtext && (
+                    <p className="hotel-cta-urgency">⚡ {hotel.ctaSubtext}</p>
                   )}
 
                   <a
@@ -217,7 +226,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                   <div>
                     {affiliate && (
                       <a className="affiliate-cta light" href={affiliate.url} target="_blank" rel="sponsored noopener noreferrer">
-                        {affiliate.label ?? `${affiliate.provider}에서 가격 확인`} <ArrowRight size={15} />
+                        {affiliate.label ?? `${affiliate.provider} 최저가 확인`} <ArrowRight size={15} />
                       </a>
                     )}
                     <a href={ticket.official.url} target="_blank" rel="noopener noreferrer">공식 조건 <ExternalLink size={14} /></a>
