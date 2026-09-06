@@ -114,7 +114,8 @@ npm run dev   # /guide/<slug>, /guides, /sitemap.xml 을 눈으로 확인
 ## 6. 배포
 
 ```bash
-npm run deploy          # content:check → vinext build → wrangler deploy
+npm run deploy          # content:check → vinext build → wrangler deploy → ping-indexnow(자동 색인)
+npm run indexnow        # 수동 즉시 색인 제출 필요 시 (네이버, Bing, IndexNow.org 3곳 동시 제출)
 ```
 
 배포 후 확인:
@@ -122,6 +123,7 @@ npm run deploy          # content:check → vinext build → wrangler deploy
 ```bash
 curl -sIL https://japan.noluga.com/guide/<slug> | head -1
 curl -s https://japan.noluga.com/sitemap.xml | grep -c "<loc>"
+curl -sIL https://japan.noluga.com/rss.xml | head -1
 ```
 
 자세한 도메인·시크릿·트러블슈팅은 `skills/publish/SKILL.md` 를 따른다.
@@ -130,8 +132,9 @@ curl -s https://japan.noluga.com/sitemap.xml | grep -c "<loc>"
 
 ## 7. 색인 제출과 기록
 
-1. Google Search Console: URL 검사 → 색인 요청.
-2. 네이버 서치어드바이저: 웹페이지 수집 요청.
+1. IndexNow: `npm run deploy` 시 네이버, Bing, IndexNow.org에 자동 제출됨 (별도 수동 작업 불필요).
+2. Google Search Console: 필요 시 신규 URL 검사 → 색인 요청.
+3. 네이버 서치어드바이저: 필요 시 웹페이지 수집 요청.
 3. 커밋:
    ```bash
    git add -A && git status -s   # .env/.dev.vars 가 없어야 한다
