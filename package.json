@@ -12,6 +12,8 @@
     "deploy": "vinext build && wrangler deploy && node scripts/ping-indexnow.mjs",
     "postdeploy": "node scripts/ping-indexnow.mjs",
     "indexnow": "node scripts/ping-indexnow.mjs",
+    "indexnow:noluga": "node scripts/ping-indexnow.mjs --only-noluga",
+    "indexnow:all": "node scripts/ping-indexnow.mjs --all",
     "content:new": "node scripts/new-guide.mjs",
     "content:check": "node scripts/check-content.mjs",
     "prebuild": "node scripts/check-content.mjs",

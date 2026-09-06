@@ -62,41 +62,56 @@ async function fetchSitemapUrls() {
   }
 }
 
-async function main() {
-  console.log(`=== IndexNow 자동 제출 시작: ${HOST} ===`);
-  console.log(`키: ${KEY}`);
-  console.log(`키 파일 주소: ${SITE_URL}/${KEY}.txt`);
+async function submitSite({ host, siteUrl, key }) {
+  console.log(`\n=== IndexNow 제출 시작: ${host} ===`);
+  console.log(`키: ${key}`);
+  console.log(`키 파일 주소: ${siteUrl}/${key}.txt`);
 
-  // 1. 배포된 키 파일 상태 사전 점검
+  // 1. 키 파일 점검
   try {
-    const keyRes = await fetch(`${SITE_URL}/${KEY}.txt`, { redirect: 'manual' });
+    const keyRes = await fetch(`${siteUrl}/${key}.txt`, { redirect: 'manual' });
     if (keyRes.status === 200) {
       const body = (await keyRes.text()).trim();
-      if (body === KEY) {
-        console.log(`✓ 키 파일 공개 확인 완료 (HTTP 200)`);
+      if (body === key) {
+        console.log(`✓ 키 파일 확인 완료 (HTTP 200)`);
       } else {
-        console.warn(`! 경고: 키 파일 내용 불일치 (내용: ${body.slice(0, 50)})`);
+        console.warn(`! 주의: 키 파일 내용 불일치 (${body.slice(0, 50)})`);
       }
     } else {
       console.warn(`! 주의: 키 파일 응답 코드 HTTP ${keyRes.status}`);
     }
   } catch (e) {
-    console.warn(`! 키 파일 확인 통신 오류: ${e.message}`);
+    console.warn(`! 키 파일 통신 오류: ${e.message}`);
   }
 
   // 2. URL 수집
-  const urls = [...new Set(await fetchSitemapUrls())];
-  console.log(`제출 대상 URL: ${urls.length}건`);
+  let urls = [];
+  try {
+    const res = await fetch(`${siteUrl}/sitemap.xml`, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; NolugaIndexNowBot/1.0)' },
+    });
+    if (res.ok) {
+      const xml = await res.text();
+      for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        const u = match[1].trim();
+        if (!u.endsWith('.xml')) urls.push(u);
+      }
+    }
+  } catch (err) {
+    console.warn(`! 사이트맵 조회 오류: ${err.message}`);
+  }
 
+  urls = [...new Set(urls)];
+  console.log(`제출 대상 URL: ${urls.length}건`);
   if (urls.length === 0) {
     console.log('제출할 대상 URL이 없습니다.');
     return;
   }
 
   const payload = {
-    host: HOST,
-    key: KEY,
-    keyLocation: `${SITE_URL}/${KEY}.txt`,
+    host,
+    key,
+    keyLocation: `${siteUrl}/${key}.txt`,
     urlList: urls,
   };
 
@@ -116,10 +131,30 @@ async function main() {
       console.error(`  실패 [${ep.name}]: ${e.message}`);
     }
   }
+  console.log(`=== ${host} 완료: ${ENDPOINTS.length}곳 중 ${successCount}곳 접수 ===`);
+}
 
-  console.log(`=== 완료: ${ENDPOINTS.length}곳 중 ${successCount}곳 접수 완료 ===`);
-  if (successCount === 0) {
-    process.exitCode = 1;
+async function main() {
+  const args = process.argv.slice(2);
+  const includeNoluga = args.includes('--noluga') || args.includes('--all');
+  const onlyNoluga = args.includes('--only-noluga');
+
+  const defaultKey = findKey();
+
+  if (!onlyNoluga) {
+    await submitSite({
+      host: HOST,
+      siteUrl: SITE_URL,
+      key: defaultKey,
+    });
+  }
+
+  if (includeNoluga || onlyNoluga) {
+    await submitSite({
+      host: 'noluga.com',
+      siteUrl: 'https://noluga.com',
+      key: defaultKey,
+    });
   }
 }
 

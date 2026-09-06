@@ -1,0 +1,8 @@
+{
+  "name": "noluga-indexnow-proxy",
+  "main": "index.js",
+  "compatibility_date": "2026-05-22",
+  "routes": [
+    { "pattern": "noluga.com/4f285c57012a2b13e32a2aed3a6063e1.txt", "zone_name": "noluga.com" }
+  ]
+}
