@@ -119,7 +119,7 @@ export function AffiliateRecommendations({
                     rel="sponsored noopener noreferrer"
                     className="affiliate-primary-btn"
                   >
-                    <span>{affiliate.label ?? (isHotel ? '아고다 지금 최저가보기' : '클룩 지금 최저가보기')}</span>
+                    <span>{affiliate.label ?? (isHotel ? '아고다 실시간 가격 조회' : '클룩 실시간 요금조회')}</span>
                     <ArrowRight size={16} />
                   </a>
                 )}
