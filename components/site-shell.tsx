@@ -1,5 +1,6 @@
-import { Menu, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { MobileNav } from '@/components/mobile-nav';
 
 export function SiteHeader() {
   return (
@@ -22,9 +23,7 @@ export function SiteHeader() {
         <Search size={18} aria-hidden="true" />
         <span>검색</span>
       </a>
-      <button className="mobile-menu" type="button" aria-label="메뉴 열기">
-        <Menu size={22} />
-      </button>
+      <MobileNav />
     </header>
   );
 }

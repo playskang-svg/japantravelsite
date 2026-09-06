@@ -35,5 +35,8 @@
     "checkedAt": "2026-09-01"
   },
   "publishedAt": "2026-09-01",
-  "updatedAt": "2026-09-01"
+  "updatedAt": "2026-09-06",
+  "relatedGuideSlugs": [
+    "tokyo-subway-ticket-24h-timing"
+  ]
 }
