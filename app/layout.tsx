@@ -18,11 +18,19 @@ export const metadata: Metadata = {
     description: '준비물 체크리스트부터 도시·관광지·할인까지',
     images: ['/og.png'],
   },
+  verification: {
+    other: {
+      'naver-site-verification': ['ff018f33da5528596a1c71d10b4c57e589c2aa75'],
+    },
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko">
+      <head>
+        <meta name="naver-site-verification" content="ff018f33da5528596a1c71d10b4c57e589c2aa75" />
+      </head>
       <body>{children}</body>
     </html>
   );
