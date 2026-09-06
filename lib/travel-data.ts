@@ -123,7 +123,7 @@ export const cities: City[] = [
         fit: '신주쿠를 밤 일정의 중심으로 두고 JR 신주쿠역 동쪽과 세이부신주쿠역을 자주 이용하는 여행자',
         decision: '공식 안내 기준 JR 신주쿠역 동쪽 출구에서 도보 약 5분입니다. 공항버스는 호텔 앞이 아니라 인근 도큐 가부키초 타워 정류장을 함께 확인합니다.',
         caution: '신주쿠역은 출구가 많습니다. 예약 전 동쪽 출구에서 호텔 입구까지의 실제 보행 경로와 늦은 밤 귀가 동선을 지도에서 확인하세요.',
-        official: { label: '호텔 그레이서리 신주쿠 공식 교통안내', url: 'https://gracery.com/shinjuku/access/', checkedAt: '2026-09-01' },
+        official: { label: '호텔 그레이서리 신주쿠 공식 교통안내', url: 'https://shinjuku.gracery.com/ko/location/', checkedAt: '2026-09-01' },
       },
       {
         id: 'shibuya-excel-hotel-tokyu',
@@ -140,7 +140,7 @@ export const cities: City[] = [
         fit: '시부야 야간 일정과 게이오 이노카시라선·JR·도쿄메트로 환승을 한곳에서 해결하고 싶은 여행자',
         decision: '시부야역 노선별 출구가 다르므로 자신이 이용할 노선의 공식 동선을 확인합니다. JR 중앙개찰구에서는 공식 안내 기준 도보 약 3분입니다.',
         caution: '“역 직결”만 보고 예약하지 말고 객실까지 이동하는 층과 엘리베이터, 공항버스의 운행일·예약 조건을 출발 전에 확인하세요.',
-        official: { label: '시부야 엑셀 호텔 도큐 공식 교통안내', url: 'https://www.tokyuhotels.co.jp/en/shibuya-e/access/index.html', checkedAt: '2026-09-01' },
+        official: { label: '시부야 엑셀 호텔 도큐 공식 교통안내', url: 'https://www.tokyuhotels.co.jp/ko/shibuya-e/access/index.html', checkedAt: '2026-09-01' },
       },
     ],
     tickets: [
@@ -151,7 +151,7 @@ export const cities: City[] = [
         fit: '시부야 일정과 일몰·야경을 한 번에 묶으려는 여행자',
         decision: '날짜보다 입장시간이 핵심입니다. 공식 웹 티켓과 세시간전 제휴 판매처의 같은 날짜·연령·시간대·취소 조건을 맞춰 비교합니다.',
         caution: '옥상 구역은 날씨에 따라 운영이 달라질 수 있고, 지정 입장시간 지각 규정을 결제 전에 확인해야 합니다.',
-        official: { label: 'SHIBUYA SKY 공식 티켓', url: 'https://shibuya-scramble-square.com/sky/ticket/', checkedAt: '2026-09-01' },
+        official: { label: 'SHIBUYA SKY 공식 티켓', url: 'https://www.shibuya-scramble-square.com/sky/ticket/ko/', checkedAt: '2026-09-01' },
       },
       {
         id: 'tokyo-skytree-combo-ticket',
@@ -160,7 +160,7 @@ export const cities: City[] = [
         fit: '아사쿠사·오시아게 일정에 350m 천망데크와 450m 천망회랑을 모두 넣으려는 여행자',
         decision: '천망데크 단독권과 천망데크·천망회랑 세트권을 구분합니다. 웹 예매와 현장 발권의 수수료·입장시간을 같은 조건으로 비교하세요.',
         caution: '상부 천망회랑만 단독으로 입장할 수 있는 상품으로 오해하지 말고, 연령 구분과 날짜별 요금을 결제 화면에서 다시 확인하세요.',
-        official: { label: '도쿄 스카이트리 공식 티켓', url: 'https://www.tokyo-skytree.jp/ticket/', checkedAt: '2026-09-01' },
+        official: { label: '도쿄 스카이트리 공식 티켓', url: 'https://ko.tokyo-skytree.jp/ticket/', checkedAt: '2026-09-01' },
       },
       {
         id: 'teamlab-planets-entrance-pass',
@@ -169,7 +169,7 @@ export const cities: City[] = [
         fit: '도요스 시장·오다이바 방면과 몰입형 전시를 묶으려는 여행자',
         decision: '일반 엔트런스 패스와 프리미엄 패스를 구분하고, 방문 날짜의 입장시간과 연령별 표를 확인합니다.',
         caution: '물에 들어가는 작품이 있으므로 현장 복장 안내와 입장시간 변경 가능 횟수·마감시각을 공식 판매처에서 확인하세요.',
-        official: { label: 'teamLab Planets 공식 티켓 스토어', url: 'https://teamlabplanets.dmm.com/', checkedAt: '2026-09-01' },
+        official: { label: 'teamLab Planets 공식 티켓 스토어', url: 'https://planets.teamlab.art/tokyo/ko/', checkedAt: '2026-09-01' },
       },
     ],
     sources: [
@@ -219,7 +219,7 @@ export const cities: City[] = [
         fit: 'JR 난바와 공항 리무진버스 OCAT를 이용하고 도톤보리까지 도보 이동을 고려하는 여행자',
         decision: 'JR 난바역과 연결되고 OCAT가 인접합니다. 난카이 난바역 이용이 중심이라면 공식 안내의 실제 도보거리를 따로 비교하세요.',
         caution: '“난바역”은 JR·난카이·오사카메트로·긴테쓰가 서로 다른 위치입니다. 본인이 탈 공항 노선과 호텔 연결 출구를 맞춰야 합니다.',
-        official: { label: '호텔 몬토레 그라스미어 오사카 공식 교통안내', url: 'https://www.hotelmonterey.co.jp/grasmere_osaka/access/', checkedAt: '2026-09-01' },
+        official: { label: '호텔 몬토레 그라스미어 오사카 공식 교통안내', url: 'https://www.hotelmonterey.co.jp/kr/grasmere_osaka/access/', checkedAt: '2026-09-01' },
       },
       {
         id: 'hotel-hankyu-respire-osaka',
@@ -236,7 +236,7 @@ export const cities: City[] = [
         fit: '교토·고베·신오사카 이동이 많고 JR 오사카역을 일정의 중심으로 두는 여행자',
         decision: '공식 안내 기준 JR 오사카역 연결교 출구에서 약 3분이며 LINKS UMEDA 위에 있습니다. 이용 열차의 개찰구에서 호텔까지의 층 이동을 확인하세요.',
         caution: '오사카역·우메다역 지하공간이 넓습니다. 공항버스 정류장과 호텔 로비가 같은 위치라고 가정하지 말고 도착 정류장을 확인하세요.',
-        official: { label: '호텔 한큐 레스파이어 오사카 공식 교통안내', url: 'https://www.hankyu-hotel.com/en/hotel/respire/osaka/access', checkedAt: '2026-09-01' },
+        official: { label: '호텔 한큐 레스파이어 오사카 공식 교통안내', url: 'https://www.hankyu-hotel.com/ko/hotel/respire/osaka/access', checkedAt: '2026-09-01' },
       },
       {
         id: 'park-front-hotel-usj',
@@ -253,7 +253,7 @@ export const cities: City[] = [
         fit: 'USJ 개장 전 도착과 폐장 후 귀가를 최우선으로 하고 하루를 테마파크에 집중하는 가족·커플 여행자',
         decision: 'USJ 공식 호텔이며 유니버설시티역과 파크 입구 사이 동선을 확인하기 쉽습니다. 오사카 시내 관광일의 왕복시간도 함께 계산하세요.',
         caution: 'USJ에 가까운 대신 난바·우메다 중심 일정에는 이동이 추가됩니다. 객실 정원, 아동 조식·침구, 입장권 포함 여부는 객실 상품별로 다릅니다.',
-        official: { label: '더 파크 프론트 호텔 공식 사이트', url: 'https://en.parkfront-hotel.com/', checkedAt: '2026-09-01' },
+        official: { label: '더 파크 프론트 호텔 공식 사이트', url: 'https://kr.parkfront-hotel.com/Location.htm', checkedAt: '2026-09-01' },
       },
     ],
     tickets: [
@@ -264,7 +264,7 @@ export const cities: City[] = [
         fit: 'USJ 입장 자체가 필요한 모든 방문자',
         decision: '입장권인 Studio Pass와 대기시간을 줄이는 Universal Express Pass는 서로 다른 상품입니다. 날짜·연령·입장권 포함 여부를 확인합니다.',
         caution: '익스프레스 패스만 구매해 입장할 수 있다고 오해하지 마세요. 파크 입장권이 별도로 필요한 상품인지 결제 화면에서 확인해야 합니다.',
-        official: { label: 'USJ 공식 티켓 안내', url: 'https://www.usj.co.jp/web/en/us/tickets', checkedAt: '2026-09-01' },
+        official: { label: 'USJ 공식 티켓 안내', url: 'https://www.usj.co.jp/web/ko/kr/tickets', checkedAt: '2026-09-01' },
       },
       {
         id: 'usj-universal-express-pass',
@@ -273,7 +273,7 @@ export const cities: City[] = [
         fit: '반드시 탈 인기 시설이 있고 지정시간에 맞춰 하루 동선을 짤 수 있는 여행자',
         decision: 'Express Pass 4·7 등 숫자만 보지 말고 포함 어트랙션과 지정시간을 비교합니다. 같은 이름이라도 날짜별 구성이 달라질 수 있습니다.',
         caution: '입장권 별도, 지정시간 지각, 운휴 시 처리, 취소 가능 여부를 모두 확인한 뒤 구매하세요.',
-        official: { label: 'USJ 공식 익스프레스 패스', url: 'https://www.usj.co.jp/web/en/us/tickets/express-pass', checkedAt: '2026-09-01' },
+        official: { label: 'USJ 공식 익스프레스 패스', url: 'https://www.usj.co.jp/web/ko/kr/tickets/express-pass', checkedAt: '2026-09-01' },
       },
       {
         id: 'osaka-amazing-pass',
@@ -282,7 +282,7 @@ export const cities: City[] = [
         fit: '오사카성·전망대·크루즈 등 참여 시설을 하루에 여러 곳 이용하고 지정 노선 교통을 함께 탈 여행자',
         decision: '가고 싶은 참여 시설만 골라 일반 입장료와 실제 교통비를 합산한 뒤 1일권·2일권 가격과 비교합니다.',
         caution: '일부 시설은 시간 제한·사전예약·휴관일이 있고, 이용하지 못해도 환불되지 않을 수 있습니다. 참여 시설 목록을 여행 날짜에 다시 확인하세요.',
-        official: { label: '오사카 어메이징 패스 공식 사이트', url: 'https://osaka-amazing-pass.com/en/', checkedAt: '2026-09-01' },
+        official: { label: '오사카 어메이징 패스 공식 사이트', url: 'https://osaka-amazing-pass.com/kr/', checkedAt: '2026-09-01' },
       },
     ],
     sources: [
@@ -333,7 +333,7 @@ export const cities: City[] = [
         fit: '공항·신칸센·고속버스를 이용하고 하카타역을 이동의 기준으로 삼는 여행자',
         decision: '공식 안내 기준 하카타역 하카타구치에서 도보 약 2분입니다. 이름이 비슷한 블라섬 후쿠오카는 반대편 치쿠시구치에 있으니 지점을 구분하세요.',
         caution: '예약 확인서의 영문 호텔명과 출구를 함께 저장하세요. 렌터카 이용자는 호텔 내 주차장이 아닌 제휴 주차장 조건을 확인해야 합니다.',
-        official: { label: 'JR 큐슈 호텔 블라섬 하카타 센트럴 공식 교통안내', url: 'https://www.jrk-hotels.co.jp/en/Hakatachuo/access/', checkedAt: '2026-09-01' },
+        official: { label: 'JR 큐슈 호텔 블라섬 하카타 센트럴 공식 교통안내', url: 'https://www.jrk-hotels.co.jp/ko/Hakatachuo/access/', checkedAt: '2026-09-01' },
       },
       {
         id: 'the-blossom-hakata-premier',
@@ -350,7 +350,7 @@ export const cities: City[] = [
         fit: '하카타역과 캐널시티·구시다신사 방면을 함께 걷고 싶은 여행자',
         decision: '공식 안내 기준 JR 하카타역에서는 도보 약 7분, 지하철 구시다신사마에역 5번 출구에서는 약 2분입니다. 일정의 주 이동수단으로 판단하세요.',
         caution: '하카타역 바로 앞 숙소로 생각하면 짐이 있을 때 체감거리가 달라질 수 있습니다. 엘리베이터 출구와 체크인 동선을 확인하세요.',
-        official: { label: '더 블라섬 하카타 프리미어 공식 교통안내', url: 'https://www.jrk-hotels.co.jp/Hakata_premier/en/access/', checkedAt: '2026-09-01' },
+        official: { label: '더 블라섬 하카타 프리미어 공식 교통안내', url: 'https://www.jrk-hotels.co.jp/ko/Hakata_premier/access/', checkedAt: '2026-09-01' },
       },
       {
         id: 'hotel-monterey-fukuoka',
@@ -367,7 +367,7 @@ export const cities: City[] = [
         fit: '텐진 쇼핑과 야쿠인 식당가를 함께 보고 지하철 나나쿠마선을 이용하려는 여행자',
         decision: '공식 안내 기준 와타나베도리역 2번 출구에서 도보 약 2분입니다. 텐진역이 아니라 와타나베도리역을 기준으로 동선을 계산하세요.',
         caution: '공항선에서 바로 연결되는 숙소로 오해하지 말고 하카타역 환승을 포함해 계산하세요. 텐진 중심까지의 실제 도보거리도 확인합니다.',
-        official: { label: '호텔 몬토레 후쿠오카 공식 교통안내', url: 'https://www.hotelmonterey.co.jp/fukuoka/access/', checkedAt: '2026-09-01' },
+        official: { label: '호텔 몬토레 후쿠오카 공식 교통안내', url: 'https://www.hotelmonterey.co.jp/kr/fukuoka/access/', checkedAt: '2026-09-01' },
       },
     ],
     tickets: [
@@ -378,7 +378,7 @@ export const cities: City[] = [
         fit: '하루 동안 버스·지하철·전철·페리를 여러 번 이용하고 참여 시설 혜택을 함께 쓸 단기체류 여행자',
         decision: '후쿠오카 시내형과 다자이후 포함형을 구분하고, 실제 이동 구간과 일반 운임을 합산해 비교합니다.',
         caution: '단기체류 외국인 자격과 여권·앱 제시 조건, 제외 노선을 구매 전에 확인하세요.',
-        official: { label: '후쿠오카시 공식 관광패스', url: 'https://www.gofukuoka.jp/citypass.html', checkedAt: '2026-09-01' },
+        official: { label: '후쿠오카시 공식 관광패스', url: 'https://www.gofukuoka.jp/ko/citypass.html', checkedAt: '2026-09-01' },
       },
       {
         id: 'fukuoka-tower-observation-ticket',
@@ -396,7 +396,7 @@ export const cities: City[] = [
         fit: '아이 동반 가족이 우미노나카미치 해변공원 방면에 반나절 이상 배정할 때',
         decision: '일반 입장권과 디지털 티켓·세트권을 구분하고, 하카타·텐진에서 왕복 교통시간까지 일정에 포함합니다.',
         caution: '계절별 운영시간과 쇼 시간, 휴관일이 달라질 수 있습니다. 입장권 이름뿐 아니라 사용 날짜와 교환 여부를 확인하세요.',
-        official: { label: '마린월드 우미노나카미치 공식 안내', url: 'https://marine-world.jp/for-foreigners/en/', checkedAt: '2026-09-01' },
+        official: { label: '마린월드 우미노나카미치 공식 안내', url: 'https://marine-world.jp/for-foreigners/ko/', checkedAt: '2026-09-01' },
       },
     ],
     deal: {
@@ -435,7 +435,7 @@ export const landmarks: Landmark[] = [
       status: '확인됨',
       source: { label: 'SHIBUYA SKY 공식 티켓', url: 'https://shibuya-scramble-square.com/sky/ticket/', checkedAt: '2026-09-01' },
     },
-    official: { label: 'SHIBUYA SKY 공식 사이트', url: 'https://www.shibuya-scramble-square.com/sky/', checkedAt: '2026-09-01' },
+    official: { label: 'SHIBUYA SKY 공식 사이트', url: 'https://www.shibuya-scramble-square.com/sky/ko/', checkedAt: '2026-09-01' },
   },
   {
     slug: 'usj',
@@ -483,7 +483,7 @@ export const landmarks: Landmark[] = [
       status: '확인됨',
       source: { label: '후쿠오카시 공식 패스 안내', url: 'https://www.gofukuoka.jp/citypass.html', checkedAt: '2026-09-01' },
     },
-    official: { label: '다자이후 공식 관광정보', url: 'https://www.dazaifu-info.or.jp/', checkedAt: '2026-09-01' },
+    official: { label: '다자이후 공식 관광정보', url: 'https://www.dazaifutenmangu.or.jp/kr/', checkedAt: '2026-09-01' },
   },
 ];
 
