@@ -12,11 +12,11 @@ export function SiteHeader() {
         </span>
       </a>
       <nav aria-label="주요 메뉴">
-        <a href="/#cities">도시</a>
-        <a href="/#landmarks">랜드마크</a>
-        <a href="/essentials">기본정보</a>
-        <a href="/guides">핵심 주제글</a>
-        <a href="/deals">할인</a>
+        <a href="/#cities">도시별 여행</a>
+        <a href="/#landmarks">인기 관광지</a>
+        <a href="/essentials">입국·준비물</a>
+        <a href="/guides">숙소 추천</a>
+        <a href="/deals">할인·패스</a>
       </nav>
       <a className="header-search" href="/#search" aria-label="여행 정보 검색">
         <Search size={18} aria-hidden="true" />
@@ -40,12 +40,12 @@ export function SiteFooter() {
         <p>공식 출처와 확인일을 표시하고, 같은 조건에서 예약·할인 방법을 비교합니다.</p>
       </div>
       <div className="footer-links">
-        <a href="/essentials">여행 기본정보</a>
-        <a href="/guides">핵심 여행 주제글</a>
-        <a href="/deals">할인 확인법</a>
+        <a href="/essentials">일본 입국·준비물</a>
+        <a href="/guides">일본 숙소 추천</a>
+        <a href="/deals">일본여행 할인·패스</a>
         <a href="/affiliate-policy">광고·제휴 운영 원칙</a>
-        <a href="/#cities">도시별 보기</a>
-        <a href="/#landmarks">랜드마크</a>
+        <a href="/#cities">도시별 여행지</a>
+        <a href="/#landmarks">일본 인기 관광지</a>
       </div>
     </footer>
   );
