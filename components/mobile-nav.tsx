@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 const LINKS = [
   { href: '/#cities', label: '도시' },
   { href: '/#landmarks', label: '랜드마크' },
+  { href: '/stay', label: '숙소' },
   { href: '/essentials', label: '기본정보' },
   { href: '/guides', label: '핵심 주제글' },
   { href: '/deals', label: '할인' },

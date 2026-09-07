@@ -1678,3 +1678,39 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
     padding: 20px 16px;
   }
 }
+
+/* stay — 숙소 허브 */
+.stay-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.stay-jump a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.stay-jump a:hover { color: var(--red); border-color: var(--red); transform: translateY(-1px); }
+.stay-page .content-section + .content-section { padding-top: 8px; }
+.stay-closing-card {
+  display: flex;
+  gap: 20px;
+  padding: 30px;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  box-shadow: 8px 8px 0 var(--paper-deep);
+}
+.stay-closing-card > svg { flex: none; margin-top: 4px; color: var(--red); }
+.stay-closing-card h2 { margin: 0 0 10px; font-family: Georgia, 'Noto Serif KR', serif; font-size: 24px; line-height: 1.35; }
+.stay-closing-card p { margin: 0 0 14px; max-width: 760px; color: var(--ink-soft); font-size: 15px; line-height: 1.75; }
+.stay-closing-card .card-link { color: var(--red-dark); display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+
+@media (max-width: 700px) {
+  .stay-jump { gap: 6px; }
+  .stay-jump a { padding: 6px 11px; font-size: 12px; }
+  .stay-closing-card { flex-direction: column; gap: 14px; padding: 22px 18px; }
+  .stay-closing-card h2 { font-size: 20px; }
+}

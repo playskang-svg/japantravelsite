@@ -10,7 +10,7 @@
   "targetKeyword": "오사카 숙소 난바 우메다 어디가 좋을까",
   "audience": "오사카 첫 여행에서 호텔 이름보다 숙소 지역을 먼저 정하려는 2박3일~4박5일 여행자",
   "publishedAt": "2026-09-02",
-  "updatedAt": "2026-09-02",
+  "updatedAt": "2026-09-07",
   "answer": "간사이공항과 도톤보리·남부 밤 일정이 중요하면 난바, 교토·고베·신오사카 이동이 많으면 우메다부터 비교하세요. USJ는 두 지역 모두 환승이 필요할 수 있으므로 그것만으로 숙소를 결정하기보다 전체 일정의 왕복 횟수를 합산하는 편이 정확합니다.",
   "steps": [
     {
@@ -100,5 +100,9 @@
       "url": "https://osaka-info.jp/ko/spot/whity-umeda/",
       "checkedAt": "2026-09-02"
     }
+  ],
+  "relatedGuideSlugs": [
+    "osaka-family-hotel-namba",
+    "osaka-namba-onsen-hotel"
   ]
 }

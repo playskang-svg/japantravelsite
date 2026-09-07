@@ -10,7 +10,7 @@
   "targetKeyword": "후쿠오카 숙소 하카타 텐진 어디가 좋을까",
   "audience": "후쿠오카 공항, 다자이후, 유후인 또는 텐진 쇼핑을 한 일정에 넣는 여행자",
   "publishedAt": "2026-09-02",
-  "updatedAt": "2026-09-02",
+  "updatedAt": "2026-09-07",
   "answer": "JR·신칸센·공항 도착 후 큰 짐 이동이 중요하면 하카타, 쇼핑·식사·니시테쓰와 버스 이동이 중심이면 텐진부터 보세요. 다자이후는 출발 수단에 따라 유리한 지점이 달라지므로 “다자이후 간다=무조건 텐진”으로 결정하지 않는 것이 좋습니다.",
   "steps": [
     {
@@ -99,5 +99,9 @@
       "url": "https://gofukuoka.jp/ko/route/detail/e1fc570d-185b-4268-92fb-011fae401d09",
       "checkedAt": "2026-09-02"
     }
+  ],
+  "relatedGuideSlugs": [
+    "fukuoka-3-person-hotel-room",
+    "fukuoka-city-onsen-hotel"
   ]
 }

@@ -52,6 +52,7 @@ function buildEntries(): Entry[] {
   const staticEntries: Entry[] = [
     { path: '/', lastmod: newest, changefreq: 'daily', priority: '1.0' },
     { path: '/guides', lastmod: newest, changefreq: 'daily', priority: '0.9' },
+    { path: '/stay', lastmod: newest, changefreq: 'daily', priority: '0.9' },
     { path: '/essentials', lastmod: newest, changefreq: 'weekly', priority: '0.8' },
     { path: '/deals', lastmod: newest, changefreq: 'weekly', priority: '0.8' },
     { path: '/affiliate-policy', lastmod: FALLBACK_DATE, changefreq: 'yearly', priority: '0.3' },

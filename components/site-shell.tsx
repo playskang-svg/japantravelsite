@@ -15,6 +15,7 @@ export function SiteHeader() {
       <nav aria-label="주요 메뉴">
         <a href="/#cities">도시</a>
         <a href="/#landmarks">랜드마크</a>
+        <a href="/stay">숙소</a>
         <a href="/essentials">기본정보</a>
         <a href="/guides">핵심 주제글</a>
         <a href="/deals">할인</a>
@@ -39,6 +40,7 @@ export function SiteFooter() {
         <p>공식 출처와 확인일을 표시하고, 같은 조건에서 예약·할인 방법을 비교합니다.</p>
       </div>
       <div className="footer-links">
+        <a href="/stay">숙소 고르는 법</a>
         <a href="/essentials">여행 기본정보</a>
         <a href="/guides">핵심 여행 주제글</a>
         <a href="/deals">할인 확인법</a>
