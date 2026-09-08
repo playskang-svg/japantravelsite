@@ -28,6 +28,26 @@ export default defineConfig(async () => {
       ? { watch: { useFsEvents: false, usePolling: true } }
       : undefined,
     plugins: [
+      {
+        name: 'fix-vinext-link-navigate',
+        enforce: 'pre',
+        transform(code, id) {
+          if (id.includes('/shims/link.js')) {
+            const target = 'const { navigateClientSide } = loadedNavigationModule ?? await loadNavigationModule();';
+            const replacement = `const _navMod = (loadedNavigationModule ?? await loadNavigationModule());
+const navigateClientSide = _navMod?.navigateClientSide ?? ((href, mode) => {
+  const nav = getNavigationRuntime()?.functions.navigate;
+  if (nav) return nav(href, 0, "navigate", mode);
+  if (mode === "replace") window.location.replace(href);
+  else window.location.assign(href);
+  return Promise.resolve();
+});`;
+            if (code.includes(target)) {
+              return code.replace(target, replacement);
+            }
+          }
+        },
+      },
       vinext(),
       cloudflare({
         viteEnvironment: { name: 'rsc', childEnvironments: ['ssr'] },
