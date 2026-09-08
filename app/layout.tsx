@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     images: ['/og.png'],
   },
   verification: {
+    google: '9o1RvDtP5dxfBEy9am2MMPikwSXHIVUnktYqcYImqXc',
     other: {
       'naver-site-verification': ['ff018f33da5528596a1c71d10b4c57e589c2aa75'],
     },
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ko">
       <head>
         <meta name="naver-site-verification" content="ff018f33da5528596a1c71d10b4c57e589c2aa75" />
+        <meta name="google-site-verification" content="9o1RvDtP5dxfBEy9am2MMPikwSXHIVUnktYqcYImqXc" />
       </head>
       <body>{children}</body>
     </html>
