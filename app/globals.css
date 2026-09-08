@@ -653,6 +653,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
   inset: 0;
   z-index: 1;
 }
+/* 카드 내부 요소가 오버레이 링크의 클릭을 가로채지 않도록 한다.
+   (제목 옆 여백, "전체 읽기" 줄, 칩 주변 여백이 죽는 것을 막는다) */
+.filial-pillar-card > *:not(.filial-pillar-main-link) { pointer-events: none; }
+.filial-pillar-card h2 a,
+.filial-sub-chip { pointer-events: auto; }
 .filial-pillar-card > span { position: relative; z-index: 2; pointer-events: none; color: var(--yellow); font-size: 11px; font-weight: 900; }
 .filial-pillar-card h2 { position: relative; z-index: 2; margin: 18px 0 13px; font-family: Georgia, 'Noto Serif KR', serif; font-size: 29px; line-height: 1.35; }
 .filial-pillar-card h2 a { color: white; transition: color 0.15s ease; }
