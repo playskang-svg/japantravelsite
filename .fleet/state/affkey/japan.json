@@ -1,0 +1,29 @@
+{
+  "site": "japan",
+  "label": "일본여행",
+  "domain": "japan.noluga.com",
+  "repo": "playskang-svg/japantravelsite",
+  "updatedAt": "2026-09-10T20:56:00.130Z",
+  "updatedBy": "actions",
+  "networks": [
+    "3hoursahead(세시간전) 아고다 숙소",
+    "클룩 입장권·패스",
+    "야놀자·여기어때"
+  ],
+  "coverageJudged": true,
+  "counts": {
+    "open": 0,
+    "new": 0,
+    "resolved": 0
+  },
+  "needs": [],
+  "history": [
+    {
+      "at": "2026-09-10T20:56:00.130Z",
+      "by": "actions",
+      "open": 0,
+      "new": 0,
+      "resolved": 0
+    }
+  ]
+}
