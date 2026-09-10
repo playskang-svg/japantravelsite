@@ -31,7 +31,7 @@ export default defineConfig(async () => {
       {
         name: 'fix-vinext-link-navigate',
         enforce: 'pre',
-        transform(code, id) {
+        transform(code: string, id: string) {
           if (id.includes('/shims/link.js')) {
             const target = 'const { navigateClientSide } = loadedNavigationModule ?? await loadNavigationModule();';
             const replacement = `const _navMod = (loadedNavigationModule ?? await loadNavigationModule());

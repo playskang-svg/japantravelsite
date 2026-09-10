@@ -16,6 +16,8 @@ const prioritySlugs = new Set([
   'usj-studio-pass-vs-express', 'shibuya-sky-official-vs-klook', 'sapporo-station-odori-susukino-hotel',
   'takamatsu-station-kawaramachi-port-hotel', 'matsuyama-dogo-vs-city-hotel',
   'kumamoto-rental-car-hotel-parking', 'nagasaki-station-shinchi-hotel',
+  'japan-last-minute-flight-deal', 'japan-flight-booking-timing',
+  'gimhae-japan-flight', 'daegu-japan-flight', 'incheon-japan-flight-terminal',
 ]);
 
 const filialSlugs = [

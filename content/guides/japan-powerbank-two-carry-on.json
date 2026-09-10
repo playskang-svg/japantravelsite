@@ -10,7 +10,7 @@
   "targetKeyword": "일본여행 보조배터리 2개 기내 반입",
   "audience": "휴대폰·카메라용 보조배터리를 두 개 챙겨 일본으로 출국하는 여행자",
   "publishedAt": "2026-09-02",
-  "updatedAt": "2026-09-02",
+  "updatedAt": "2026-09-09",
   "answer": "보조배터리는 위탁수하물에 넣지 말고 직접 휴대해야 합니다. 두 제품의 Wh 표시와 외관을 확인하고 단자가 금속에 닿지 않도록 각각 보호한 뒤, 탑승 항공사의 당일 규정을 마지막으로 확인하세요.",
   "steps": [
     {
@@ -109,5 +109,9 @@
     "reason": "Wh 표시, 무게, 단자 형태를 확인한 뒤 필요한 경우에만 비교하세요.",
     "cta": "보조배터리 상품 확인",
     "coupangCategory": "powerbank"
-  }
+  },
+  "relatedGuideSlugs": [
+    "japan-last-minute-flight-deal",
+    "japan-flight-booking-timing"
+  ]
 }
