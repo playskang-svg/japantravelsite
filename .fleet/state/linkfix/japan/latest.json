@@ -3,15 +3,15 @@
   "label": "일본여행",
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "scannedAt": "2026-09-10T23:32:43.228Z",
+  "scannedAt": "2026-09-11T23:40:24.114Z",
   "pagesCrawled": 50,
   "sitemapUrls": 50,
   "externalChecked": 118,
   "summary": {
     "medium": 5,
-    "low": 23
+    "low": 24
   },
-  "occurrences": 28,
+  "occurrences": 29,
   "findings": [
     {
       "severity": "medium",
@@ -204,6 +204,15 @@
       "kind": "external-unreachable",
       "page": "https://japan.noluga.com/landmark/shibuya-sky",
       "href": "https://www.shibuya-scramble-square.com/sky/ko",
+      "status": 0,
+      "error": "fetch failed",
+      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/landmark/dazaifu",
+      "href": "https://www.dazaifutenmangu.or.jp/kr",
       "status": 0,
       "error": "fetch failed",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
