@@ -1,0 +1,15 @@
+{
+  "site": "japan",
+  "label": "일본여행",
+  "domain": "japan.noluga.com",
+  "title": "후쿠오카료칸숙소, 밤 11시 공항 도착 후 대중교통과 체크인 동선",
+  "slug": null,
+  "keyword": "후쿠오카료칸숙소",
+  "createdAt": "2026-09-14T04:37:41.398Z",
+  "createdOn": "6ae43ef5281209d03913704f24b77ea03605c44a",
+  "files": [
+    "content/guides/fukuoka-late-arrival-ryokan-checkin.json",
+    "content/guides/fukuoka-onsen-ryokan-nearby.json"
+  ],
+  "patch": "2026-09-14T04-37-41-393Z-001.patch"
+}
