@@ -1,0 +1,14 @@
+{
+  "site": "japan",
+  "label": "일본여행",
+  "domain": "japan.noluga.com",
+  "title": "일본 긴잔온천, 료칸 못 잡으면 당일치기로 갈 수 있을까?",
+  "slug": "ginzan-onsen-day-trip",
+  "keyword": "일본긴잔온천",
+  "createdAt": "2026-09-15T09:48:19.351Z",
+  "createdOn": "50b365a80165b2ce889bc915ce9662cb6d75a182",
+  "files": [
+    "content/guides/ginzan-onsen-day-trip.json"
+  ],
+  "patch": "2026-09-15T09-48-19-346Z-004.patch"
+}
