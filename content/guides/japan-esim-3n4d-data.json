@@ -10,7 +10,7 @@
   "targetKeyword": "일본 eSIM 3박4일 몇 GB",
   "audience": "처음 일본 eSIM을 사며 1일 제공량과 총량 상품 사이에서 고민하는 여행자",
   "publishedAt": "2026-09-02",
-  "updatedAt": "2026-09-02",
+  "updatedAt": "2026-09-15",
   "answer": "일본 eSIM 3박4일에 몇 GB가 맞는지는 쓰는 방식에서 갈립니다. 지도·메신저·예약 확인 위주라면 하루 약 1GB를 계획 기준으로 잡고, 사진·SNS 업로드가 많으면 하루 1.5~2GB부터 비교하세요. 영상 시청·클라우드 백업·테더링을 자주 쓰면 3GB 이상 또는 무제한형을 보되 속도 제한 조건을 확인해야 합니다.",
   "steps": [
     {
@@ -107,6 +107,8 @@
     }
   ],
   "relatedGuideSlugs": [
-    "iphone-japan-esim-setup"
+    "iphone-japan-esim-setup",
+    "japan-roaming-vs-esim-price-compare",
+    "japan-sim-vs-esim-tradeoffs"
   ]
 }
