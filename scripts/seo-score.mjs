@@ -36,13 +36,19 @@ const EMOTION_WORDS = [
 ];
 
 // 한글 키워드 ↔ 영문 slug 토큰. slug 검사에 쓴다.
+// 값이 배열이면 하나만 맞아도 통과다 — 같은 뜻을 slug 마다 다르게 쓰기 때문이다
+// (숙소가 stay 인 글도 hotel 인 글도 있다). 표기가 갈리는 지명도 양쪽을 넣는다.
 const SLUG_TOKENS = {
+  마쓰야마: 'matsuyama', 다카마쓰: 'takamatsu', 가와라마치: 'kawaramachi',
+  나오시마: 'naoshima', 항구: 'port', 도고온천: 'dogo', 오카이도: ['okaido', 'city'],
+  마쓰야마시역: ['shieki', 'city'], 입장권: ['ticket', 'pass', 'studio'],
+  익스프레스: 'express', 보조배터리: 'powerbank', 기내: 'carry-on', 반입: 'carry-on',
   후쿠오카: 'fukuoka', 오사카: 'osaka', 도쿄: 'tokyo', 교토: 'kyoto', 삿포로: 'sapporo',
   유후인: 'yufuin', 벳푸: 'beppu', 나가사키: 'nagasaki', 구마모토: 'kumamoto',
   오키나와: 'okinawa', 다카마츠: 'takamatsu', 마츠야마: 'matsuyama', 하코다테: 'hakodate',
   하카타: 'hakata', 난바: 'namba', 우메다: 'umeda', 텐진: 'tenjin', 신주쿠: 'shinjuku',
   시부야: 'shibuya', 김해: 'gimhae', 인천: 'incheon', 대구: 'daegu', 제주: 'jeju',
-  호텔: 'hotel', 숙소: 'stay', 료칸: 'ryokan', 온천: 'onsen', 항공권: 'flight',
+  호텔: 'hotel', 숙소: ['stay', 'hotel'], 료칸: 'ryokan', 온천: 'onsen', 항공권: 'flight',
   비행기: 'flight', 다다미: 'tatami', 가족: 'family', 혼자: 'solo', 커넥팅: 'connecting',
   캡슐: 'capsule', 지하철: 'subway', 패스: 'pass', 이심: 'esim', 유심: 'sim',
   환전: 'exchange', 면세: 'taxfree', 입장권: 'ticket', 전망대: 'observation',
@@ -154,13 +160,16 @@ function countText(haystack, needle) {
   return n;
 }
 
-// 토큰이 함께 나타난 횟수의 근사값 — 가장 적게 나온 토큰 수를 쓴다.
+// 구문 등장 횟수. RankMath 는 포커스 키워드를 구문 단위로 센다.
+// 한국어는 사이에 조사가 끼므로("마쓰야마의 숙소") 어순을 지키면서 토큰 사이에
+// 몇 글자까지 허용하는 근접 매칭으로 센다. 토큰별 최소 등장수로 세면 "숙소" 처럼
+// 흔한 낱말이 많이 나오는 짧은 글에서 밀도가 실제보다 크게 부풀려진다.
 function countOccurrences(haystack, kw) {
-  const exact = countText(haystack, kw);
   const tokens = kw.split(/\s+/).filter(Boolean);
-  if (tokens.length <= 1) return exact;
-  const perToken = tokens.map((t) => countText(haystack, t));
-  return Math.max(exact, Math.min(...perToken));
+  if (tokens.length <= 1) return countText(haystack, kw);
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(tokens.map(esc).join('[^\\n]{0,8}?'), 'g');
+  return (haystack.match(re) ?? []).length;
 }
 
 function scoreGuide(g, allKeywords) {
@@ -203,11 +212,11 @@ function scoreGuide(g, allKeywords) {
 
   const slugTokens = Object.entries(SLUG_TOKENS)
     .filter(([ko]) => norm(kw).includes(norm(ko)))
-    .map(([, en]) => en);
+    .map(([, en]) => (Array.isArray(en) ? en : [en]));
   if (slugTokens.length === 0) {
     add('kw-slug', 'slug에 키워드(영문 변환)', 5, 0, false, '변환 사전에 없는 키워드');
   } else {
-    const hit = slugTokens.filter((t) => g.slug.includes(t));
+    const hit = slugTokens.filter((variants) => variants.some((t) => g.slug.includes(t)));
     add('kw-slug', 'slug에 키워드(영문 변환)', 5,
       hit.length === slugTokens.length ? 5 : hit.length > 0 ? 3 : 0,
       true, `${hit.length}/${slugTokens.length} 일치`);
