@@ -275,7 +275,11 @@ function scoreGuide(g, allKeywords) {
   add('internal-link', '내부링크(관련 글)', 5, internal >= 2 ? 5 : internal === 1 ? 3 : 0,
     true, `${internal}개`);
 
-  const srcCount = (g.sources ?? []).length || (g.source ? 1 : 0);
+  // 템플릿(app/guide/[slug]/page.tsx)은 source 와 sources 를 합쳐 URL 로 중복 제거해
+  // 렌더한다. 채점도 실제 렌더되는 링크 수와 같아야 하므로 같은 방식으로 센다.
+  const srcCount = new Set(
+    [g.source, ...(g.sources ?? [])].filter((e) => e?.url).map((e) => e.url),
+  ).size;
   add('external-link', '외부 1차 출처 2곳 이상', 5, srcCount >= 2 ? 5 : srcCount === 1 ? 3 : 0,
     true, `${srcCount}곳`);
 
