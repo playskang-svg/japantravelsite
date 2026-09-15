@@ -1,0 +1,14 @@
+{
+  "site": "japan",
+  "label": "일본여행",
+  "domain": "japan.noluga.com",
+  "title": "오사카 배편, 부산에서 밤배로 가면 하루를 버는 걸까?",
+  "slug": "osaka-ferry-from-busan",
+  "keyword": "오사카배편",
+  "createdAt": "2026-09-15T09:44:59.624Z",
+  "createdOn": "9189f557c3bf25ac321911aba302771863c3c4db",
+  "files": [
+    "content/guides/osaka-ferry-from-busan.json"
+  ],
+  "patch": "2026-09-15T09-44-59-619Z-002.patch"
+}
