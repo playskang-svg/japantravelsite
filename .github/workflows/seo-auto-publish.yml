@@ -6,7 +6,9 @@ on:
       - main
 
 permissions:
-  contents: read
+  # 커밋 코멘트 작성(Post URL to Commit)은 contents: write 가 필요하다.
+  # read 로는 gh api .../commits/<sha>/comments 가 403 으로 죽는다.
+  contents: write
   statuses: write
   pull-requests: write
 
