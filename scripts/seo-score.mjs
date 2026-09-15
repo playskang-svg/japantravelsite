@@ -42,7 +42,7 @@ const SLUG_TOKENS = {
   마쓰야마: 'matsuyama', 다카마쓰: 'takamatsu', 가와라마치: 'kawaramachi',
   나오시마: 'naoshima', 항구: 'port', 도고온천: 'dogo', 오카이도: ['okaido', 'city'],
   마쓰야마시역: ['shieki', 'city'], 입장권: ['ticket', 'pass', 'studio'],
-  익스프레스: 'express', 보조배터리: 'powerbank', 기내: 'carry-on', 반입: 'carry-on',
+  익스프레스: 'express', 보조배터리: ['powerbank', 'battery'], 기내: 'carry-on', 반입: 'carry-on',
   후쿠오카: 'fukuoka', 오사카: 'osaka', 도쿄: 'tokyo', 교토: 'kyoto', 삿포로: 'sapporo',
   유후인: 'yufuin', 벳푸: 'beppu', 나가사키: 'nagasaki', 구마모토: 'kumamoto',
   오키나와: 'okinawa', 다카마츠: 'takamatsu', 마츠야마: 'matsuyama', 하코다테: 'hakodate',
@@ -53,7 +53,9 @@ const SLUG_TOKENS = {
   캡슐: 'capsule', 지하철: 'subway', 패스: 'pass', 이심: 'esim', 유심: 'sim',
   환전: 'exchange', 면세: 'taxfree', 입장권: 'ticket', 전망대: 'observation',
   '3인': '3-person', '4인': '4-person', 당일치기: 'day-trip', 예매: 'booking',
-  땡처리: 'last-minute', 보조배터리: 'powerbank', 짐: 'luggage', 대욕장: 'onsen',
+  땡처리: 'last-minute', 짐: 'luggage', 대욕장: 'onsen',
+  간사이공항: ['kix', 'kansai'], 심야: ['late', 'midnight'], 도착: 'arrival',
+  첫: 'first',
 };
 
 function collectText(g) {
