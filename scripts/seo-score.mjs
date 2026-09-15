@@ -84,15 +84,53 @@ function collectParagraphs(g) {
   return out;
 }
 
-function subheadings(g) {
+function subheadingList(g) {
   return [
     ...(g.sections ?? []).map((s) => s.title),
     ...(g.steps ?? []).map((s) => s.title),
-  ].filter(Boolean).join('\n');
+  ].filter(Boolean);
+}
+
+function subheadings(g) {
+  return subheadingList(g).join('\n');
 }
 
 const norm = (s) => (s ?? '').replace(/\s+/g, '');
 const charCount = (s) => norm(s).length;
+
+// Yoast 전용 검사용 한국어 목록·패턴.
+// 전환어: 문장·문단을 잇는 접속 표현.
+const TRANSITION_WORDS = [
+  '그리고', '하지만', '그러나', '따라서', '그래서', '또한', '즉', '예를 들어',
+  '반면', '다만', '특히', '먼저', '그다음', '마지막으로', '결국', '대신',
+  '물론', '게다가', '한편', '이때', '이처럼', '그러면', '만약', '우선',
+  '즉시', '오히려', '더구나', '그런데', '왜냐하면', '이어서',
+];
+// 한국어는 접속부사보다 연결어미로 문장을 잇는다("~때문에", "~므로", "~지만").
+// 접속부사만 세면 전환어 비율이 실제보다 훨씬 낮게 나온다.
+const TRANSITION_ENDINGS = [
+  /때문에/, /(으)?므로/, /지만/, /면서/, /려면/, /는데/, /아서|어서/,
+  /거나/, /도록/, /더라도/, /은데|인데/, /으면|면\s/, /니까/, /더니/,
+];
+// 수동태(피동) 휴리스틱 — 한국어는 형태소 분석 없이 완벽히 못 잡는다. 근사값이다.
+const PASSIVE_PATTERNS = [
+  /됩니다/g, /된다/g, /되었/g, /되며/g, /되는/g, /되어/g,
+  /보입니다/g, /알려집니다/g, /주어집니다/g, /만들어집니다/g,
+  /잡힙니다/g, /걸립니다/g, /열립니다/g, /닫힙니다/g, /쓰입니다/g,
+];
+
+// 한국어 문장 분리 — 종결부호 뒤에서 끊는다.
+function splitSentences(text) {
+  return (text ?? '')
+    .split(/(?<=[.!?])\s+|\n+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 1);
+}
+
+// 어절 수 = 공백으로 나눈 토큰 수. Yoast 의 "단어 수" 에 대응한다.
+const eojeolCount = (s) => (s ?? '').trim().split(/\s+/).filter(Boolean).length;
+
+const pct = (n, d) => (d ? (n / d) * 100 : 0);
 
 // 한국어는 조사가 붙어 구문 완전일치가 거의 안 된다("후쿠오카의 다다미 호텔").
 // 그래서 토큰이 모두 있으면 일치로 본다 — 검색엔진의 한국어 토크나이징과 같은 취급이다.
@@ -149,15 +187,16 @@ function scoreGuide(g, allKeywords) {
   const tHit = keywordHit(g.title, kw);
   add('kw-title', '제목에 타깃 키워드', 10, tHit === 'full' ? 10 : tHit === 'partial' ? 6 : 0);
 
-  // 앞부분 배치 검사. 구문 완전일치가 없으면 첫 토큰의 위치로 본다.
+  // 앞부분 배치 — 명세는 "제목 초반 절반 이내". 구문 완전일치가 없으면 첫 토큰 위치로 본다.
   const titleNorm = norm(g.title);
   const exactPos = titleNorm.indexOf(norm(kw));
   const firstToken = kw.split(/\s+/).filter(Boolean)[0] ?? kw;
   const tokenPos = titleNorm.indexOf(norm(firstToken));
   const frontPos = exactPos !== -1 ? exactPos : tokenPos;
-  add('kw-title-front', '제목 앞 25자 안에 키워드', 5,
-    frontPos !== -1 && frontPos <= 25 ? 5 : 0,
-    true, frontPos === -1 ? '제목에 없음' : `${frontPos}자 위치`);
+  const halfPoint = Math.ceil(titleNorm.length / 2);
+  add('kw-title-front', '제목 초반 절반 이내에 키워드', 5,
+    frontPos !== -1 && frontPos < halfPoint ? 5 : 0,
+    true, frontPos === -1 ? '제목에 없음' : `${frontPos}/${titleNorm.length}자`);
 
   const sHit = keywordHit(g.summary, kw);
   add('kw-summary', '요약(메타설명)에 키워드', 10, sHit === 'full' ? 10 : sHit === 'partial' ? 6 : 0);
@@ -187,8 +226,25 @@ function scoreGuide(g, allKeywords) {
   add('length', `본문 길이(공백 제외 ${LEN_MIN.toLocaleString()}자 기준)`, 15, lenEarned, true, `${bodyChars}자`);
 
   // --- Additional ---
+  const subs = subheadingList(g);
   const subHit = keywordHit(subheadings(g), kw);
-  add('kw-subheading', '소제목에 키워드', 8, subHit === 'full' ? 8 : subHit === 'partial' ? 5 : 0);
+  add('kw-subheading', '소제목에 키워드', 8, subHit === 'full' ? 8 : 0);
+
+  // Yoast 전용 — 전체 소제목 중 30~75% 범위에서만 키워드를 쓴다(남발 금지).
+  // 소제목은 짧아서 키워드 전체가 들어가는 일이 드물다("후쿠오카 시내에서 3인 방이 드문 이유"
+  // 는 3토큰 중 2개). 토큰 절반 이상이면 포함으로 센다.
+  const kwTokens = kw.split(/\s+/).filter(Boolean);
+  const subsWithKw = subs.filter((s) => {
+    if (keywordHit(s, kw) === 'full') return true;
+    const hit = kwTokens.filter((t) => norm(s).includes(norm(t))).length;
+    return kwTokens.length > 1 && hit / kwTokens.length >= 0.5;
+  }).length;
+  const subRatio = pct(subsWithKw, subs.length);
+  add('subheading-ratio', '소제목 키워드 비율 30~75%', 5,
+    subs.length === 0 ? 0
+      : subRatio >= 30 && subRatio <= 75 ? 5
+        : (subRatio >= 20 && subRatio < 30) || (subRatio > 75 && subRatio <= 85) ? 3 : 0,
+    true, subs.length ? `${subRatio.toFixed(0)}% (${subsWithKw}/${subs.length})` : '소제목 없음');
 
   // 이미지 Alt — 스키마에 글별 image/imageAlt 필드가 없다. 템플릿이 도시 공용 사진의
   // alt(lib/travel-data.ts)를 쓰므로 글 키워드를 담을 수 없다. 채점에서 제외하고 사유를 남긴다.
@@ -196,10 +252,9 @@ function scoreGuide(g, allKeywords) {
 
   const occ = countOccurrences(body, kw);
   const density = bodyChars ? (occ * norm(kw).length) / bodyChars * 100 : 0;
-  const dEarned = density >= 1.0 && density <= 1.5 ? 7
-    : (density >= 0.5 && density < 1.0) || (density > 1.5 && density <= 2.5) ? 4
-      : (density >= 0.3 && density < 0.5) || (density > 2.5 && density <= 3.5) ? 2 : 0;
-  add('density', '키워드 밀도 1~1.5%', 7, dEarned, true, `${density.toFixed(2)}% (${occ}회)`);
+  const dEarned = density >= 1.0 && density <= 2.5 ? 7
+    : (density >= 0.5 && density < 1.0) || (density > 2.5 && density <= 3.5) ? 4 : 0;
+  add('density', '키워드 밀도 1~2.5%', 7, dEarned, true, `${density.toFixed(2)}% (${occ}회)`);
 
   const segments = g.slug.split('-').filter(Boolean);
   add('url-length', 'URL 간결성(60자·6토큰 이하)', 3,
@@ -221,8 +276,12 @@ function scoreGuide(g, allKeywords) {
     true, srcCount >= 1 ? 'source-link는 dofollow' : '출처 없음');
 
   // --- 3. 제목 가독성 ---
+  // 명세는 한글 25~35자. 저장소 CONTENT_GUIDE 는 45자 이하라서, 45자까지는 부분 점수를 준다.
   const titleLen = (g.title ?? '').length;
-  add('title-length', '제목 45자 이하', 4, titleLen > 0 && titleLen <= 45 ? 4 : 0, true, `${titleLen}자`);
+  add('title-length', '제목 25~35자(한글 기준)', 4,
+    titleLen >= 25 && titleLen <= 35 ? 4
+      : titleLen > 0 && titleLen <= 45 ? 2 : 0,
+    true, `${titleLen}자`);
   add('title-number', '제목에 숫자', 3, /\d/.test(g.title ?? '') ? 3 : 0);
   const pw = POWER_WORDS.find((w) => (g.title ?? '').includes(w));
   add('title-power', '제목에 파워워드', 3, pw ? 3 : 0, true, pw ?? '없음');
@@ -241,6 +300,53 @@ function scoreGuide(g, allKeywords) {
     true, `최장 ${maxPara}자`);
 
   add('media', '이미지·미디어 포함', 3, 0, false, '템플릿이 도시 사진을 삽입');
+
+  // Yoast 전용 — 20어절 초과 문장이 25% 이하
+  const sentences = paras.flatMap((p) => splitSentences(p));
+  const longSentences = sentences.filter((s) => eojeolCount(s) > 20).length;
+  const longRatio = pct(longSentences, sentences.length);
+  add('sentence-length', '20어절 초과 문장 25% 이하', 4,
+    sentences.length === 0 ? 0 : longRatio <= 25 ? 4 : longRatio <= 35 ? 2 : 0,
+    true, `${longRatio.toFixed(0)}% (${longSentences}/${sentences.length})`);
+
+  // Yoast 전용 — 소제목 사이 본문이 300어절을 넘지 않는다
+  const sectionWordCounts = (g.sections ?? []).map((s) =>
+    (s.paragraphs ?? []).reduce((a, p) => a + eojeolCount(p), 0)
+    + (s.bullets ?? []).reduce((a, b) => a + eojeolCount(b), 0));
+  const maxSectionWords = sectionWordCounts.length ? Math.max(...sectionWordCounts) : 0;
+  add('section-text-length', '소제목 간 본문 300어절 이하', 3,
+    maxSectionWords <= 300 ? 3 : maxSectionWords <= 400 ? 2 : 0,
+    true, `최장 ${maxSectionWords}어절`);
+
+  // Yoast 전용 — 수동태 10% 이하. 형태소 분석 없이 어미 패턴으로 재는 근사값이다.
+  const passiveHits = sentences.filter((s) =>
+    PASSIVE_PATTERNS.some((re) => { re.lastIndex = 0; return re.test(s); })).length;
+  const passiveRatio = pct(passiveHits, sentences.length);
+  add('passive-voice', '수동태 10% 이하(휴리스틱)', 3,
+    sentences.length === 0 ? 0 : passiveRatio <= 10 ? 3 : passiveRatio <= 25 ? 2 : 0,
+    true, `${passiveRatio.toFixed(0)}%`);
+
+  // Yoast 전용 — 전환어 포함 문장 30% 이상
+  const transitionHits = sentences.filter((s) =>
+    TRANSITION_WORDS.some((w) => s.includes(w))
+    || TRANSITION_ENDINGS.some((re) => re.test(s))).length;
+  const transitionRatio = pct(transitionHits, sentences.length);
+  add('transition-words', '전환어 포함 문장 30% 이상', 4,
+    sentences.length === 0 ? 0 : transitionRatio >= 30 ? 4 : transitionRatio >= 20 ? 2 : 0,
+    true, `${transitionRatio.toFixed(0)}%`);
+
+  // Yoast 전용 — 같은 단어로 시작하는 문장이 3개 연속이면 안 된다
+  let worstRun = 0;
+  let run = 1;
+  for (let i = 1; i < sentences.length; i += 1) {
+    const prev = sentences[i - 1].trim().split(/\s+/)[0];
+    const cur = sentences[i].trim().split(/\s+/)[0];
+    run = prev && cur && prev === cur ? run + 1 : 1;
+    worstRun = Math.max(worstRun, run);
+  }
+  add('consecutive-start', '3연속 동일 시작 문장 없음', 3,
+    sentences.length === 0 ? 0 : worstRun < 3 ? 3 : worstRun === 3 ? 1 : 0,
+    true, `최대 ${Math.max(worstRun, 1)}연속`);
 
   const faqCount = (g.faq ?? []).length;
   add('faq', 'FAQ 2개 이상(구조화·AI검색 대응)', 5, faqCount >= 2 ? 5 : faqCount === 1 ? 2 : 0,
