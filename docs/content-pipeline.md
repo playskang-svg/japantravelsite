@@ -56,3 +56,16 @@ skills/posting/SKILL.md  반자동 발행 워크플로
 주제 선정 → `content:new` → 본문 작성 → `content:check` → 로컬 확인 → **사람 승인** → `npm run deploy` → GSC·네이버 색인 제출 → 커밋.
 
 자세한 절차와 작성 규칙은 `skills/posting/SKILL.md` 에 있다.
+
+## GitHub Actions 자동배포 조건
+
+`.github/workflows/seo-auto-publish.yml` 은 `main` 브랜치로의 모든 푸시에서 실행되지만,
+`seo-publish` 잡은 `if: contains(github.event.head_commit.message, '[SEO 발행]')` 조건이 있어
+**head 커밋 메시지에 `[SEO 발행]` 문자열이 없으면 스킵된다.**
+
+- 일반 머지 커밋("Merge pull request #N ...")에는 이 마커가 자동으로 붙지 않는다. PR을 머지해도
+  배포가 스킵될 수 있다는 뜻이다.
+- 배포를 트리거하려면 (a) 스쿼시 머지 시 커밋 제목에 마커를 넣거나, (b) 마커가 포함된 커밋을
+  `main` 에 직접 푸시해야 한다.
+- 콘텐츠(JSON)만 머지하고 마커 없는 커밋이 이어지면, 다음번 마커 포함 커밋이 그 사이 쌓인
+  콘텐츠까지 한 번에 배포한다 (`npm run deploy` 가 그 시점의 `main` 전체를 빌드·배포하므로).
