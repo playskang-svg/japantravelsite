@@ -16,6 +16,7 @@
     "indexnow:all": "node scripts/ping-indexnow.mjs --all",
     "content:new": "node scripts/new-guide.mjs",
     "content:check": "node scripts/check-content.mjs",
+    "seo:score": "node scripts/seo-score.mjs",
     "prebuild": "node scripts/check-content.mjs",
     "predeploy": "node scripts/check-content.mjs",
     "db:generate": "drizzle-kit generate",
