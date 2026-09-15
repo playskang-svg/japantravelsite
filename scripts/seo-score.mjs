@@ -23,10 +23,16 @@ function argFlag(name) {
   return i >= 0 ? args[i + 1] : undefined;
 }
 
-// 제목 후킹용 파워워드. RankMath의 power word 검사를 한국어로 옮긴 목록이다.
+// RankMath의 power word(주목·호기심)와 emotion word(감정)를 한국어로 나눠 옮긴 목록.
+// 원본 검사는 영문 기준이라 한국어 대응 목록을 직접 만들었다.
 const POWER_WORDS = [
-  '총정리', '완벽', '필수', '최신', '기준', '방법', '비교', '얼마', '언제', '어디',
-  '실패', '주의', '무료', '한눈에', '진짜', '차이', '가능', '추천', '체크리스트', '꿀팁',
+  '총정리', '완벽', '필수', '최신', '한눈에', '체크리스트', '꿀팁', '비교',
+  '기준', '방법', '얼마', '언제', '어디', '차이', '추천', '정리',
+];
+const EMOTION_WORDS = [
+  '실패', '후회', '놓치', '손해', '억울', '걱정', '불안', '안심', '편하게',
+  '쉽게', '확실', '진짜', '헷갈', '막막', '당황', '아깝', '다행', '무료',
+  '공짜', '주의', '안 되는', '안되는', '못하', '괜찮', '조심',
 ];
 
 // 한글 키워드 ↔ 영문 slug 토큰. slug 검사에 쓴다.
@@ -64,6 +70,18 @@ function collectText(g) {
   (g.cautions ?? []).forEach((c) => { push(c.title); push(c.body); });
   (g.faq ?? []).forEach((f) => { push(f.question); push(f.answer); });
   return out.join('\n');
+}
+
+// 단락 길이 검사용 — 합치지 않고 문단 단위로 모은다.
+function collectParagraphs(g) {
+  const out = [];
+  const push = (v) => { if (typeof v === 'string' && v.trim()) out.push(v.trim()); };
+  push(g.answer);
+  (g.steps ?? []).forEach((s) => push(s.body));
+  (g.sections ?? []).forEach((s) => (s.paragraphs ?? []).forEach(push));
+  (g.cautions ?? []).forEach((c) => push(c.body));
+  (g.faq ?? []).forEach((f) => push(f.answer));
+  return out;
 }
 
 function subheadings(g) {
@@ -172,11 +190,22 @@ function scoreGuide(g, allKeywords) {
   const subHit = keywordHit(subheadings(g), kw);
   add('kw-subheading', '소제목에 키워드', 8, subHit === 'full' ? 8 : subHit === 'partial' ? 5 : 0);
 
+  // 이미지 Alt — 스키마에 글별 image/imageAlt 필드가 없다. 템플릿이 도시 공용 사진의
+  // alt(lib/travel-data.ts)를 쓰므로 글 키워드를 담을 수 없다. 채점에서 제외하고 사유를 남긴다.
+  add('image-alt', '이미지 Alt에 키워드', 4, 0, false, '스키마에 글별 image/imageAlt 없음');
+
   const occ = countOccurrences(body, kw);
   const density = bodyChars ? (occ * norm(kw).length) / bodyChars * 100 : 0;
-  const dEarned = density >= 0.5 && density <= 2.5 ? 7
-    : (density >= 0.3 && density < 0.5) || (density > 2.5 && density <= 3.5) ? 3 : 0;
-  add('density', '키워드 밀도 0.5~2.5%', 7, dEarned, true, `${density.toFixed(2)}% (${occ}회)`);
+  const dEarned = density >= 1.0 && density <= 1.5 ? 7
+    : (density >= 0.5 && density < 1.0) || (density > 1.5 && density <= 2.5) ? 4
+      : (density >= 0.3 && density < 0.5) || (density > 2.5 && density <= 3.5) ? 2 : 0;
+  add('density', '키워드 밀도 1~1.5%', 7, dEarned, true, `${density.toFixed(2)}% (${occ}회)`);
+
+  const segments = g.slug.split('-').filter(Boolean);
+  add('url-length', 'URL 간결성(60자·6토큰 이하)', 3,
+    g.slug.length <= 60 && segments.length <= 6 ? 3
+      : g.slug.length <= 75 && segments.length <= 8 ? 2 : 0,
+    true, `${g.slug.length}자·${segments.length}토큰`);
 
   const internal = (g.relatedGuideSlugs ?? []).length;
   add('internal-link', '내부링크(관련 글)', 5, internal >= 2 ? 5 : internal === 1 ? 3 : 0,
@@ -186,12 +215,32 @@ function scoreGuide(g, allKeywords) {
   add('external-link', '외부 1차 출처 2곳 이상', 5, srcCount >= 2 ? 5 : srcCount === 1 ? 3 : 0,
     true, `${srcCount}곳`);
 
-  // --- Title / Readability ---
+  // 출처는 components/source-link.tsx 가 rel="noopener noreferrer" 로 렌더한다 —
+  // nofollow 가 없으므로 DoFollow 다. 제휴 링크만 rel="sponsored" 로 분리돼 있다.
+  add('external-dofollow', '외부 DoFollow 링크 1개 이상', 3, srcCount >= 1 ? 3 : 0,
+    true, srcCount >= 1 ? 'source-link는 dofollow' : '출처 없음');
+
+  // --- 3. 제목 가독성 ---
   const titleLen = (g.title ?? '').length;
   add('title-length', '제목 45자 이하', 4, titleLen > 0 && titleLen <= 45 ? 4 : 0, true, `${titleLen}자`);
   add('title-number', '제목에 숫자', 3, /\d/.test(g.title ?? '') ? 3 : 0);
   const pw = POWER_WORDS.find((w) => (g.title ?? '').includes(w));
   add('title-power', '제목에 파워워드', 3, pw ? 3 : 0, true, pw ?? '없음');
+  const ew = EMOTION_WORDS.find((w) => (g.title ?? '').includes(w));
+  add('title-emotion', '제목에 감정 단어', 3, ew ? 3 : 0, true, ew ?? '없음');
+
+  // --- 4. 콘텐츠 가독성 ---
+  // 목차는 app/guide/[slug]/page.tsx 의 <aside className="article-toc"> 가 항상 만든다.
+  // 글마다 달라지지 않으므로 채점에서 제외한다.
+  add('toc', '목차 블록', 3, 0, false, '템플릿이 자동 생성(article-toc)');
+
+  const paras = collectParagraphs(g);
+  const maxPara = paras.length ? Math.max(...paras.map((p) => charCount(p))) : 0;
+  add('paragraph-length', '단락 길이(최장 300자 이하)', 4,
+    maxPara > 0 && maxPara <= 300 ? 4 : maxPara <= 400 ? 2 : 0,
+    true, `최장 ${maxPara}자`);
+
+  add('media', '이미지·미디어 포함', 3, 0, false, '템플릿이 도시 사진을 삽입');
 
   const faqCount = (g.faq ?? []).length;
   add('faq', 'FAQ 2개 이상(구조화·AI검색 대응)', 5, faqCount >= 2 ? 5 : faqCount === 1 ? 2 : 0,
