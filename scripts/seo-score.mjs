@@ -1,0 +1,254 @@
+#!/usr/bin/env node
+// RankMath 채점 기준을 이 사이트 스키마에 맞춘 온페이지 SEO 점수 계산기.
+// 플러그인을 설치하는 게 아니라, RankMath가 보는 항목만 같은 방식으로 본다.
+// 사용: node scripts/seo-score.mjs [--min 80] [--slug <slug>] [--json]
+
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const GUIDE_DIR = join(ROOT, 'content/guides');
+
+const args = process.argv.slice(2);
+const MIN = Number(argFlag('--min') ?? 80);
+// 본문 길이 만점 기준. RankMath 영어 기준(600단어)은 한국어로 약 1,300~1,500자다.
+// 팁스피디아는 2,000자를 자체 규칙으로 쓰고 있어 기본값은 1,500자로 두고 플래그로 조정한다.
+const LEN_MIN = Number(argFlag('--len-min') ?? 1500);
+const ONLY = argFlag('--slug');
+const AS_JSON = args.includes('--json');
+
+function argFlag(name) {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : undefined;
+}
+
+// 제목 후킹용 파워워드. RankMath의 power word 검사를 한국어로 옮긴 목록이다.
+const POWER_WORDS = [
+  '총정리', '완벽', '필수', '최신', '기준', '방법', '비교', '얼마', '언제', '어디',
+  '실패', '주의', '무료', '한눈에', '진짜', '차이', '가능', '추천', '체크리스트', '꿀팁',
+];
+
+// 한글 키워드 ↔ 영문 slug 토큰. slug 검사에 쓴다.
+const SLUG_TOKENS = {
+  후쿠오카: 'fukuoka', 오사카: 'osaka', 도쿄: 'tokyo', 교토: 'kyoto', 삿포로: 'sapporo',
+  유후인: 'yufuin', 벳푸: 'beppu', 나가사키: 'nagasaki', 구마모토: 'kumamoto',
+  오키나와: 'okinawa', 다카마츠: 'takamatsu', 마츠야마: 'matsuyama', 하코다테: 'hakodate',
+  하카타: 'hakata', 난바: 'namba', 우메다: 'umeda', 텐진: 'tenjin', 신주쿠: 'shinjuku',
+  시부야: 'shibuya', 김해: 'gimhae', 인천: 'incheon', 대구: 'daegu', 제주: 'jeju',
+  호텔: 'hotel', 숙소: 'stay', 료칸: 'ryokan', 온천: 'onsen', 항공권: 'flight',
+  비행기: 'flight', 다다미: 'tatami', 가족: 'family', 혼자: 'solo', 커넥팅: 'connecting',
+  캡슐: 'capsule', 지하철: 'subway', 패스: 'pass', 이심: 'esim', 유심: 'sim',
+  환전: 'exchange', 면세: 'taxfree', 입장권: 'ticket', 전망대: 'observation',
+  '3인': '3-person', '4인': '4-person', 당일치기: 'day-trip', 예매: 'booking',
+  땡처리: 'last-minute', 보조배터리: 'powerbank', 짐: 'luggage', 대욕장: 'onsen',
+};
+
+function collectText(g) {
+  const out = [];
+  const push = (v) => { if (typeof v === 'string' && v.trim()) out.push(v); };
+  push(g.answer);
+  (g.steps ?? []).forEach((s) => { push(s.title); push(s.body); });
+  (g.checklist ?? []).forEach(push);
+  (g.sections ?? []).forEach((s) => {
+    push(s.title);
+    (s.paragraphs ?? []).forEach(push);
+    (s.bullets ?? []).forEach(push);
+  });
+  if (g.comparison) {
+    push(g.comparison.caption);
+    (g.comparison.headers ?? []).forEach(push);
+    (g.comparison.rows ?? []).forEach((r) => r.forEach(push));
+  }
+  (g.mistakes ?? []).forEach(push);
+  (g.cautions ?? []).forEach((c) => { push(c.title); push(c.body); });
+  (g.faq ?? []).forEach((f) => { push(f.question); push(f.answer); });
+  return out.join('\n');
+}
+
+function subheadings(g) {
+  return [
+    ...(g.sections ?? []).map((s) => s.title),
+    ...(g.steps ?? []).map((s) => s.title),
+  ].filter(Boolean).join('\n');
+}
+
+const norm = (s) => (s ?? '').replace(/\s+/g, '');
+const charCount = (s) => norm(s).length;
+
+// 한국어는 조사가 붙어 구문 완전일치가 거의 안 된다("후쿠오카의 다다미 호텔").
+// 그래서 토큰이 모두 있으면 일치로 본다 — 검색엔진의 한국어 토크나이징과 같은 취급이다.
+// 구문 완전일치는 제목 앞부분 검사(위치가 의미 있는 곳)에서만 따로 본다.
+function keywordHit(haystack, kw) {
+  if (!kw) return 'none';
+  const h = norm(haystack);
+  if (h.includes(norm(kw))) return 'full';
+  const tokens = kw.split(/\s+/).filter(Boolean);
+  if (tokens.length > 1 && tokens.every((t) => h.includes(norm(t)))) return 'full';
+  return 'none';
+}
+
+function countText(haystack, needle) {
+  const h = norm(haystack);
+  const k = norm(needle);
+  if (!k) return 0;
+  let n = 0;
+  let i = h.indexOf(k);
+  while (i !== -1) { n += 1; i = h.indexOf(k, i + k.length); }
+  return n;
+}
+
+// 토큰이 함께 나타난 횟수의 근사값 — 가장 적게 나온 토큰 수를 쓴다.
+function countOccurrences(haystack, kw) {
+  const exact = countText(haystack, kw);
+  const tokens = kw.split(/\s+/).filter(Boolean);
+  if (tokens.length <= 1) return exact;
+  const perToken = tokens.map((t) => countText(haystack, t));
+  return Math.max(exact, Math.min(...perToken));
+}
+
+function scoreGuide(g, allKeywords) {
+  const kw = g.targetKeyword?.trim();
+  const body = collectText(g);
+  const bodyChars = charCount(body);
+  const tests = [];
+  const add = (id, label, weight, earned, applicable = true, note = '') =>
+    tests.push({ id, label, weight, earned, applicable, note });
+
+  if (!kw) {
+    return {
+      slug: g.slug,
+      title: g.title,
+      keyword: null,
+      score: 0,
+      bodyChars,
+      tests: [],
+      blockers: ['targetKeyword 없음 — 채점 불가'],
+    };
+  }
+
+  // --- Basic SEO ---
+  const tHit = keywordHit(g.title, kw);
+  add('kw-title', '제목에 타깃 키워드', 10, tHit === 'full' ? 10 : tHit === 'partial' ? 6 : 0);
+
+  // 앞부분 배치 검사. 구문 완전일치가 없으면 첫 토큰의 위치로 본다.
+  const titleNorm = norm(g.title);
+  const exactPos = titleNorm.indexOf(norm(kw));
+  const firstToken = kw.split(/\s+/).filter(Boolean)[0] ?? kw;
+  const tokenPos = titleNorm.indexOf(norm(firstToken));
+  const frontPos = exactPos !== -1 ? exactPos : tokenPos;
+  add('kw-title-front', '제목 앞 25자 안에 키워드', 5,
+    frontPos !== -1 && frontPos <= 25 ? 5 : 0,
+    true, frontPos === -1 ? '제목에 없음' : `${frontPos}자 위치`);
+
+  const sHit = keywordHit(g.summary, kw);
+  add('kw-summary', '요약(메타설명)에 키워드', 10, sHit === 'full' ? 10 : sHit === 'partial' ? 6 : 0);
+
+  const slugTokens = Object.entries(SLUG_TOKENS)
+    .filter(([ko]) => norm(kw).includes(norm(ko)))
+    .map(([, en]) => en);
+  if (slugTokens.length === 0) {
+    add('kw-slug', 'slug에 키워드(영문 변환)', 5, 0, false, '변환 사전에 없는 키워드');
+  } else {
+    const hit = slugTokens.filter((t) => g.slug.includes(t));
+    add('kw-slug', 'slug에 키워드(영문 변환)', 5,
+      hit.length === slugTokens.length ? 5 : hit.length > 0 ? 3 : 0,
+      true, `${hit.length}/${slugTokens.length} 일치`);
+  }
+
+  const leadHit = keywordHit(g.answer, kw);
+  add('kw-lead', '본문 앞부분(answer)에 키워드', 10,
+    leadHit === 'full' ? 10 : leadHit === 'partial' ? 6 : 0);
+
+  const bodyHit = keywordHit(body, kw);
+  add('kw-body', '본문에 키워드 존재', 5, bodyHit === 'full' ? 5 : bodyHit === 'partial' ? 3 : 0);
+
+  const lenEarned = bodyChars >= LEN_MIN ? 15
+    : bodyChars >= LEN_MIN * 0.75 ? 10
+      : bodyChars >= LEN_MIN * 0.5 ? 5 : 0;
+  add('length', `본문 길이(공백 제외 ${LEN_MIN.toLocaleString()}자 기준)`, 15, lenEarned, true, `${bodyChars}자`);
+
+  // --- Additional ---
+  const subHit = keywordHit(subheadings(g), kw);
+  add('kw-subheading', '소제목에 키워드', 8, subHit === 'full' ? 8 : subHit === 'partial' ? 5 : 0);
+
+  const occ = countOccurrences(body, kw);
+  const density = bodyChars ? (occ * norm(kw).length) / bodyChars * 100 : 0;
+  const dEarned = density >= 0.5 && density <= 2.5 ? 7
+    : (density >= 0.3 && density < 0.5) || (density > 2.5 && density <= 3.5) ? 3 : 0;
+  add('density', '키워드 밀도 0.5~2.5%', 7, dEarned, true, `${density.toFixed(2)}% (${occ}회)`);
+
+  const internal = (g.relatedGuideSlugs ?? []).length;
+  add('internal-link', '내부링크(관련 글)', 5, internal >= 2 ? 5 : internal === 1 ? 3 : 0,
+    true, `${internal}개`);
+
+  const srcCount = (g.sources ?? []).length || (g.source ? 1 : 0);
+  add('external-link', '외부 1차 출처 2곳 이상', 5, srcCount >= 2 ? 5 : srcCount === 1 ? 3 : 0,
+    true, `${srcCount}곳`);
+
+  // --- Title / Readability ---
+  const titleLen = (g.title ?? '').length;
+  add('title-length', '제목 45자 이하', 4, titleLen > 0 && titleLen <= 45 ? 4 : 0, true, `${titleLen}자`);
+  add('title-number', '제목에 숫자', 3, /\d/.test(g.title ?? '') ? 3 : 0);
+  const pw = POWER_WORDS.find((w) => (g.title ?? '').includes(w));
+  add('title-power', '제목에 파워워드', 3, pw ? 3 : 0, true, pw ?? '없음');
+
+  const faqCount = (g.faq ?? []).length;
+  add('faq', 'FAQ 2개 이상(구조화·AI검색 대응)', 5, faqCount >= 2 ? 5 : faqCount === 1 ? 2 : 0,
+    true, `${faqCount}개`);
+
+  const applicable = tests.filter((t) => t.applicable);
+  const totalWeight = applicable.reduce((a, t) => a + t.weight, 0);
+  const earned = applicable.reduce((a, t) => a + t.earned, 0);
+  const score = totalWeight ? Math.round((earned / totalWeight) * 100) : 0;
+
+  const blockers = [];
+  const dup = allKeywords.get(norm(kw));
+  if (dup && dup.length > 1) {
+    blockers.push(`키워드 중복(카니발라이제이션): ${dup.join(', ')}`);
+  }
+
+  return { slug: g.slug, title: g.title, keyword: kw, score, bodyChars, tests, blockers };
+}
+
+// --- run ---
+const files = readdirSync(GUIDE_DIR).filter((f) => f.endsWith('.json'));
+const guides = files.map((f) => JSON.parse(readFileSync(join(GUIDE_DIR, f), 'utf8')));
+
+const allKeywords = new Map();
+for (const g of guides) {
+  const k = norm(g.targetKeyword ?? '');
+  if (!k) continue;
+  if (!allKeywords.has(k)) allKeywords.set(k, []);
+  allKeywords.get(k).push(g.slug);
+}
+
+const target = ONLY ? guides.filter((g) => g.slug === ONLY) : guides;
+const results = target.map((g) => scoreGuide(g, allKeywords)).sort((a, b) => a.score - b.score);
+
+if (AS_JSON) {
+  console.log(JSON.stringify({ min: MIN, results }, null, 2));
+} else {
+  const pass = results.filter((r) => r.score >= MIN).length;
+  console.log(`\nRankMath 기준 온페이지 점수 — ${results.length}편 (기준 ${MIN}점)\n`);
+  console.log('점수  글                                        길이     미달 항목');
+  console.log('─'.repeat(100));
+  for (const r of results) {
+    const fails = r.tests
+      .filter((t) => t.applicable && t.earned < t.weight)
+      .map((t) => `${t.label}${t.note ? `(${t.note})` : ''}`);
+    const mark = r.score >= MIN ? ' ' : '!';
+    console.log(
+      `${mark}${String(r.score).padStart(3)}  ${(r.slug ?? '').padEnd(42)}  ${String(r.bodyChars).padStart(5)}자  ${fails.slice(0, 3).join(' · ') || '-'}`
+    );
+    if (fails.length > 3) console.log(`      ${' '.repeat(42)}         + ${fails.length - 3}개 더`);
+    for (const b of r.blockers) console.log(`      ⚠ ${b}`);
+  }
+  console.log('─'.repeat(100));
+  console.log(`통과 ${pass}/${results.length} · 평균 ${Math.round(results.reduce((a, r) => a + r.score, 0) / results.length)}점\n`);
+}
+
+const failed = results.filter((r) => r.score < MIN);
+if (failed.length && !AS_JSON) {
+  process.exitCode = 1;
+}
