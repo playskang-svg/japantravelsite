@@ -216,6 +216,27 @@ const customGuideMap: Record<string, GuideAffiliateItem[]> = {
     { id: 'osaka-amazing-pass', type: 'ticket', highlightReason: '가족 단위로 쓰기 좋은 오사카 주유패스' },
     { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: '가족 여행 필수 코스 USJ 1일권' },
   ],
+
+  // 29. 도쿄 스카이트리 티켓 비교
+  'tokyo-skytree-tembo-deck-vs-galleria': [
+    { id: 'tokyo-skytree-combo-ticket', type: 'ticket', highlightReason: '이 글에서 비교한 텐보데크+텐보갈러리아 세트권' },
+    { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '도쿄 반대편 전망 명소 시부야 스카이' },
+    { id: 'hotel-gracery-shinjuku', type: 'hotel', highlightReason: '도쿄 도심 신주쿠 추천 호텔' },
+  ],
+
+  // 30. 후쿠오카 마린월드 우미노나카미치
+  'fukuoka-marine-world-uminonakamichi-guide': [
+    { id: 'marine-world-uminonakamichi-ticket', type: 'ticket', highlightReason: '이 글에서 소개한 마린월드 우미노나카미치 입장권' },
+    { id: 'fukuoka-tourist-city-pass', type: 'ticket', highlightReason: '후쿠오카 시내 이동에 유용한 시티패스' },
+    { id: 'jr-kyushu-hotel-blossom-hakata-chuo', type: 'hotel', highlightReason: '하카타역 도보 2분 초역세권 호텔' },
+  ],
+
+  // 31. 후쿠오카타워 전망대
+  'fukuoka-tower-observation-deck-guide': [
+    { id: 'fukuoka-tower-observation-ticket', type: 'ticket', highlightReason: '이 글에서 소개한 후쿠오카타워 전망대 입장권' },
+    { id: 'marine-world-uminonakamichi-ticket', type: 'ticket', highlightReason: '모모치 인근에서 함께 즐기기 좋은 마린월드' },
+    { id: 'hotel-monterey-fukuoka', type: 'hotel', highlightReason: '텐진 쇼핑가 도보권의 후쿠오카 호텔' },
+  ],
 };
 
 // 도시별 기본 fallback 목록
