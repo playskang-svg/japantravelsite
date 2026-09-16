@@ -129,6 +129,8 @@
 
 | 발행일 | slug | 타깃 검색어 |
 |---|---|---|
+| 2026-09-16 | japan-autumn-foliage-2026-forecast | 일본 단풍 시기 2026 |
+| 2026-09-16 | japan-onsen-tattoo-policy-guide | 일본 온천 문신 정책 |
 | 2026-09-16 | donkihote-cosmetics-popular-categories | 일본 돈키호테 꼭 사야할 화장품 베스트 7 |
 | 2026-09-16 | suntory-kakubin-price-where-to-buy | 일본 위스키 산토리 가쿠빈 가격 구매처 |
 | 2026-09-16 | uniqlo-japan-korea-price-compare | 일본 유니클로 GU 면세 가격 비교 |
