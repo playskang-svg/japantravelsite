@@ -93,6 +93,21 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           <div><p className="kicker">정확한 호텔명과 위치로 선택</p><h2>{city.name} 숙소 추천 & 핵심 조건 비교</h2></div>
           <p className="section-note">평점 순위가 아니라 공항·역 출구·마지막 일정에 맞는지 직접 확인하고 선택합니다.</p>
         </div>
+        {city.hotels.length === 0 ? (
+          <div className="stay-closing-card">
+            <BedDouble size={22} />
+            <div>
+              <h2>{city.name} 숙소는 조건별 고르는 법으로 안내합니다</h2>
+              <p>
+                아직 {city.name}의 개별 호텔 비교표는 준비 중입니다. 대신 인원·위치·온천·예산 조건으로 숙소를 좁히는 방법을 정리한 페이지에서
+                {city.name} 지역을 검색해 보세요.
+              </p>
+              <Link href="/stay" className="card-link">
+                숙소 고르는 법 전체 보기 <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        ) : (
         <div className="hotel-showcase-list">
           {city.hotels.map((hotel) => {
             return (
@@ -201,8 +216,10 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             );
           })}
         </div>
+        )}
       </section>
 
+      {city.tickets.length > 0 && (
       <section className="ticket-ledger" id="tickets">
         <div className="content-section">
           <div className="section-heading inverse">
@@ -234,6 +251,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           <p className="affiliate-ledger-note">제휴 버튼이 표시되는 경우 사이트 운영자가 수수료를 받을 수 있습니다. 가격·재고·취소 조건은 결제 직전 판매처에서 다시 확인하세요.</p>
         </div>
       </section>
+      )}
 
       <section className="content-section">
         <div className="section-heading">
