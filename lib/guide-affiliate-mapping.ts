@@ -237,6 +237,27 @@ const customGuideMap: Record<string, GuideAffiliateItem[]> = {
     { id: 'marine-world-uminonakamichi-ticket', type: 'ticket', highlightReason: '모모치 인근에서 함께 즐기기 좋은 마린월드' },
     { id: 'hotel-monterey-fukuoka', type: 'hotel', highlightReason: '텐진 쇼핑가 도보권의 후쿠오카 호텔' },
   ],
+
+  // 32. 시부야엑셀호텔도큐
+  'shibuya-station-direct-hotel-excel-tokyu': [
+    { id: 'shibuya-excel-hotel-tokyu', type: 'hotel', highlightReason: '이 글에서 소개한 시부야역 직결 호텔' },
+    { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '시부야역에서 도보로 갈 수 있는 대표 전망대' },
+    { id: 'tokyo-skytree-combo-ticket', type: 'ticket', highlightReason: '아사쿠사와 묶어 가기 좋은 스카이트리' },
+  ],
+
+  // 33. 호텔 몬토레 그라스미어 오사카
+  'osaka-namba-station-hotel-monterey-grasmere': [
+    { id: 'hotel-monterey-grasmere-osaka', type: 'hotel', highlightReason: '이 글에서 소개한 난바역 도보 1분 직결 호텔' },
+    { id: 'osaka-amazing-pass', type: 'ticket', highlightReason: '난바 인근 이동에 유용한 오사카 주유패스' },
+    { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: '오사카 여행 핵심 USJ 1일 입장권' },
+  ],
+
+  // 34. 더 파크프론트 호텔(USJ)
+  'usj-park-front-hotel-guide': [
+    { id: 'park-front-hotel-usj', type: 'hotel', highlightReason: '이 글에서 소개한 USJ 메인게이트 도보 1분 공식 파트너 호텔' },
+    { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: '파크 입장 필수 1일 스튜디오 패스' },
+    { id: 'usj-universal-express-pass', type: 'ticket', highlightReason: '인기 어트랙션 대기시간 단축 익스프레스 패스' },
+  ],
 };
 
 // 도시별 기본 fallback 목록
