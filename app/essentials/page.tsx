@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 };
 
 const sourceGroups = [
-  { title: '입국·세관', detail: '출발일의 입국 절차, 면세 범위, 반입 제한은 정부 공식 안내에서 확인합니다.', label: 'Visit Japan Web', url: 'https://www.vjw.digital.go.jp/' },
+  { title: '입국·세관', detail: '출발일의 입국 절차, 면세 범위, 반입 제한은 정부 공식 안내에서 확인합니다.', label: 'Visit Japan Web', url: 'https://services.digital.go.jp/ko/visit-japan-web/' },
   { title: '여행 계획', detail: '교통, 안전, 기본 예절과 지역별 공식 관광정보의 출발점입니다.', label: '일본정부관광국', url: 'https://www.japan.travel/ko/plan/' },
-  { title: '안전·재난', detail: '지진·태풍 등 재난 발생 시 공식 알림과 행동 지침을 확인합니다.', label: 'JNTO Safety Tips', url: 'https://www.japan.travel/en/app/safety-tips/' },
+  { title: '안전·재난', detail: '지진·태풍 등 재난 발생 시 공식 알림과 행동 지침을 확인합니다.', label: 'JNTO Safety Tips', url: 'https://www.jnto.go.jp/safety-tips/kor/' },
 ];
 
 const departurePlan = [

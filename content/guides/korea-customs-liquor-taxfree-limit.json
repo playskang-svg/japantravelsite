@@ -104,8 +104,8 @@
   ],
   "source": {
     "label": "관세청 공식 - 여행자 휴대품 통관 안내",
-    "url": "http://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do",
-    "checkedAt": "2026-09-15"
+    "url": "https://www.customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do",
+    "checkedAt": "2026-09-16"
   },
   "relatedGuideSlugs": [
     "japan-taxfree-item-customs-rule"
