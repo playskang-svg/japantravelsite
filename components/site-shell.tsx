@@ -1,31 +1,29 @@
 import { Search } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { MobileNav } from '@/components/mobile-nav';
+import { SiteNav } from '@/components/site-nav';
+import { navSections } from '@/lib/site-nav';
 
 export function SiteHeader() {
   return (
     <header className="site-header">
-      <Link className="brand" href="/" aria-label="일본여행 준비의 모든 것 홈">
-        <span className="brand-mark">日</span>
-        <span>
+      <div className="site-header-bar">
+        <SiteNav />
+        <Link className="brand" href="/" aria-label="일본여행 준비의 모든 것 홈">
+          <span className="brand-mark">日</span>
           <strong>일본여행 준비의 모든 것</strong>
-          <small>도시·관광지별 실전 체크리스트</small>
-        </span>
-      </Link>
-      <nav aria-label="주요 메뉴">
-        <Link href="/#cities">도시</Link>
-        <Link href="/#landmarks">랜드마크</Link>
-        <Link href="/stay">숙소</Link>
-        <Link href="/essentials">기본정보</Link>
-        <Link href="/guides">테마여행</Link>
-        <Link href="/deals">할인</Link>
+        </Link>
+        <Link className="header-search" href="/#search" aria-label="여행 정보 검색">
+          <Search size={21} aria-hidden="true" />
+        </Link>
+      </div>
+      <nav className="site-quicknav" aria-label="주요 메뉴">
+        {navSections.map((item) => (
+          <Link key={item.label} href={item.href ?? item.children![0].href}>
+            {item.label}
+          </Link>
+        ))}
       </nav>
-      <Link className="header-search" href="/#search" aria-label="여행 정보 검색">
-        <Search size={18} aria-hidden="true" />
-        <span>검색</span>
-      </Link>
-      <MobileNav />
     </header>
   );
 }
