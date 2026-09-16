@@ -272,6 +272,20 @@ const customGuideMap: Record<string, GuideAffiliateItem[]> = {
     { id: 'fukuoka-tourist-city-pass', type: 'ticket', highlightReason: '후쿠오카 시내 이동에 유용한 시티패스' },
     { id: 'fukuoka-tower-observation-ticket', type: 'ticket', highlightReason: '후쿠오카 대표 랜드마크 전망대' },
   ],
+
+  // 37. 팀랩플래닛츠 도쿄
+  'teamlab-planets-tokyo-ticket-price': [
+    { id: 'teamlab-planets-entrance-pass', type: 'ticket', highlightReason: '이 글에서 소개한 팀랩플래닛츠 도쿄 입장권' },
+    { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '도쿄 야경과 함께 보기 좋은 대표 전망대' },
+    { id: 'hotel-gracery-shinjuku', type: 'hotel', highlightReason: '도쿄 도심 신주쿠 추천 호텔' },
+  ],
+
+  // 38. 후쿠오카 투어리스트 시티패스
+  'fukuoka-tourist-city-pass-guide': [
+    { id: 'fukuoka-tourist-city-pass', type: 'ticket', highlightReason: '이 글에서 소개한 외국인 전용 후쿠오카 시티패스' },
+    { id: 'jr-kyushu-hotel-blossom-hakata-chuo', type: 'hotel', highlightReason: '하카타역 도보 2분 초역세권 호텔' },
+    { id: 'marine-world-uminonakamichi-ticket', type: 'ticket', highlightReason: '시티패스로 이동하기 좋은 마린월드' },
+  ],
 };
 
 // 도시별 기본 fallback 목록
