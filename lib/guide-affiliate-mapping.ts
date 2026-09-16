@@ -195,6 +195,27 @@ const customGuideMap: Record<string, GuideAffiliateItem[]> = {
     { id: 'hotel-hankyu-respire-osaka', type: 'hotel', highlightReason: '충전 편의시설 완비 오사카 호텔' },
     { id: 'hotel-gracery-shinjuku', type: 'hotel', highlightReason: '도쿄 신주쿠 도심 추천 호텔' },
   ],
+
+  // 26. 신주쿠역 근처 호텔 그레이서리
+  'tokyo-shinjuku-station-hotel-gracery': [
+    { id: 'hotel-gracery-shinjuku', type: 'hotel', highlightReason: '이 글에서 소개한 신주쿠역 도보 5분, 고질라 헤드 랜드마크 호텔' },
+    { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '신주쿠에서 한 정거장, 도쿄 대표 전망대' },
+    { id: 'tokyo-skytree-combo-ticket', type: 'ticket', highlightReason: '도쿄 스카이트리 전망대' },
+  ],
+
+  // 27. 하카타역 캐널시티 근처 호텔 블라섬 프리미어
+  'fukuoka-canal-city-hotel-blossom-premier': [
+    { id: 'the-blossom-hakata-premier', type: 'hotel', highlightReason: '이 글에서 소개한 캐널시티 도보 2분, 대욕장 완비 호텔' },
+    { id: 'fukuoka-tourist-city-pass', type: 'ticket', highlightReason: '하카타·텐진 이동에 유용한 후쿠오카 시티패스' },
+    { id: 'fukuoka-tower-observation-ticket', type: 'ticket', highlightReason: '후쿠오카 대표 랜드마크 전망대' },
+  ],
+
+  // 28. 우메다 가족 커넥팅룸 호텔 한큐 레스파이어
+  'osaka-umeda-connecting-room-family-hotel': [
+    { id: 'hotel-hankyu-respire-osaka', type: 'hotel', highlightReason: '이 글에서 소개한 최대 5인 커넥팅룸 보유 우메다 호텔' },
+    { id: 'osaka-amazing-pass', type: 'ticket', highlightReason: '가족 단위로 쓰기 좋은 오사카 주유패스' },
+    { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: '가족 여행 필수 코스 USJ 1일권' },
+  ],
 };
 
 // 도시별 기본 fallback 목록
