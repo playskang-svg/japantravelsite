@@ -2,23 +2,38 @@ import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { PageShell } from '@/components/site-shell';
-import { cities, guides } from '@/lib/travel-data';
+import { guides } from '@/lib/travel-data';
+import { priorityGuides } from '@/lib/guides-loader';
+import type { Guide } from '@/lib/guide-types';
 
 export const metadata: Metadata = {
   title: '일본여행 핵심 여행 주제글 | 일본여행 준비의 모든 것',
-  description: '보조배터리, eSIM, 숙소 위치, 입장권처럼 일본여행 출발 전 실제로 결정해야 하는 구체적인 질문을 모았습니다.',
+  description: '보조배터리, eSIM, 숙소 위치, 입장권부터 지역별 매너·날씨·준비물까지, 일본여행 출발 전 실제로 결정해야 하는 구체적인 질문을 지역별로 모았습니다.',
   alternates: { canonical: '/guides' },
 };
 
-const prioritySlugs = new Set([
-  'japan-powerbank-two-carry-on', 'japan-powerbank-10000-vs-20000', 'japan-esim-3n4d-data',
-  'iphone-japan-esim-setup', 'osaka-namba-vs-umeda-hotel', 'fukuoka-hakata-vs-tenjin-hotel',
-  'usj-studio-pass-vs-express', 'shibuya-sky-official-vs-klook', 'sapporo-station-odori-susukino-hotel',
-  'takamatsu-station-kawaramachi-port-hotel', 'matsuyama-dogo-vs-city-hotel',
-  'kumamoto-rental-car-hotel-parking', 'nagasaki-station-shinchi-hotel',
-  'japan-last-minute-flight-deal', 'japan-flight-booking-timing',
-  'gimhae-japan-flight', 'daegu-japan-flight', 'incheon-japan-flight-terminal',
-]);
+/**
+ * priorityGuides(order 오름차순)를 regionName 기준으로 묶는다.
+ * 뒤에서부터 순회해 최신 글이 속한 지역 그룹이 먼저 나오게 한다.
+ */
+function regionAnchor(region: string) {
+  return `region-${region.replace(/\s+/g, '-')}`;
+}
+
+function groupByRegion(items: readonly Guide[]) {
+  const groupOrder: string[] = [];
+  const map = new Map<string, Guide[]>();
+  for (let i = items.length - 1; i >= 0; i -= 1) {
+    const guide = items[i];
+    const key = guide.regionName ?? '일본여행 공통 준비';
+    if (!map.has(key)) {
+      map.set(key, []);
+      groupOrder.push(key);
+    }
+    map.get(key)!.push(guide);
+  }
+  return groupOrder.map((region) => ({ region, items: map.get(region)! }));
+}
 
 const filialSlugs = [
   'japan-filial-trip-70s', 'japan-filial-trip-80s',
@@ -48,8 +63,8 @@ const filialClusters = [
 ];
 
 export default function GuidesPage() {
-  const items = guides.filter((guide) => prioritySlugs.has(guide.slug));
   const filialItems = filialSlugs.map((slug) => guides.find((guide) => guide.slug === slug)!).filter(Boolean);
+  const regionGroups = groupByRegion(priorityGuides);
   return (
     <PageShell>
       <section className="guides-page">
@@ -57,7 +72,7 @@ export default function GuidesPage() {
           <p className="breadcrumb"><Link href="/">홈</Link> / 핵심 주제글</p>
           <p className="kicker">질문이 구체적일수록 답도 구체적으로</p>
           <h1>일본여행 핵심 여행 주제글</h1>
-          <p>누구나 읽는 도시 소개보다 “3박4일 eSIM 몇 GB?”, “난바와 우메다 중 어디?”, “USJ 입장권과 익스프레스 차이?”처럼 결제와 출발 직전의 질문에 답합니다.</p>
+          <p>누구나 읽는 도시 소개보다 “3박4일 eSIM 몇 GB?”, “난바와 우메다 중 어디?”, “USJ 입장권과 익스프레스 차이?”처럼 결제와 출발 직전의 질문에 답합니다. 지역별 매너·날씨·재해 대비·예약 타이밍까지 총 {priorityGuides.length}편을 아래에서 지역별로 모두 볼 수 있습니다.</p>
         </header>
 
         <section className="content-section filial-cluster" id="filial-travel">
@@ -101,21 +116,31 @@ export default function GuidesPage() {
           </div>
         </section>
 
-        <div className="content-section guide-topic-grid" id="departure-decisions">
-          {items.map((guide) => {
-            const city = guide.citySlug ? cities.find((candidate) => candidate.slug === guide.citySlug) : undefined;
-            return (
-              <article key={guide.slug} className="guide-topic-card">
-                <Link href={`/guide/${guide.slug}`} className="guide-card-overlay-link" aria-label={guide.title} />
-                <div><span>{guide.category}</span><small>{city?.name ?? guide.regionName ?? '일본'}</small></div>
-                <h2><Link href={`/guide/${guide.slug}`}>{guide.title}</Link></h2>
-                <p>{guide.summary}</p>
-                {guide.audience && <strong>이런 독자에게 · {guide.audience}</strong>}
-                <span className="card-link">비교 기준과 체크리스트 보기 <ArrowRight size={16} /></span>
-              </article>
-            );
-          })}
-        </div>
+        <nav className="region-jump-nav" aria-label="지역별로 바로가기">
+          {regionGroups.map(({ region }) => (
+            <a key={region} href={`#${regionAnchor(region)}`}>{region}</a>
+          ))}
+        </nav>
+
+        {regionGroups.map(({ region, items }) => (
+          <div className="content-section region-guide-section" id={regionAnchor(region)} key={region}>
+            <div className="section-heading">
+              <div><p className="kicker">{items.length}편</p><h2>{region}</h2></div>
+            </div>
+            <div className="guide-topic-grid">
+              {items.map((guide) => (
+                <article key={guide.slug} className="guide-topic-card">
+                  <Link href={`/guide/${guide.slug}`} className="guide-card-overlay-link" aria-label={guide.title} />
+                  <div><span>{guide.category}</span></div>
+                  <h2><Link href={`/guide/${guide.slug}`}>{guide.title}</Link></h2>
+                  <p>{guide.summary}</p>
+                  {guide.audience && <strong>이런 독자에게 · {guide.audience}</strong>}
+                  <span className="card-link">비교 기준과 체크리스트 보기 <ArrowRight size={16} /></span>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
     </PageShell>
   );

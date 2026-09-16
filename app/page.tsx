@@ -3,16 +3,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { HomeExplorer } from '@/components/home-explorer';
 import { PageShell } from '@/components/site-shell';
-import { cities, essentials, guides, landmarks } from '@/lib/travel-data';
+import { cities, essentials, landmarks } from '@/lib/travel-data';
+import { priorityGuides } from '@/lib/guides-loader';
 
-const latestSlugs = [
-  'japan-filial-trip-70s',
-  'japan-filial-trip-80s',
-  'osaka-namba-vs-umeda-hotel',
-  'usj-studio-pass-vs-express',
-  'takamatsu-station-kawaramachi-port-hotel',
-];
-const latest = latestSlugs.map((slug) => guides.find((guide) => guide.slug === slug)!).filter(Boolean);
+// priorityGuides는 order 오름차순 정렬이라 최신 글이 배열 끝에 있다.
+const latest = priorityGuides.slice(-8).reverse();
 
 export default function Home() {
   return (
@@ -130,12 +125,12 @@ export default function Home() {
 
       <section className="content-section latest-section">
         <div className="section-heading">
-          <div><p className="kicker">조건별로 이어서 보기</p><h2>추천 여행 주제</h2></div>
-          <Link href="/guides">핵심 주제글 전체 <ArrowRight size={17} /></Link>
+          <div><p className="kicker">최근 업데이트</p><h2>새로 올라온 여행 주제</h2></div>
+          <Link href="/guides">전체 {priorityGuides.length}편 지역별로 보기 <ArrowRight size={17} /></Link>
         </div>
         <div className="latest-list">
           {latest.map((item) => (
-            <a href={`/guide/${item.slug}`} key={item.title}>
+            <a href={`/guide/${item.slug}`} key={item.slug}>
               <span>{item.category}</span>
               <strong>{item.title}</strong>
               <ArrowRight size={17} />
