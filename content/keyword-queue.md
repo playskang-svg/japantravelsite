@@ -448,6 +448,56 @@
 
 | 발행일 | slug | 타깃 검색어 |
 |---|---|---|
+| 2026-09-16 | tokyo-earthquake-tourist-safety-guide | 도쿄 지진 행동요령 |
+| 2026-09-16 | osaka-earthquake-tourist-safety-guide | 오사카 지진 대처 매뉴얼 |
+| 2026-09-16 | fukuoka-earthquake-tourist-safety-guide | 후쿠오카 지진 행동요령 |
+| 2026-09-16 | aso-volcano-safety-status-kumamoto | 아소산 화산 안전 |
+| 2026-09-16 | mt-fuji-altitude-sickness-prevention | 후지산 고산병 |
+| 2026-09-16 | jigokudani-altitude-sickness-nagano | 나가노 고산지대 고도 |
+| 2026-09-16 | osaka-typhoon-cancellation-policy | 오사카 태풍 여행 취소 |
+| 2026-09-16 | fukuoka-flight-cancellation-insurance | 후쿠오카 태풍 여행자보험 |
+| 2026-09-16 | okinawa-typhoon-season-timing | 오키나와 태풍 시즌 |
+| 2026-09-16 | nagoya-typhoon-season-risk | 나고야 태풍 시즌 |
+| 2026-09-16 | sapporo-snow-flight-delay-buffer | 삿포로 폭설 항공편 결항 |
+| 2026-09-16 | new-chitose-airport-snow-delay | 신치토세공항 폭설 지연 |
+| 2026-09-16 | beppu-onsen-tattoo-policy | 벳푸 온천 문신 |
+| 2026-09-16 | beppu-onsen-menstruation-policy | 온천 생리 중 입욕 |
+| 2026-09-16 | sapporo-onsen-tattoo-hotel | 삿포로 온천 문신 |
+| 2026-09-16 | dogo-onsen-tattoo-policy | 도고온천 문신 |
+| 2026-09-16 | dogo-onsen-renovation-status | 도고온천 본관 개보수 |
+| 2026-09-16 | gion-geisha-photography-manner-fine | 기온 게이샤 촬영 벌금 |
+| 2026-09-16 | kyoto-shrine-temple-dress-code | 교토 신사 복장 |
+| 2026-09-16 | ise-jingu-dress-code | 이세신궁 참배 복장 |
+| 2026-09-16 | okinawa-international-driving-permit | 오키나와 국제운전면허 |
+| 2026-09-16 | okinawa-without-rental-car | 오키나와 렌터카 없이 |
+| 2026-09-16 | okinawa-rental-car-accident-guide | 오키나와 렌터카 사고 |
+| 2026-09-16 | sapporo-rental-car-winter-tire | 삿포로 렌터카 겨울 타이어 |
+| 2026-09-16 | nagano-winter-road-ice-rental-car | 나가노 겨울 렌터카 |
+| 2026-09-16 | hakodate-rental-car-necessity | 하코다테 렌터카 |
+| 2026-09-16 | sapporo-winter-clothing-temperature | 삿포로 겨울 옷차림 |
+| 2026-09-16 | hakodate-winter-clothing-guide | 하코다테 겨울 옷차림 |
+| 2026-09-16 | takayama-winter-snow-clothing | 다카야마 겨울 옷차림 |
+| 2026-09-16 | kanazawa-winter-snow-clothing | 가나자와 겨울 옷차림 |
+| 2026-09-16 | osaka-summer-heat-clothing | 오사카 여름 옷차림 |
+| 2026-09-16 | kyoto-summer-humidity-clothing | 교토 여름 옷차림 |
+| 2026-09-16 | okinawa-summer-humidity-clothing | 오키나와 여름 옷차림 |
+| 2026-09-16 | fukuoka-winter-clothing-temperature | 후쿠오카 겨울 옷차림 |
+| 2026-09-16 | tokyo-fine-dust-mask-necessity | 도쿄 미세먼지 마스크 |
+| 2026-09-16 | tokyo-power-adapter-necessity | 도쿄 콘센트 어댑터 |
+| 2026-09-16 | fukuoka-3day-packing-amount | 후쿠오카 2박3일 짐 |
+| 2026-09-16 | okinawa-uv-protection-packing | 오키나와 자외선 준비물 |
+| 2026-09-16 | okinawa-mosquito-insect-packing | 오키나와 모기 준비물 |
+| 2026-09-16 | mt-fuji-climbing-beginner-packing-list | 후지산 등산 준비물 |
+| 2026-09-16 | beppu-onsen-towel-toiletries | 벳푸 온천 수건 |
+| 2026-09-16 | osaka-stroller-public-transit-with-kids | 오사카 유모차 대중교통 |
+| 2026-09-16 | fukuoka-pet-friendly-accommodation | 후쿠오카 반려동물 동반 숙소 |
+| 2026-09-16 | niseko-ski-equipment-rental-vs-own | 니세코 스키 장비 렌탈 |
+| 2026-09-16 | niseko-ski-beginner-lesson-booking | 니세코 스키 강습 예약 |
+| 2026-09-16 | niseko-ski-wear-rental | 니세코 스키복 대여 |
+| 2026-09-16 | sapporo-snow-festival-hotel-booking-timing | 삿포로 눈축제 숙소 |
+| 2026-09-16 | kyoto-sakura-autumn-hotel-price-surge | 교토 벚꽃 단풍 숙소 |
+| 2026-09-16 | osaka-sakura-hotel-booking-deadline | 오사카 벚꽃 숙소 |
+| 2026-09-16 | kanazawa-shinkansen-booking-timing | 가나자와 신칸센 예약 |
 | 2026-09-16 | japan-autumn-foliage-2026-forecast | 일본 단풍 시기 2026 |
 | 2026-09-16 | japan-onsen-tattoo-policy-guide | 일본 온천 문신 정책 |
 | 2026-09-16 | donkihote-cosmetics-popular-categories | 일본 돈키호테 꼭 사야할 화장품 베스트 7 |
