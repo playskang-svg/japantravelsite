@@ -86,6 +86,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         mainEntityOfPage: canonicalUrl,
         author: { '@type': 'Organization', name: '일본여행 준비의 모든 것' },
         publisher: { '@type': 'Organization', name: '일본여행 준비의 모든 것', url: `${siteUrl}/` },
+        datePublished: item.publishedAt,
+        dateModified: item.updatedAt ?? item.publishedAt,
         about: [item.category, item.targetKeyword].filter(Boolean),
       },
       {
@@ -117,6 +119,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <p className="breadcrumb"><Link href="/">홈</Link> / {regionName} / {item.category}</p>
               <p className="kicker">{item.eyebrow}</p>
               <h1>{item.title}</h1>
+              {(item.publishedAt || item.updatedAt) && (
+                <p className="article-dates">
+                  {item.publishedAt && <span>발행 {item.publishedAt}</span>}
+                  {item.updatedAt && item.updatedAt !== item.publishedAt && <span>최종 수정 {item.updatedAt}</span>}
+                </p>
+              )}
               <p className="senior-hero-summary">{item.summary}</p>
               <div className="senior-pace-notes">{paceNotes.map((note, index) => <span key={note}><b>0{index + 1}</b>{note}</span>)}</div>
             </div>
@@ -136,6 +144,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <p className="breadcrumb"><Link href="/">홈</Link> / {regionName} / {item.category}</p>
               <p className="kicker">{item.eyebrow}</p>
               <h1>{item.title}</h1>
+              {(item.publishedAt || item.updatedAt) && (
+                <p className="article-dates">
+                  {item.publishedAt && <span>발행 {item.publishedAt}</span>}
+                  {item.updatedAt && item.updatedAt !== item.publishedAt && <span>최종 수정 {item.updatedAt}</span>}
+                </p>
+              )}
               <p className="senior-hero-summary">{item.summary}</p>
               <div className="senior-pace-notes">{paceNotes.map((note) => <span key={note}><Check size={15} />{note}</span>)}</div>
             </div>
@@ -154,6 +168,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <span className="destination-wordmark" aria-hidden="true">{filialTheme === 'kyushu' ? '九州' : themeCity.localName}</span>
               <p className="kicker">{item.eyebrow}</p>
               <h1>{item.title}</h1>
+              {(item.publishedAt || item.updatedAt) && (
+                <p className="article-dates">
+                  {item.publishedAt && <span>발행 {item.publishedAt}</span>}
+                  {item.updatedAt && item.updatedAt !== item.publishedAt && <span>최종 수정 {item.updatedAt}</span>}
+                </p>
+              )}
               <p>{item.summary}</p>
               <div className="destination-route-notes">{paceNotes.map((note) => <span key={note}>{note}</span>)}</div>
             </div>
@@ -166,6 +186,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <p className="breadcrumb"><Link href="/">홈</Link> / {city ? <Link href={`/city/${city.slug}`}>{city.name}</Link> : regionName} / {item.category}</p>
             <p className="kicker">{item.eyebrow}</p>
             <h1>{item.title}</h1>
+            {(item.publishedAt || item.updatedAt) && (
+              <p className="article-dates">
+                {item.publishedAt && <span>발행 {item.publishedAt}</span>}
+                {item.updatedAt && item.updatedAt !== item.publishedAt && <span>최종 수정 {item.updatedAt}</span>}
+              </p>
+            )}
             <p>{item.summary}</p>
             {(item.targetKeyword || item.audience) && (
               <div className="article-meta">
@@ -177,9 +203,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         )}
 
         <div className="article-subhead">
+          {/* 발행·수정 날짜는 헤더의 article-dates 가 맡고, 여기서는 확인 시점만 배지로 보여준다 */}
           <div className="update-line">
-            <span className="update-badge">{updatedYear}년 {Number(updatedMonth)}월 확인 완료</span>
-            <span className="update-meta">최종 업데이트 {updatedAt.replaceAll('-', '.')}</span>
+            <span className="update-badge">{updatedYear}년 {Number(updatedMonth)}월 기준 확인 완료</span>
           </div>
           <nav className="topic-chips" aria-label="이 글에서 확인할 것">
             {tocItems.map((entry) => (

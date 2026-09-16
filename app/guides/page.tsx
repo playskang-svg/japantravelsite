@@ -144,6 +144,7 @@ export default function GuidesPage() {
                   <div className="card-thumb" data-tone={cardTone(guide.category)}>
                     <span>{guide.regionName ?? region}</span>
                     <strong>{guide.category}</strong>
+                    {guide.publishedAt && <small>{guide.publishedAt} 발행</small>}
                   </div>
                   <h2><Link href={`/guide/${guide.slug}`}>{guide.title}</Link></h2>
                   <p>{guide.summary}</p>

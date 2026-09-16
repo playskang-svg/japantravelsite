@@ -131,7 +131,10 @@ export default function Home() {
         <div className="latest-list">
           {latest.map((item) => (
             <a href={`/guide/${item.slug}`} key={item.slug}>
-              <span>{item.category}</span>
+              <div className="latest-list-meta">
+                <span>{item.category}</span>
+                {item.publishedAt && <time dateTime={item.publishedAt}>{item.publishedAt} 발행</time>}
+              </div>
               <strong>{item.title}</strong>
               <ArrowRight size={17} />
             </a>
