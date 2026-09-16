@@ -76,6 +76,7 @@ function Field({
 }: React.ComponentProps<'div'> & VariantProps<typeof fieldVariants>) {
   return (
     <div
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- generic field row grouping a label with its control; `FieldSet` (a real <fieldset>) is used separately for actual form-section grouping.
       role="group"
       data-slot="field"
       data-orientation={orientation}

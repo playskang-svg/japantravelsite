@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ArrowRight, BadgeJapaneseYen, Check, CircleSlash2, ExternalLink } from 'lucide-react';
+import Link from 'next/link';
 import { PageShell } from '@/components/site-shell';
 import { AffiliateRecommendations } from '@/components/affiliate-recommendations';
 import { cities, landmarks } from '@/lib/travel-data';
@@ -31,7 +32,7 @@ export default function DealsPage() {
     <PageShell>
       <div className="deals-page">
       <header className="listing-hero deal-hero">
-        <p className="breadcrumb"><a href="/">홈</a> / 예약·할인</p>
+        <p className="breadcrumb"><Link href="/">홈</Link> / 예약·할인</p>
         <p className="kicker">싸다는 말보다 비교 조건부터</p>
         <h1>일본여행 할인 확인법</h1>
         <p>한쪽은 취소 가능, 다른 쪽은 취소 불가라면 단순 가격순으로 비교하지 않습니다.</p>
@@ -86,7 +87,7 @@ export default function DealsPage() {
       <section className="content-section no-deal-section">
         <span>할인이 없을 때</span>
         <div><h2>억지 쿠폰 대신 일반 예매와 무료 대안을 안내합니다</h2><p>할인이 만료됐거나 내 조건에 맞지 않으면 일반 예매, 일정 변경, 무료 전망대·공원 같은 대안을 함께 확인하세요.</p></div>
-        <a href="/#landmarks">랜드마크별 보기 <ArrowRight size={16} /></a>
+        <Link href="/#landmarks">랜드마크별 보기 <ArrowRight size={16} /></Link>
       </section>
       </div>
     </PageShell>

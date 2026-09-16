@@ -29,6 +29,7 @@ function ButtonGroup({
 }: React.ComponentProps<'div'> & VariantProps<typeof buttonGroupVariants>) {
   return (
     <div
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- WAI-ARIA APG toolbar/button-group pattern calls for role="group" on a generic container; `fieldset` would add unwanted form semantics and default browser styling.
       role="group"
       data-slot="button-group"
       data-orientation={orientation}

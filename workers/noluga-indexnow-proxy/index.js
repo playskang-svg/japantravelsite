@@ -1,4 +1,4 @@
-export default {
+const worker = {
   async fetch(request) {
     const url = new URL(request.url);
     if (url.pathname === "/4f285c57012a2b13e32a2aed3a6063e1.txt") {
@@ -9,3 +9,5 @@ export default {
     return fetch(request);
   }
 };
+
+export default worker;

@@ -51,7 +51,7 @@ const SLUG_TOKENS = {
   호텔: 'hotel', 숙소: ['stay', 'hotel'], 료칸: 'ryokan', 온천: 'onsen', 항공권: 'flight',
   비행기: 'flight', 다다미: 'tatami', 가족: 'family', 혼자: 'solo', 커넥팅: 'connecting',
   캡슐: 'capsule', 지하철: 'subway', 패스: 'pass', 이심: 'esim', 유심: 'sim',
-  환전: 'exchange', 면세: 'taxfree', 입장권: 'ticket', 전망대: 'observation',
+  환전: 'exchange', 면세: 'taxfree', 전망대: 'observation',
   '3인': '3-person', '4인': '4-person', 당일치기: 'day-trip', 예매: 'booking',
   땡처리: 'last-minute', 짐: 'luggage', 대욕장: 'onsen',
   간사이공항: ['kix', 'kansai'], 심야: ['late', 'midnight'], 도착: 'arrival',
