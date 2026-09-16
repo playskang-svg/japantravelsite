@@ -258,6 +258,20 @@ const customGuideMap: Record<string, GuideAffiliateItem[]> = {
     { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: '파크 입장 필수 1일 스튜디오 패스' },
     { id: 'usj-universal-express-pass', type: 'ticket', highlightReason: '인기 어트랙션 대기시간 단축 익스프레스 패스' },
   ],
+
+  // 35. JR큐슈호텔 블라섬 하카타중앙
+  'hakata-station-hotel-blossom-chuo': [
+    { id: 'jr-kyushu-hotel-blossom-hakata-chuo', type: 'hotel', highlightReason: '이 글에서 소개한 하카타역 도보 2분 호텔' },
+    { id: 'fukuoka-tourist-city-pass', type: 'ticket', highlightReason: '하카타·텐진 이동에 유용한 후쿠오카 시티패스' },
+    { id: 'marine-world-uminonakamichi-ticket', type: 'ticket', highlightReason: '하카타에서 당일치기로 다녀오기 좋은 마린월드' },
+  ],
+
+  // 36. 호텔 몬토레 후쿠오카
+  'fukuoka-watanabedori-hotel-monterey-onsen-facility': [
+    { id: 'hotel-monterey-fukuoka', type: 'hotel', highlightReason: '이 글에서 소개한 3층 대욕장 완비 와타나베도리역 호텔' },
+    { id: 'fukuoka-tourist-city-pass', type: 'ticket', highlightReason: '후쿠오카 시내 이동에 유용한 시티패스' },
+    { id: 'fukuoka-tower-observation-ticket', type: 'ticket', highlightReason: '후쿠오카 대표 랜드마크 전망대' },
+  ],
 };
 
 // 도시별 기본 fallback 목록
