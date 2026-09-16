@@ -95,7 +95,6 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         </div>
         <div className="hotel-showcase-list">
           {city.hotels.map((hotel) => {
-            const affiliate = getAffiliateLink(hotel.id);
             return (
               <article key={hotel.id} className="hotel-showcase-card">
                 <div className="hotel-card-media">

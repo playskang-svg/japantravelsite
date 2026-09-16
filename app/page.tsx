@@ -1,5 +1,6 @@
 import { ArrowRight, BadgeJapaneseYen, CheckCircle2, ExternalLink, MapPinned, Route, TicketCheck } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { HomeExplorer } from '@/components/home-explorer';
 import { PageShell } from '@/components/site-shell';
 import { cities, essentials, landmarks } from '@/lib/travel-data';
@@ -69,15 +70,15 @@ export default function Home() {
       <section className="content-section" id="essentials">
         <div className="section-heading">
           <div><p className="kicker">모든 여행자에게 필요한 기본정보</p><h2>출발 전에 놓치지 말아야 할 것</h2></div>
-          <a href="/essentials">기본정보 전체 보기 <ArrowRight size={17} /></a>
+          <Link href="/essentials">기본정보 전체 보기 <ArrowRight size={17} /></Link>
         </div>
         <div className="essential-grid">
           {essentials.map((item) => (
-            <a href="/essentials" key={item.title} className="essential-card">
+            <Link href="/essentials" key={item.title} className="essential-card">
               <span>{item.icon}</span>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -88,7 +89,7 @@ export default function Home() {
             <p className="kicker">할인은 가격보다 조건이 먼저</p>
             <h2>같은 날짜·인원·옵션으로 비교합니다</h2>
             <p>공식 사전예매, 자격 할인, 도시패스, 콤보권, 결제 혜택, 제휴 예약까지 확인하되 수수료와 취소 조건이 다르면 따로 표시합니다.</p>
-            <a className="primary-link" href="/deals">할인 확인법과 현재 정보 보기 <ArrowRight size={17} /></a>
+            <Link className="primary-link" href="/deals">할인 확인법과 현재 정보 보기 <ArrowRight size={17} /></Link>
           </div>
           <div className="deal-list">
             {[landmarks[0].deal, cities[2].deal!, landmarks[1].deal].map((deal) => (
@@ -125,7 +126,7 @@ export default function Home() {
       <section className="content-section latest-section">
         <div className="section-heading">
           <div><p className="kicker">최근 업데이트</p><h2>새로 올라온 여행 주제</h2></div>
-          <a href="/guides">전체 {priorityGuides.length}편 지역별로 보기 <ArrowRight size={17} /></a>
+          <Link href="/guides">전체 {priorityGuides.length}편 지역별로 보기 <ArrowRight size={17} /></Link>
         </div>
         <div className="latest-list">
           {latest.map((item) => (

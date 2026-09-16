@@ -26,41 +26,11 @@ function findKey() {
   return body || key;
 }
 
-const KEY = findKey();
-
 const ENDPOINTS = [
   { name: '네이버 서치어드바이저', url: 'https://searchadvisor.naver.com/indexnow' },
   { name: 'Bing', url: 'https://www.bing.com/indexnow' },
   { name: 'IndexNow.org', url: 'https://api.indexnow.org/indexnow' },
 ];
-
-async function fetchSitemapUrls() {
-  const sitemapUrl = `${SITE_URL}/sitemap.xml`;
-  try {
-    const res = await fetch(sitemapUrl, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; NolugaIndexNowBot/1.0)' },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const xml = await res.text();
-    const urls = [];
-    for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-      const u = match[1].trim();
-      if (!u.endsWith('.xml')) {
-        urls.push(u);
-      }
-    }
-    return urls;
-  } catch (err) {
-    console.warn(`[IndexNow] 실서버 사이트맵 조회 실패 (${err.message}), 기본 주요 URL 생성 모드로 대체합니다.`);
-    return [
-      `${SITE_URL}/`,
-      `${SITE_URL}/guides`,
-      `${SITE_URL}/essentials`,
-      `${SITE_URL}/deals`,
-      `${SITE_URL}/affiliate-policy`,
-    ];
-  }
-}
 
 async function submitSite({ host, siteUrl, key }) {
   console.log(`\n=== IndexNow 제출 시작: ${host} ===`);

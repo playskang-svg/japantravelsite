@@ -1,6 +1,7 @@
 'use client';
 
 import { Menu, Search, X } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 const LINKS = [
@@ -53,7 +54,14 @@ export function MobileNav() {
       </button>
 
       {open ? (
-        <div id="mobile-nav-panel" className="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="주요 메뉴">
+        <div
+          id="mobile-nav-panel"
+          className="mobile-nav-panel"
+          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- this is a CSS-driven slide-in panel, not a top-layer modal; native <dialog> would need showModal()/close() calls plus ::backdrop and positioning rework.
+          role="dialog"
+          aria-modal="true"
+          aria-label="주요 메뉴"
+        >
           <div className="mobile-nav-top">
             <span className="mobile-nav-title">메뉴</span>
             <button className="mobile-nav-close" type="button" aria-label="메뉴 닫기" onClick={() => setOpen(false)}>
@@ -62,15 +70,15 @@ export function MobileNav() {
           </div>
           <nav aria-label="모바일 주요 메뉴">
             {LINKS.map((link) => (
-              <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+              <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
-          <a className="mobile-nav-search" href="/#search" onClick={() => setOpen(false)}>
+          <Link className="mobile-nav-search" href="/#search" onClick={() => setOpen(false)}>
             <Search size={18} aria-hidden="true" />
             <span>여행 정보 검색</span>
-          </a>
+          </Link>
         </div>
       ) : null}
     </>

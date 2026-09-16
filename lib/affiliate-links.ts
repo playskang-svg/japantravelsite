@@ -166,7 +166,7 @@ export function getHotelOffers(hotelId: string): HotelOtaOffer[] {
   if (item) {
     return [
       {
-        provider: item.provider as any,
+        provider: item.provider as HotelOtaOffer['provider'],
         url: item.url,
         label: item.label ?? `${item.provider} 실시간 가격 조회`,
         isPrimary: true,
