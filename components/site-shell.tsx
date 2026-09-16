@@ -18,7 +18,7 @@ export function SiteHeader() {
         <Link href="/#landmarks">랜드마크</Link>
         <Link href="/stay">숙소</Link>
         <Link href="/essentials">기본정보</Link>
-        <Link href="/guides">핵심 주제글</Link>
+        <Link href="/guides">테마여행</Link>
         <Link href="/deals">할인</Link>
       </nav>
       <Link className="header-search" href="/#search" aria-label="여행 정보 검색">
