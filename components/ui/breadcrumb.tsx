@@ -63,6 +63,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>) {
   return (
     <span
       data-slot="breadcrumb-page"
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- intentionally non-navigable "current page" crumb; a real `<a>` needs an href to be a link, which would make this the one crumb a screen reader announces as an actual link even though it's disabled.
       role="link"
       aria-disabled="true"
       aria-current="page"

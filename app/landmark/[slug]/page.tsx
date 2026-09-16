@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Accessibility, ArrowRight, BadgeJapaneseYen, Clock3, MapPin, TicketCheck, TriangleAlert } from 'lucide-react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AffiliateRecommendations } from '@/components/affiliate-recommendations';
 import { PageShell } from '@/components/site-shell';
@@ -31,7 +32,7 @@ export default async function LandmarkPage({ params }: { params: Promise<{ slug:
       <div className="landmark-page">
       <section className="detail-hero landmark-detail-hero">
         <div>
-          <p className="breadcrumb"><a href="/">홈</a> / <a href={`/city/${city.slug}`}>{city.name}</a> / {item.name}</p>
+          <p className="breadcrumb"><Link href="/">홈</Link> / <Link href={`/city/${city.slug}`}>{city.name}</Link> / {item.name}</p>
           <p className="kicker">{item.category} · {item.localName}</p>
           <h1>{item.name},<br />갈지부터 결정하세요</h1>
           <p>{item.summary}</p>

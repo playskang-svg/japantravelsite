@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ArrowRight, CheckCircle2, ExternalLink, ShieldCheck, TriangleAlert } from 'lucide-react';
+import Link from 'next/link';
 import { CoupangProductRecommendations } from '@/components/coupang-product-recommendations';
 import { PageShell } from '@/components/site-shell';
 import { essentials, guides } from '@/lib/travel-data';
@@ -80,7 +81,7 @@ export default function EssentialsPage() {
     <PageShell>
       <div className="essentials-page">
       <header className="listing-hero">
-        <p className="breadcrumb"><a href="/">홈</a> / 여행 기본정보</p>
+        <p className="breadcrumb"><Link href="/">홈</Link> / 여행 기본정보</p>
         <p className="kicker">처음 가도 빠뜨리지 않게</p>
         <h1>일본여행 기본정보</h1>
         <p>준비물 목록만 나열하지 않고, 무엇을 어디에서 최종 확인해야 하는지까지 연결합니다.</p>

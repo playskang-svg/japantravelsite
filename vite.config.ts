@@ -2,9 +2,6 @@ import tailwindcss from '@tailwindcss/postcss';
 import vinext from 'vinext';
 import { defineConfig } from 'vite';
 
-// Placeholder ID for local D1 dev database (not a real database).
-const LOCAL_DEV_DATABASE_ID = '00000000-0000-4000-8000-000000000000';
-
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === 'seatbelt';
 

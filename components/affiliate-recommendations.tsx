@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { ArrowRight, Building2, ExternalLink, Sparkles, TicketCheck } from 'lucide-react';
 import { getAffiliateLink } from '@/lib/affiliate-links';
 import type { GuideAffiliateItem } from '@/lib/guide-affiliate-mapping';
