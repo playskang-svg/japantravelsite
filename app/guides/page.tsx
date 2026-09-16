@@ -131,7 +131,7 @@ export default function GuidesPage() {
               {items.map((guide) => (
                 <article key={guide.slug} className="guide-topic-card">
                   <Link href={`/guide/${guide.slug}`} className="guide-card-overlay-link" aria-label={guide.title} />
-                  <div><span>{guide.category}</span></div>
+                  <div><span>{guide.category}</span>{guide.publishedAt && <small>{guide.publishedAt} 발행</small>}</div>
                   <h2><Link href={`/guide/${guide.slug}`}>{guide.title}</Link></h2>
                   <p>{guide.summary}</p>
                   {guide.audience && <strong>이런 독자에게 · {guide.audience}</strong>}
