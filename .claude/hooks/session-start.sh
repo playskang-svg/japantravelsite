@@ -12,6 +12,11 @@ fi
 
 cd "$CLAUDE_PROJECT_DIR"
 
+# Async: let the session start immediately while deps install in the
+# background. Trade-off vs. sync: faster session start, at the cost of a
+# race if Claude runs lint/test before npm install finishes.
+echo '{"async": true, "asyncTimeout": 300000}'
+
 # npm install (not `ci`) so the cached container state after this hook
 # completes can be reused/extended across the session.
 if [ -f package.json ]; then
