@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ScrollToTopOnNavigate } from '@/components/scroll-to-top';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -33,7 +34,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <meta name="naver-site-verification" content="ff018f33da5528596a1c71d10b4c57e589c2aa75" />
         <meta name="google-site-verification" content="anmxm8zNdfuFuegpE1ROSffkKu05F-dv56Xlw6hpqQ8" />
       </head>
-      <body>{children}</body>
+      <body>
+        <ScrollToTopOnNavigate />
+        {children}
+      </body>
     </html>
   );
 }

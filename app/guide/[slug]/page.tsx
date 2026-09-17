@@ -8,6 +8,7 @@ import { AffiliateRecommendations } from '@/components/affiliate-recommendations
 import { PageShell } from '@/components/site-shell';
 import { SourceLink } from '@/components/source-link';
 import { getAffiliateRecommendationsForGuide } from '@/lib/guide-affiliate-mapping';
+import { regionAnchor } from '@/lib/site-nav';
 import { cities, getGuide, guides } from '@/lib/travel-data';
 
 export function generateStaticParams() {
@@ -73,6 +74,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   ];
   const updatedAt = item.updatedAt ?? item.publishedAt ?? item.source.checkedAt;
   const [updatedYear, updatedMonth] = updatedAt.split('-');
+  // 경로의 가운데 칸은 도시가 있으면 도시 페이지로, 없으면 /guides 의 해당 지역 묶음으로 보낸다.
+  const trailMiddle = city ? (
+    <Link href={`/city/${city.slug}`}>{city.name}</Link>
+  ) : item.regionName ? (
+    <Link href={`/guides#${regionAnchor(item.regionName)}`}>{item.regionName}</Link>
+  ) : (
+    regionName
+  );
+  const breadcrumb = <p className="breadcrumb"><Link href="/">홈</Link> / {trailMiddle} / {item.category}</p>;
   const siteUrl = 'https://japan.noluga.com';
   const canonicalUrl = `${siteUrl}/guide/${item.slug}`;
   const structuredData = {
@@ -116,7 +126,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         {isFilialPillar && !isEightiesGuide ? (
           <header className="senior-guide-hero senior-guide-hero--atlas">
             <div className="senior-hero-copy">
-              <p className="breadcrumb"><Link href="/">홈</Link> / {regionName} / {item.category}</p>
+              {breadcrumb}
               <p className="kicker">{item.eyebrow}</p>
               <h1>{item.title}</h1>
               {(item.publishedAt || item.updatedAt) && (
@@ -141,7 +151,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <header className="senior-guide-hero senior-guide-hero--care">
             <div className="care-age-mark" aria-hidden="true"><strong>80</strong><span>SLOW JOURNEY</span></div>
             <div className="senior-hero-copy">
-              <p className="breadcrumb"><Link href="/">홈</Link> / {regionName} / {item.category}</p>
+              {breadcrumb}
               <p className="kicker">{item.eyebrow}</p>
               <h1>{item.title}</h1>
               {(item.publishedAt || item.updatedAt) && (
@@ -183,7 +193,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </header>
         ) : (
           <header className="article-hero">
-            <p className="breadcrumb"><Link href="/">홈</Link> / {city ? <Link href={`/city/${city.slug}`}>{city.name}</Link> : regionName} / {item.category}</p>
+            {breadcrumb}
             <p className="kicker">{item.eyebrow}</p>
             <h1>{item.title}</h1>
             {(item.publishedAt || item.updatedAt) && (
