@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 2080,
-  "regionName": "삿포로 여행 준비",
+  "regionName": "삿포로",
+  "topic": "여행팁",
   "category": "안전",
   "slug": "new-chitose-airport-snow-delay",
   "title": "신치토세공항 폭설 지연, 대처법 3가지",

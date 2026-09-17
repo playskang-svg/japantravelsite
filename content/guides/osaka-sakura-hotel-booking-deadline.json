@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2550,
-  "regionName": "오사카 여행 준비",
-  "category": "예약",
+  "regionName": "오사카",
+  "topic": "여행팁",
+  "category": "예약 타이밍",
   "slug": "osaka-sakura-hotel-booking-deadline",
   "title": "오사카 벚꽃 숙소, 만개 2주 전이 마지노선이다",
   "eyebrow": "오사카 벚꽃 시즌 · 숙소 예약 타이밍",

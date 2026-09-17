@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1670,
-  "regionName": "하코다테 여행 준비",
+  "regionName": "하코다테",
+  "topic": "지역",
   "category": "교통 패스",
   "slug": "hakodate-streetcar-day-pass",
   "title": "하코다테 시덴 1일승차권, 몇 번 타야 본전인가",

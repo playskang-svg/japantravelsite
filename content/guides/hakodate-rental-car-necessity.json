@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2250,
-  "regionName": "하코다테 여행 준비",
-  "category": "교통",
+  "regionName": "하코다테",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "hakodate-rental-car-necessity",
   "title": "하코다테 렌터카, 없어도 노면전차로 충분하다",
   "eyebrow": "하코다테 여행 · 렌터카 필요성 안내",

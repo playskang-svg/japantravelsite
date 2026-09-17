@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1460,
-  "regionName": "히로시마 교통 준비",
+  "regionName": "히로시마",
+  "topic": "지역",
   "category": "교통 패스",
   "slug": "hiroden-miyajima-ferry-one-day-pass",
   "title": "히로덴 전차+미야지마페리 1일권, 로프웨이도 할인된다",

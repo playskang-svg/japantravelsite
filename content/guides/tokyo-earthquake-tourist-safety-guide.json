@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1970,
-  "regionName": "도쿄 여행 준비",
+  "regionName": "도쿄",
+  "topic": "여행팁",
   "category": "안전",
   "slug": "tokyo-earthquake-tourist-safety-guide",
   "title": "도쿄 지진 행동요령, 이 앱 하나면 충분하다",

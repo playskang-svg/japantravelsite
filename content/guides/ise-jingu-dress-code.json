@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 2160,
-  "regionName": "이세 여행 준비",
+  "regionName": "이세",
+  "topic": "여행팁",
   "category": "매너",
   "slug": "ise-jingu-dress-code",
   "title": "이세신궁 참배 복장, 이 정도면 괜찮을까 기준 정리",

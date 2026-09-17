@@ -18,6 +18,25 @@ const orders = new Map();
 const STALE_DAYS = 180;
 const REQUIRED_STRINGS = ['slug', 'category', 'title', 'eyebrow', 'summary', 'answer'];
 
+// 분류 축은 lib/taxonomy.ts 가 기준이다. 값이 하나라도 어긋나면 그 글은
+// 내비게이션과 목록에서 조용히 빠지므로 여기서 오류로 잡는다.
+const CATEGORIES_BY_TOPIC = {
+  지역: ['입장권', '교통 패스', '도시 교통', '공항 이동', '현지 정보'],
+  항공: ['항공권', '수하물·기내'],
+  숙소: ['숙소 인원', '숙소 위치', '숙소 온천', '숙소 가성비', '숙소 역·공항', '숙소 중소도시'],
+  여행팁: ['준비물', '환전·결제', '통신', '날씨·옷차림', '안전', '매너', '예약 타이밍', '동반 여행'],
+};
+const TOPIC_BY_CATEGORY = new Map(
+  Object.entries(CATEGORIES_BY_TOPIC).flatMap(([topic, list]) => list.map((c) => [c, topic])),
+);
+// regionName 은 도시 이름 하나만 쓴다. 도시가 없는 글은 아예 비운다.
+const REGIONS = new Set([
+  '도쿄', '오사카', '교토', '후쿠오카', '삿포로', '나고야', '오키나와', '히로시마',
+  '벳푸', '유후인', '하코다테', '나가사키', '구마모토', '고베', '나라', '요코하마',
+  '가나자와', '다카야마', '나가노', '니세코', '마쓰야마', '다카마쓰', '이세', '닛코',
+  '가마쿠라', '히메지', '후지산', '긴잔온천', '오타루',
+]);
+
 for (const { file, data, parseError } of entries) {
   if (parseError) {
     err(file, `JSON 파싱 실패 — ${parseError}`);
@@ -35,6 +54,16 @@ for (const { file, data, parseError } of entries) {
   }
 
   if (!COLLECTIONS.includes(data.collection)) err(file, `collection 값 오류: ${data.collection}`);
+
+  const expectedTopic = TOPIC_BY_CATEGORY.get(data.category);
+  if (!expectedTopic) {
+    err(file, `category 가 분류표에 없습니다: ${data.category} (lib/taxonomy.ts 참고)`);
+  } else if (data.topic !== expectedTopic) {
+    err(file, `topic 이 category 와 맞지 않습니다: topic=${data.topic ?? '(없음)'} / category=${data.category} → ${expectedTopic} 이어야 합니다.`);
+  }
+  if (data.regionName !== undefined && !REGIONS.has(data.regionName)) {
+    err(file, `regionName 은 도시 이름 하나만 씁니다: ${data.regionName}`);
+  }
   if (typeof data.order !== 'number') {
     err(file, 'order 는 숫자여야 합니다.');
   } else if (orders.has(data.order)) {

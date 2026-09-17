@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1380,
-  "regionName": "나고야 교통 준비",
-  "category": "교통",
+  "regionName": "나고야",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "nagoya-takayama-bus-vs-train",
   "title": "나고야에서 다카야마 가는 법, 버스가 압도적으로 싸다",
   "eyebrow": "나고야↔다카야마 · 버스 vs 특급열차",

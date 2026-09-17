@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1410,
-  "regionName": "오사카 USJ 숙소",
+  "regionName": "오사카",
+  "topic": "숙소",
   "category": "숙소 위치",
   "slug": "usj-park-front-hotel-guide",
   "title": "더 파크프론트 호텔, USJ 메인게이트 도보 1분의 의미",

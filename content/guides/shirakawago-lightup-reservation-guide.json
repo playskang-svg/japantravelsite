@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1860,
-  "regionName": "다카야마·시라카와고 여행 준비",
-  "category": "현지 투어",
+  "regionName": "다카야마",
+  "topic": "지역",
+  "category": "현지 정보",
   "slug": "shirakawago-lightup-reservation-guide",
   "title": "시라카와고 라이트업 예약, 무료인데 왜 이렇게 어려운가",
   "eyebrow": "시라카와고 라이트업 · 예약 방법 안내",

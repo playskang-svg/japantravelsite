@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1680,
-  "regionName": "하코다테 여행 준비",
-  "category": "교통",
+  "regionName": "하코다테",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "shin-hakodate-hokuto-to-hakodate-station",
   "title": "신하코다테호쿠토 하코다테역 이동, 라이너 타면 440엔",
   "eyebrow": "신하코다테호쿠토역-하코다테역 · 하코다테라이너",

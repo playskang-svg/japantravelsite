@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 2040,
-  "regionName": "후쿠오카 여행 준비",
+  "regionName": "후쿠오카",
+  "topic": "여행팁",
   "category": "안전",
   "slug": "fukuoka-flight-cancellation-insurance",
   "title": "후쿠오카 태풍 여행자보험, 특약 없으면 보상 없다",

@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1660,
-  "regionName": "하코다테 여행 준비",
+  "regionName": "하코다테",
+  "topic": "지역",
   "category": "입장권",
   "slug": "hakodate-ropeway-fare-increase",
   "title": "하코다테 로프웨이 요금, 1,500엔은 옛날 가격이다",

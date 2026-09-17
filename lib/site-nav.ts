@@ -1,24 +1,22 @@
-import { priorityGuides } from '@/lib/guides-loader';
+import { allGuides, priorityGuides } from '@/lib/guides-loader';
 import { stayGroups } from '@/lib/stay-guides';
+import { categoriesInUse, categoryAnchor, regionAnchor } from '@/lib/taxonomy';
 import { cities } from '@/lib/travel-data';
 
 export type NavLink = { label: string; href: string; note?: string };
 export type NavSection = { label: string; href?: string; children?: NavLink[] };
 
-/** /guides 의 지역 섹션이 쓰는 앵커 규칙. 이 함수와 섹션 id 가 어긋나면 링크가 깨진다. */
-export function regionAnchor(region: string) {
-  return `region-${region.replace(/\s+/g, '-')}`;
-}
+export { regionAnchor };
 
-const TRANSPORT_PATTERN = /교통|이동|공항|출발|항공권/;
-
-/** 교통 성격의 지역 태그만 모아 /guides 의 해당 섹션으로 보낸다. */
-function transportLinks(): NavLink[] {
-  const regions = new Set<string>();
-  for (const guide of priorityGuides) {
-    if (guide.regionName && TRANSPORT_PATTERN.test(guide.regionName)) regions.add(guide.regionName);
-  }
-  return [...regions].map((region) => ({ label: region, href: `/guides#${regionAnchor(region)}` }));
+/**
+ * 한 축의 갈래를 /guides 의 해당 섹션으로 보낸다.
+ * 예전에는 regionName 에 '교통'·'공항' 같은 말이 들어갔는지로 메뉴를 만들어서,
+ * 지역 표기가 조금만 달라져도 메뉴에서 조용히 빠졌다. 이제 축으로 고른다.
+ */
+function categoryLinks(topic: Parameters<typeof categoriesInUse>[1], only?: readonly string[]): NavLink[] {
+  return categoriesInUse(allGuides, topic)
+    .filter((category) => !only || only.includes(category))
+    .map((category) => ({ label: category, href: `/guides#${categoryAnchor(category)}` }));
 }
 
 export const navSections: NavSection[] = [
@@ -33,9 +31,22 @@ export const navSections: NavSection[] = [
       ...stayGroups.map((group) => ({ label: group.kicker, href: `/stay#${group.id}`, note: group.label })),
     ],
   },
-  { label: '교통·이동', children: transportLinks() },
+  { label: '교통·이동', children: categoryLinks('지역', ['교통 패스', '도시 교통', '공항 이동']) },
+  { label: '항공권', children: categoryLinks('항공') },
+  {
+    label: '여행 준비',
+    children: [
+      { label: '준비물 허브', href: '/essentials', note: '통신·결제·짐을 한 페이지에서' },
+      ...categoryLinks('여행팁'),
+    ],
+  },
   { label: '랜드마크', href: '/#landmarks' },
-  { label: '여행 준비물', href: '/essentials' },
   { label: '할인·패스', href: '/deals' },
   { label: '전체 주제글', href: '/guides' },
+];
+
+/** /guides 의 지역 섹션 순서 — 주요도시를 먼저 둔다. */
+export const regionOrder: string[] = [
+  ...cities.map((city) => city.name),
+  ...[...new Set(priorityGuides.map((guide) => guide.regionName).filter(Boolean))] as string[],
 ];

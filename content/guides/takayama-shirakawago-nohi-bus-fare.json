@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1830,
-  "regionName": "다카야마·시라카와고 여행 준비",
-  "category": "교통",
+  "regionName": "다카야마",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "takayama-shirakawago-nohi-bus-fare",
   "title": "다카야마 시라카와고 버스 요금, 2,600엔은 옛날 가격이다",
   "eyebrow": "다카야마-시라카와고 · 노히버스 요금",

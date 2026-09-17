@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1540,
-  "regionName": "나가노 여행 준비",
-  "category": "교통",
+  "regionName": "나가노",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "tokyo-nagano-shinkansen-asama-fare",
   "title": "도쿄-나가노 신칸센 요금, 아사마와 가가야키 차이",
   "eyebrow": "호쿠리쿠신칸센 · 도쿄-나가노 요금",

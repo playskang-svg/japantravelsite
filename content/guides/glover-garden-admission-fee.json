@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1930,
-  "regionName": "나가사키 여행 준비",
+  "regionName": "나가사키",
+  "topic": "지역",
   "category": "입장권",
   "slug": "glover-garden-admission-fee",
   "title": "글로버엔 입장료, 620엔은 이제 역사 속으로",

@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 2070,
-  "regionName": "삿포로 여행 준비",
+  "regionName": "삿포로",
+  "topic": "여행팁",
   "category": "안전",
   "slug": "sapporo-snow-flight-delay-buffer",
   "title": "삿포로 폭설 항공편 결항, 겨울철 결항률 평균 5%",

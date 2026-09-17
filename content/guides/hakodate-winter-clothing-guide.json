@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2310,
-  "regionName": "하코다테 여행 준비",
-  "category": "날씨",
+  "regionName": "하코다테",
+  "topic": "여행팁",
+  "category": "날씨·옷차림",
   "slug": "hakodate-winter-clothing-guide",
   "title": "하코다테 겨울 옷차림, 삿포로보다는 온화하다",
   "eyebrow": "하코다테 겨울여행 · 옷차림 준비",

@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1370,
-  "regionName": "도쿄 공항 준비",
-  "category": "공항 편의시설",
+  "regionName": "도쿄",
+  "topic": "지역",
+  "category": "공항 이동",
   "slug": "narita-haneda-airport-prayer-room-location",
   "title": "일본 공항 기도실, 나리타·하네다는 정확히 어디",
   "eyebrow": "나리타·하네다공항 · 무슬림 기도실(예배실)",

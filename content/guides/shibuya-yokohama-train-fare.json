@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1740,
-  "regionName": "요코하마 여행 준비",
-  "category": "교통",
+  "regionName": "요코하마",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "shibuya-yokohama-train-fare",
   "title": "시부야 요코하마 이동, 도큐선이 JR보다 싸다",
   "eyebrow": "시부야-요코하마 · 이동수단 비교",

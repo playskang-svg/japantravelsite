@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 2010,
-  "regionName": "후지산 등산 준비",
+  "regionName": "후지산",
+  "topic": "여행팁",
   "category": "안전",
   "slug": "mt-fuji-altitude-sickness-prevention",
   "title": "후지산 고산병, 5합목에서 1시간 쉬면 줄어든다",

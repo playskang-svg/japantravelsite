@@ -4,34 +4,16 @@ import Link from 'next/link';
 import { PageShell } from '@/components/site-shell';
 import { cities, guides } from '@/lib/travel-data';
 import { priorityGuides } from '@/lib/guides-loader';
-import { regionAnchor } from '@/lib/site-nav';
-import { cardTone } from '@/lib/card-tone';
+import { regionOrder } from '@/lib/site-nav';
+import { categoryAnchor, groupByCategory, groupByRegion, NATIONWIDE, regionAnchor, TOPICS, TOPIC_META, topicOfCategory } from '@/lib/taxonomy';
 import type { Guide } from '@/lib/guide-types';
+import { cardTone } from '@/lib/card-tone';
 
 export const metadata: Metadata = {
   title: '일본여행 핵심 여행 주제글 | 일본여행 준비의 모든 것',
   description: '보조배터리, eSIM, 숙소 위치, 입장권부터 지역별 매너·날씨·준비물까지, 일본여행 출발 전 실제로 결정해야 하는 구체적인 질문을 지역별로 모았습니다.',
   alternates: { canonical: '/guides' },
 };
-
-/**
- * priorityGuides(order 오름차순)를 regionName 기준으로 묶는다.
- * 뒤에서부터 순회해 최신 글이 속한 지역 그룹이 먼저 나오게 한다.
- */
-function groupByRegion(items: readonly Guide[]) {
-  const groupOrder: string[] = [];
-  const map = new Map<string, Guide[]>();
-  for (let i = items.length - 1; i >= 0; i -= 1) {
-    const guide = items[i];
-    const key = guide.regionName ?? '일본여행 공통 준비';
-    if (!map.has(key)) {
-      map.set(key, []);
-      groupOrder.push(key);
-    }
-    map.get(key)!.push(guide);
-  }
-  return groupOrder.map((region) => ({ region, items: map.get(region)! }));
-}
 
 const filialSlugs = [
   'japan-filial-trip-70s', 'japan-filial-trip-80s',
@@ -60,9 +42,28 @@ const filialClusters = [
   },
 ];
 
+/** 지역 섹션과 주제 섹션이 같은 카드를 쓴다. 한쪽만 손대서 모양이 갈리지 않게 한다. */
+function GuideCard({ guide, fallbackLabel }: { guide: Guide; fallbackLabel: string }) {
+  return (
+    <article className="guide-topic-card">
+      <Link href={`/guide/${guide.slug}`} className="guide-card-overlay-link" aria-label={guide.title} />
+      <div className="card-thumb" data-tone={cardTone(guide.category)}>
+        <span>{guide.regionName ?? fallbackLabel}</span>
+        <strong>{guide.category}</strong>
+        {guide.publishedAt && <small>{guide.publishedAt} 발행</small>}
+      </div>
+      <h2><Link href={`/guide/${guide.slug}`}>{guide.title}</Link></h2>
+      <p>{guide.summary}</p>
+      {guide.audience && <strong>이런 독자에게 · {guide.audience}</strong>}
+      <span className="card-link">비교 기준과 체크리스트 보기 <ArrowRight size={16} /></span>
+    </article>
+  );
+}
+
 export default function GuidesPage() {
   const filialItems = filialSlugs.map((slug) => guides.find((guide) => guide.slug === slug)!).filter(Boolean);
-  const regionGroups = groupByRegion(priorityGuides);
+  const regionGroups = groupByRegion(priorityGuides, regionOrder);
+  const categoryGroups = groupByCategory(priorityGuides);
   return (
     <PageShell>
       <section className="guides-page">
@@ -126,31 +127,61 @@ export default function GuidesPage() {
           </nav>
         </section>
 
-        <nav className="region-jump-nav" aria-label="전체 주제 태그로 바로가기">
-          {regionGroups.map(({ region }) => (
-            <a key={region} href={`#${regionAnchor(region)}`}>{region}</a>
-          ))}
-        </nav>
+        <section className="content-section axis-intro-section" id="regions">
+          <div className="section-heading">
+            <div><p className="kicker">도시별로 보기</p><h2>어느 도시로 가세요?</h2></div>
+            <p className="section-note">그 도시에서만 갈리는 입장권·패스·이동과 숙소 기준을 도시별로 모았습니다.</p>
+          </div>
+          <nav className="region-jump-nav" aria-label="도시로 바로가기">
+            {regionGroups.map(({ key, items }) => (
+              <a key={key} href={`#${regionAnchor(key)}`}>{key} <em>{items.length}</em></a>
+            ))}
+          </nav>
+        </section>
 
-        {regionGroups.map(({ region, items }) => (
-          <div className="content-section region-guide-section" id={regionAnchor(region)} key={region}>
+        {regionGroups.map(({ key, items }) => (
+          <div className="content-section region-guide-section" id={regionAnchor(key)} key={key}>
             <div className="section-heading">
-              <div><p className="kicker">{items.length}편</p><h2>{region}</h2></div>
+              <div><p className="kicker">{items.length}편</p><h2>{key}</h2></div>
             </div>
             <div className="guide-topic-grid">
               {items.map((guide) => (
-                <article key={guide.slug} className="guide-topic-card">
-                  <Link href={`/guide/${guide.slug}`} className="guide-card-overlay-link" aria-label={guide.title} />
-                  <div className="card-thumb" data-tone={cardTone(guide.category)}>
-                    <span>{guide.regionName ?? region}</span>
-                    <strong>{guide.category}</strong>
-                    {guide.publishedAt && <small>{guide.publishedAt} 발행</small>}
-                  </div>
-                  <h2><Link href={`/guide/${guide.slug}`}>{guide.title}</Link></h2>
-                  <p>{guide.summary}</p>
-                  {guide.audience && <strong>이런 독자에게 · {guide.audience}</strong>}
-                  <span className="card-link">비교 기준과 체크리스트 보기 <ArrowRight size={16} /></span>
-                </article>
+                <GuideCard guide={guide} fallbackLabel={key} key={guide.slug} />
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <section className="content-section axis-intro-section" id="topics">
+          <div className="section-heading">
+            <div><p className="kicker">주제별로 보기</p><h2>도시를 가리지 않는 준비</h2></div>
+            <p className="section-note">항공권·통신·결제·규정처럼 어느 도시로 가든 똑같이 걸리는 것들입니다.</p>
+          </div>
+          {TOPICS.map((topic) => {
+            const groups = categoryGroups.filter(({ key }) => topicOfCategory(key) === topic);
+            if (groups.length === 0) return null;
+            return (
+              <div className="topic-axis-block" key={topic}>
+                <h3>{TOPIC_META[topic].label}</h3>
+                <p>{TOPIC_META[topic].note}</p>
+                <nav className="region-jump-nav" aria-label={`${topic} 갈래로 바로가기`}>
+                  {groups.map(({ key, items }) => (
+                    <a key={key} href={`#${categoryAnchor(key)}`}>{key} <em>{items.length}</em></a>
+                  ))}
+                </nav>
+              </div>
+            );
+          })}
+        </section>
+
+        {categoryGroups.map(({ key, items }) => (
+          <div className="content-section region-guide-section" id={categoryAnchor(key)} key={key}>
+            <div className="section-heading">
+              <div><p className="kicker">{items.length}편</p><h2>{key}</h2></div>
+            </div>
+            <div className="guide-topic-grid">
+              {items.map((guide) => (
+                <GuideCard guide={guide} fallbackLabel={NATIONWIDE} key={guide.slug} />
               ))}
             </div>
           </div>
