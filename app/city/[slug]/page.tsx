@@ -110,6 +110,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         ) : (
         <div className="hotel-showcase-list">
           {city.hotels.map((hotel) => {
+            const offers = getHotelOffers(hotel.id);
             return (
               <article key={hotel.id} className="hotel-showcase-card">
                 <div className="hotel-card-media">
@@ -174,13 +175,17 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                 </div>
 
                 <div className="hotel-card-actions">
+                  {/* 제휴 판매처 링크가 아직 없는 도시는 비교 버튼 영역을 통째로 감춘다.
+                      빈 버튼 자리가 남으면 가격을 비교해 준다고 오해하게 만든다. */}
+                  {offers.length > 0 && (
+                  <>
                   <div className="hotel-action-header">
                     <span className="hotel-compare-badge">실시간 최저가 비교</span>
                     {hotel.reviewCount && <small className="review-meta">{hotel.reviewCount}</small>}
                   </div>
 
                   <div className="hotel-ota-group">
-                    {getHotelOffers(hotel.id).map((offer) => (
+                    {offers.map((offer) => (
                       <a
                         key={offer.provider}
                         className={`hotel-ota-btn ota-btn--${
@@ -200,6 +205,8 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
 
                   {hotel.ctaSubtext && (
                     <p className="hotel-cta-urgency">⚡ {hotel.ctaSubtext}</p>
+                  )}
+                  </>
                   )}
 
                   <a
