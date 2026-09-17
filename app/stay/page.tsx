@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { ArrowRight, Users } from 'lucide-react';
+import { ArrowRight, MapPin, Users } from 'lucide-react';
 import Link from 'next/link';
 import { PageShell } from '@/components/site-shell';
-import { getStaySections } from '@/lib/stay-guides';
+import { SourceLink } from '@/components/source-link';
+import { getCityAreaComparisons, getStaySections } from '@/lib/stay-guides';
 import { cities } from '@/lib/travel-data';
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 
 export default function StayPage() {
   const sections = getStaySections();
+  const cityAreaComparisons = getCityAreaComparisons();
 
   return (
     <PageShell>
@@ -27,11 +29,44 @@ export default function StayPage() {
             답해주지 않습니다. 여기서는 조건을 먼저 좁히고 그다음에 예약 화면으로 갑니다.
           </p>
           <nav className="stay-jump" aria-label="숙소 조건별 바로가기">
+            <a href="#area-compare">도시로 좁히기</a>
             {sections.map((section) => (
               <a key={section.id} href={`#${section.id}`}>{section.kicker}</a>
             ))}
           </nav>
         </header>
+
+        {cityAreaComparisons.length > 0 && (
+          <section className="content-section" id="area-compare">
+            <div className="section-heading">
+              <div>
+                <p className="kicker">도시로 좁히기</p>
+                <h2>도시 안에서 어느 지역에 묵을지 바로 비교</h2>
+              </div>
+              <p className="section-note">지금까지 정리한 {cityAreaComparisons.length}개 도시입니다. 도시가 정해졌다면 먼저 지역부터 좁히세요.</p>
+            </div>
+            <div className="city-compare-list">
+              {cityAreaComparisons.map((city) => (
+                <div className="city-compare-block" key={city.name}>
+                  <div className="section-heading compact-heading">
+                    <h3><MapPin size={17} />{city.name}</h3>
+                    <Link href={city.href}>{city.name} 전체 가이드 보기 <ArrowRight size={15} /></Link>
+                  </div>
+                  <div className="area-table">
+                    {city.rows.map((row) => (
+                      <article key={row.area}>
+                        <h3>{row.area}</h3>
+                        <p><strong>{city.headers[1]}</strong>{row.a}</p>
+                        <p><strong>{city.headers[2]}</strong>{row.b}</p>
+                      </article>
+                    ))}
+                  </div>
+                  <SourceLink source={city.source} />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {sections.map((section) => (
           <section className="content-section" id={section.id} key={section.id}>

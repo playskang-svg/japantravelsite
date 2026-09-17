@@ -1700,6 +1700,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 }
 .stay-jump a:hover { color: var(--red); border-color: var(--red); transform: translateY(-1px); }
 .stay-page .content-section + .content-section { padding-top: 8px; }
+.city-compare-list { display: flex; flex-direction: column; gap: 44px; }
+.city-compare-block .section-heading { margin-bottom: 10px; }
+.city-compare-block h3 { display: flex; align-items: center; gap: 7px; margin: 0; font-family: Georgia, 'Noto Serif KR', serif; font-size: 22px; }
+.city-compare-block h3 svg { color: var(--red); }
+.city-compare-block .section-heading > a { color: var(--red-dark); }
 .stay-closing-card {
   display: flex;
   gap: 20px;

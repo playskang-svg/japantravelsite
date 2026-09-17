@@ -1,5 +1,6 @@
-import type { Guide } from '@/lib/guide-types';
+import type { Guide, Source } from '@/lib/guide-types';
 import { allGuides } from '@/lib/guides-loader';
+import { cities } from '@/lib/travel-data';
 
 /**
  * 숙소 허브(/stay)의 그룹 정의.
@@ -82,4 +83,43 @@ export function getStaySections(): StaySection[] {
   return stayGroups
     .map((group) => ({ ...group, guides: allGuides.filter((guide) => guide.category === group.category) }))
     .filter((section) => section.guides.length > 0);
+}
+
+export type CityAreaComparison = {
+  name: string;
+  href: string;
+  headers: [string, string, string];
+  rows: { area: string; a: string; b: string }[];
+  source: Source;
+};
+
+/**
+ * "OO에서 어디에 묵을까" 지역 비교표 모음.
+ *
+ * 도시 허브(cities[])가 있는 도쿄·오사카·후쿠오카는 city.areas를 쓰고,
+ * 그 외는 comparison.headers[0] === '지역' 인 숙소 위치/중소도시 글에서 뽑는다.
+ * 새 지역 글도 이 헤더 규칙만 지키면 코드를 고치지 않아도 이 목록에 자동으로 붙는다.
+ */
+export function getCityAreaComparisons(): CityAreaComparison[] {
+  const fromCities: CityAreaComparison[] = cities
+    .filter((city) => city.areas.length > 0)
+    .map((city) => ({
+      name: city.name,
+      href: `/city/${city.slug}`,
+      headers: ['지역', '잘 맞는 경우', '주의'],
+      rows: city.areas.map((area) => ({ area: area.name, a: area.fit, b: area.caution })),
+      source: city.sources[0],
+    }));
+
+  const fromGuides: CityAreaComparison[] = allGuides
+    .filter((guide) => isStayGuide(guide) && !guide.citySlug && guide.regionName && guide.comparison?.headers[0] === '지역')
+    .map((guide) => ({
+      name: guide.regionName!,
+      href: `/guide/${guide.slug}`,
+      headers: guide.comparison!.headers as [string, string, string],
+      rows: guide.comparison!.rows.map((row) => ({ area: row[0], a: row[1], b: row[2] })),
+      source: guide.source,
+    }));
+
+  return [...fromCities, ...fromGuides];
 }
