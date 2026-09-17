@@ -2,7 +2,7 @@ import { Search } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { SiteNav } from '@/components/site-nav';
-import { navSections } from '@/lib/site-nav';
+import { SiteQuickNav } from '@/components/site-quicknav';
 
 export function SiteHeader() {
   return (
@@ -17,13 +17,7 @@ export function SiteHeader() {
           <Search size={21} aria-hidden="true" />
         </Link>
       </div>
-      <nav className="site-quicknav" aria-label="주요 메뉴">
-        {navSections.map((item) => (
-          <Link key={item.label} href={item.href ?? item.children![0].href}>
-            {item.label}
-          </Link>
-        ))}
-      </nav>
+      <SiteQuickNav />
     </header>
   );
 }
