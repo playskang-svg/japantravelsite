@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1950,
-  "regionName": "나가사키 여행 준비",
+  "regionName": "나가사키",
+  "topic": "지역",
   "category": "교통 패스",
   "slug": "nagasaki-streetcar-day-pass",
   "title": "나가사키 노면전차 1일승차권, 차내에서는 못 산다",

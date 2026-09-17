@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1620,
-  "regionName": "가마쿠라·에노시마 교통",
+  "regionName": "가마쿠라",
+  "topic": "지역",
   "category": "교통 패스",
   "slug": "enoden-noriorikun-day-pass",
   "title": "에노덴 1일승차권 노리오리쿤, 몇 번 타야 본전인가",

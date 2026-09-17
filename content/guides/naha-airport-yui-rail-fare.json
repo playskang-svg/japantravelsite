@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1710,
-  "regionName": "오키나와 여행 준비",
-  "category": "교통",
+  "regionName": "오키나와",
+  "topic": "지역",
+  "category": "공항 이동",
   "slug": "naha-airport-yui-rail-fare",
   "title": "나하공항 유이레일 요금, 2025년 2월부터 250엔",
   "eyebrow": "나하공항-나하 시내 · 유이레일 요금",

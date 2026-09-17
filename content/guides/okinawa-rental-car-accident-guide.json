@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2220,
-  "regionName": "오키나와 여행 준비",
-  "category": "교통",
+  "regionName": "오키나와",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "okinawa-rental-car-accident-guide",
   "title": "오키나와 렌터카 사고, 경찰 신고부터 해야 한다",
   "eyebrow": "오키나와 렌터카 · 사고 발생 시 대처법",

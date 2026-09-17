@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2460,
-  "regionName": "오사카 여행 준비",
-  "category": "동반",
+  "regionName": "오사카",
+  "topic": "여행팁",
+  "category": "동반 여행",
   "slug": "osaka-stroller-public-transit-with-kids",
   "title": "오사카 유모차 대중교통, 접지 않아도 된다",
   "eyebrow": "오사카 여행 · 아이 동반 유모차 이용법",

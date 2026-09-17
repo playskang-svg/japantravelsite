@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1980,
-  "regionName": "오사카 여행 준비",
+  "regionName": "오사카",
+  "topic": "여행팁",
   "category": "안전",
   "slug": "osaka-earthquake-tourist-safety-guide",
   "title": "오사카 지진 대처 매뉴얼, 2018년 이후 뭐가 달라졌나",

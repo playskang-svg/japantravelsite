@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1400,
-  "regionName": "오사카 난바 숙소",
+  "regionName": "오사카",
+  "topic": "숙소",
   "category": "숙소 위치",
   "slug": "osaka-namba-station-hotel-monterey-grasmere",
   "title": "호텔 몬토레 그라스미어 오사카, 난바역 직결 호텔",

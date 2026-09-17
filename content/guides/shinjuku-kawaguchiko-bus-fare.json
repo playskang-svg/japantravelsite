@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1560,
-  "regionName": "후지산·가와구치코 교통",
-  "category": "교통",
+  "regionName": "후지산",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "shinjuku-kawaguchiko-bus-fare",
   "title": "신주쿠 가와구치코 고속버스, 2,200엔부터",
   "eyebrow": "후지산 관문 · 신주쿠-가와구치코 고속버스",

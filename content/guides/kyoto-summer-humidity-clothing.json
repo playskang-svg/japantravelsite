@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2350,
-  "regionName": "교토 여행 준비",
-  "category": "날씨",
+  "regionName": "교토",
+  "topic": "여행팁",
+  "category": "날씨·옷차림",
   "slug": "kyoto-summer-humidity-clothing",
   "title": "교토 여름 옷차림, 분지 더위는 오키나와보다 세다",
   "eyebrow": "교토 여름여행 · 분지 더위 옷차림 준비",

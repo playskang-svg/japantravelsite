@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1640,
-  "regionName": "이세 여행 준비",
-  "category": "교통",
+  "regionName": "이세",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "nagoya-ise-kintetsu-limited-express-fare",
   "title": "나고야 이세신궁 이동, 특급 타면 3,080엔",
   "eyebrow": "나고야-이세신궁 · 긴테쓰 특급요금",

@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2230,
-  "regionName": "삿포로 여행 준비",
-  "category": "교통",
+  "regionName": "삿포로",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "sapporo-rental-car-winter-tire",
   "title": "삿포로 렌터카 겨울 타이어, 10월부터 필수다",
   "eyebrow": "삿포로 · 홋카이도 겨울 렌터카 타이어 안내",

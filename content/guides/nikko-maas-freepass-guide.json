@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1580,
-  "regionName": "닛코 여행 준비",
+  "regionName": "닛코",
+  "topic": "지역",
   "category": "교통 패스",
   "slug": "nikko-maas-freepass-guide",
   "title": "닛코 프리패스, 마루고토는 이제 없다",

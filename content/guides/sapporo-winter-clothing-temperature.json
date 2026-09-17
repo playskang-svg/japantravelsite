@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2300,
-  "regionName": "삿포로 여행 준비",
-  "category": "날씨",
+  "regionName": "삿포로",
+  "topic": "여행팁",
+  "category": "날씨·옷차림",
   "slug": "sapporo-winter-clothing-temperature",
   "title": "삿포로 겨울 옷차림, 최저 영하 9도 각오하자",
   "eyebrow": "삿포로 겨울여행 · 옷차림 준비",

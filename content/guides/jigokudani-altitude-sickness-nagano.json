@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 2020,
-  "regionName": "나가노 여행 준비",
+  "regionName": "나가노",
+  "topic": "여행팁",
   "category": "안전",
   "slug": "jigokudani-altitude-sickness-nagano",
   "title": "나가노 고산지대 고도, 지옥계곡은 걱정 안 해도 된다",

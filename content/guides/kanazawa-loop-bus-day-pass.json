@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1500,
-  "regionName": "가나자와 교통 준비",
+  "regionName": "가나자와",
+  "topic": "지역",
   "category": "교통 패스",
   "slug": "kanazawa-loop-bus-day-pass",
   "title": "가나자와 순환버스 1일권, 차내에서 못 산다",

@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2200,
-  "regionName": "오키나와 여행 준비",
-  "category": "교통",
+  "regionName": "오키나와",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "okinawa-international-driving-permit",
   "title": "오키나와 국제운전면허, 영문 면허증은 안 된다",
   "eyebrow": "오키나와 렌터카 · 국제운전면허증 안내",

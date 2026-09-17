@@ -3,6 +3,8 @@
   "order": 140,
   "slug": "fukuoka-hakata-vs-tenjin-hotel",
   "citySlug": "fukuoka",
+  "regionName": "후쿠오카",
+  "topic": "숙소",
   "category": "숙소 위치",
   "eyebrow": "후쿠오카 · 하카타 vs 텐진",
   "title": "후쿠오카 숙소 하카타·텐진, 일정별 주의할 기준 3가지",
@@ -102,6 +104,7 @@
   ],
   "relatedGuideSlugs": [
     "fukuoka-3-person-hotel-room",
-    "fukuoka-city-onsen-hotel"
+    "fukuoka-city-onsen-hotel",
+    "hakata-station-hotel-pick"
   ]
 }

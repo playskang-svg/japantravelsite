@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1750,
-  "regionName": "요코하마 여행 준비",
+  "regionName": "요코하마",
+  "topic": "지역",
   "category": "교통 패스",
   "slug": "minatomirai-line-day-pass",
   "title": "미나토미라이선 1일승차권, 몇 번 타야 본전인가",

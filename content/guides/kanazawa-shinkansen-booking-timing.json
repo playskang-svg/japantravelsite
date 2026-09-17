@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2560,
-  "regionName": "가나자와 여행 준비",
-  "category": "예약",
+  "regionName": "가나자와",
+  "topic": "여행팁",
+  "category": "예약 타이밍",
   "slug": "kanazawa-shinkansen-booking-timing",
   "title": "가나자와 신칸센 예약, 가가야키는 자유석이 없다",
   "eyebrow": "도쿄·가나자와 신칸센 · 지정석 예약 타이밍",

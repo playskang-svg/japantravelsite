@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1880,
-  "regionName": "벳푸 온천여행 준비",
-  "category": "교통",
+  "regionName": "벳푸",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "hakata-beppu-sonic-train-fare",
   "title": "하카타 벳푸 소닉 요금, 조기예약이면 반값이다",
   "eyebrow": "하카타-벳푸 · 특급 소닉 요금",

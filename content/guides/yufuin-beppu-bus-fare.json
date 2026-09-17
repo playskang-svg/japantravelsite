@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1890,
-  "regionName": "벳푸 온천여행 준비",
-  "category": "교통",
+  "regionName": "벳푸",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "yufuin-beppu-bus-fare",
   "title": "유후인 벳푸 이동, 유후린 버스가 답이다",
   "eyebrow": "유후인-벳푸 · 유후린 버스 요금",

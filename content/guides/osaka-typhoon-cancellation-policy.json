@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 2030,
-  "regionName": "오사카 여행 준비",
+  "regionName": "오사카",
+  "topic": "여행팁",
   "category": "안전",
   "slug": "osaka-typhoon-cancellation-policy",
   "title": "오사카 태풍 여행 취소, 위약금부터 확인하자",

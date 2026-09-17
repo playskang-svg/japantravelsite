@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1420,
-  "regionName": "하카타역 숙소",
+  "regionName": "후쿠오카",
+  "topic": "숙소",
   "category": "숙소 위치",
   "slug": "hakata-station-hotel-blossom-chuo",
   "title": "JR큐슈호텔 블라섬 하카타중앙, 하카타역 도보 2분",
@@ -89,6 +90,7 @@
   ],
   "relatedGuideSlugs": [
     "fukuoka-canal-city-hotel-blossom-premier",
-    "fukuoka-parents-esim"
+    "fukuoka-parents-esim",
+    "hakata-station-hotel-pick"
   ]
 }

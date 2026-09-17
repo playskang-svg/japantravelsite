@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 2400,
-  "regionName": "도쿄 여행 준비",
+  "regionName": "도쿄",
+  "topic": "여행팁",
   "category": "준비물",
   "slug": "tokyo-power-adapter-necessity",
   "title": "도쿄 콘센트 어댑터, 플러그 모양부터 다르다",

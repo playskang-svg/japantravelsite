@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1720,
-  "regionName": "오키나와 여행 준비",
-  "category": "교통",
+  "regionName": "오키나와",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "okinawa-expressway-toll-fee",
   "title": "오키나와자동차도 통행료, 현금 할인은 이제 없다",
   "eyebrow": "오키나와자동차도(나하IC-허타IC) · 통행료 안내",

@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 2500,
-  "regionName": "니세코 스키여행 준비",
+  "regionName": "니세코",
+  "topic": "여행팁",
   "category": "준비물",
   "slug": "niseko-ski-equipment-rental-vs-own",
   "title": "니세코 스키 장비 렌탈, 수하물비와 비교해보자",

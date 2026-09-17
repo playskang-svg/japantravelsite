@@ -7,7 +7,10 @@ export type Source = {
 export type Guide = {
   slug: string;
   citySlug?: string;
+  /** 도시 이름 하나. 도시를 가리지 않는 글에는 없다. lib/taxonomy.ts 참고. */
   regionName?: string;
+  /** 분류 축 — 지역 · 항공 · 숙소 · 여행팁. lib/taxonomy.ts 의 Topic 과 같은 값이다. */
+  topic?: string;
   category: string;
   title: string;
   eyebrow: string;

@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2360,
-  "regionName": "오키나와 여행 준비",
-  "category": "날씨",
+  "regionName": "오키나와",
+  "topic": "여행팁",
+  "category": "날씨·옷차림",
   "slug": "okinawa-summer-humidity-clothing",
   "title": "오키나와 여름 옷차림, 자외선이 진짜 복병이다",
   "eyebrow": "오키나와 여름여행 · 자외선·습도 옷차림 준비",
