@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowRight, Check, CircleAlert, MapPinned, ShieldAlert, TriangleAlert } from 'lucide-react';
+import { ArrowRight, Check, CircleAlert, ShieldAlert, TriangleAlert } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -57,6 +57,22 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     ? ['하루 한 장소', '숙소 한 곳 연박', '이동마다 앉을 곳 확인']
     : ['하루 핵심 두 곳 이하', '점심 뒤 60~90분 휴식', '숙소 한 곳 연박'];
   const affiliateItems = getAffiliateRecommendationsForGuide(item);
+  const tocItems = [
+    { href: '#answer', label: '핵심 답' },
+    ...(item.journeyTree ? [{ href: '#route-tree', label: '지역 여행 트리' }] : []),
+    { href: '#steps', label: '결정 순서' },
+    ...(item.comparison ? [{ href: '#compare', label: '비교표' }] : []),
+    { href: '#check', label: '내 조건 체크' },
+    ...(item.mistakes ? [{ href: '#mistakes', label: '흔한 실수' }] : []),
+    ...(affiliateItems.length > 0 ? [{ href: '#affiliate-picks', label: '추천 숙소·예약' }] : []),
+    ...(relatedGuides.length > 0 ? [{ href: '#related-guides', label: '연결해서 볼 글' }] : []),
+    ...(item.cautions ? [{ href: '#cautions', label: '여행 유의사항' }] : []),
+    ...(item.relatedProduct?.coupangCategory ? [{ href: '#products', label: '준비물 상품' }] : []),
+    { href: '#sources', label: '공식 출처' },
+    ...(item.faq ? [{ href: '#faq', label: '자주 묻는 질문' }] : []),
+  ];
+  const updatedAt = item.updatedAt ?? item.publishedAt ?? item.source.checkedAt;
+  const [updatedYear, updatedMonth] = updatedAt.split('-');
   const siteUrl = 'https://japan.noluga.com';
   const canonicalUrl = `${siteUrl}/guide/${item.slug}`;
   const structuredData = {
@@ -185,6 +201,18 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             )}
           </header>
         )}
+
+        <div className="article-subhead">
+          {/* 발행·수정 날짜는 헤더의 article-dates 가 맡고, 여기서는 확인 시점만 배지로 보여준다 */}
+          <div className="update-line">
+            <span className="update-badge">{updatedYear}년 {Number(updatedMonth)}월 기준 확인 완료</span>
+          </div>
+          <nav className="topic-chips" aria-label="이 글에서 확인할 것">
+            {tocItems.map((entry) => (
+              <a key={entry.href} href={entry.href}>{entry.label}</a>
+            ))}
+          </nav>
+        </div>
 
         {item.relatedProduct?.coupangCategory && (
           <aside className="affiliate-page-notice" aria-label="쿠팡파트너스 수익 고지">
@@ -347,18 +375,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
           <aside className="article-toc">
             <strong>이 글에서 확인할 것</strong>
-            <a href="#answer">핵심 답</a>
-            {item.journeyTree && <a href="#route-tree"><MapPinned size={13} /> 지역 여행 트리</a>}
-            <a href="#steps">결정 순서</a>
-            {item.comparison && <a href="#compare">비교표</a>}
-            <a href="#check">내 조건 체크</a>
-            {item.mistakes && <a href="#mistakes">흔한 실수</a>}
-            {affiliateItems.length > 0 && <a href="#affiliate-picks">추천 숙소·예약</a>}
-            {relatedGuides.length > 0 && <a href="#related-guides">연결해서 볼 글</a>}
-            {item.cautions && <a href="#cautions">여행 유의사항</a>}
-            {item.relatedProduct?.coupangCategory && <a href="#products">준비물 상품</a>}
-            <a href="#sources">공식 출처</a>
-            {item.faq && <a href="#faq">자주 묻는 질문</a>}
+            {tocItems.map((entry) => (
+              <a key={entry.href} href={entry.href}>{entry.label}</a>
+            ))}
             {city && <Link href={`/city/${city.slug}`}>{city.name} 전체 가이드</Link>}
             <Link href="/guides">핵심 주제글 전체</Link>
           </aside>

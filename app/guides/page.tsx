@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { PageShell } from '@/components/site-shell';
-import { guides } from '@/lib/travel-data';
+import { cities, guides } from '@/lib/travel-data';
 import { priorityGuides } from '@/lib/guides-loader';
+import { regionAnchor } from '@/lib/site-nav';
+import { cardTone } from '@/lib/card-tone';
 import type { Guide } from '@/lib/guide-types';
 
 export const metadata: Metadata = {
@@ -16,10 +18,6 @@ export const metadata: Metadata = {
  * priorityGuides(order 오름차순)를 regionName 기준으로 묶는다.
  * 뒤에서부터 순회해 최신 글이 속한 지역 그룹이 먼저 나오게 한다.
  */
-function regionAnchor(region: string) {
-  return `region-${region.replace(/\s+/g, '-')}`;
-}
-
 function groupByRegion(items: readonly Guide[]) {
   const groupOrder: string[] = [];
   const map = new Map<string, Guide[]>();
@@ -116,7 +114,19 @@ export default function GuidesPage() {
           </div>
         </section>
 
-        <nav className="region-jump-nav" aria-label="지역별로 바로가기">
+        <section className="content-section major-city-nav-section">
+          <div className="section-heading">
+            <div><p className="kicker">도시부터 정하고 시작하기</p><h2>주요도시 바로가기</h2></div>
+            <p className="section-note">각 도시의 숙소·동선·랜드마크 가이드를 한 페이지에서 모아봅니다.</p>
+          </div>
+          <nav className="region-jump-nav" aria-label="주요도시로 바로가기">
+            {cities.map((city) => (
+              <Link key={city.slug} href={`/city/${city.slug}`}>{city.name}</Link>
+            ))}
+          </nav>
+        </section>
+
+        <nav className="region-jump-nav" aria-label="전체 주제 태그로 바로가기">
           {regionGroups.map(({ region }) => (
             <a key={region} href={`#${regionAnchor(region)}`}>{region}</a>
           ))}
@@ -131,7 +141,11 @@ export default function GuidesPage() {
               {items.map((guide) => (
                 <article key={guide.slug} className="guide-topic-card">
                   <Link href={`/guide/${guide.slug}`} className="guide-card-overlay-link" aria-label={guide.title} />
-                  <div><span>{guide.category}</span>{guide.publishedAt && <small>{guide.publishedAt} 발행</small>}</div>
+                  <div className="card-thumb" data-tone={cardTone(guide.category)}>
+                    <span>{guide.regionName ?? region}</span>
+                    <strong>{guide.category}</strong>
+                    {guide.publishedAt && <small>{guide.publishedAt} 발행</small>}
+                  </div>
                   <h2><Link href={`/guide/${guide.slug}`}>{guide.title}</Link></h2>
                   <p>{guide.summary}</p>
                   {guide.audience && <strong>이런 독자에게 · {guide.audience}</strong>}

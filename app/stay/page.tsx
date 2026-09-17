@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ArrowRight, Users } from 'lucide-react';
 import Link from 'next/link';
 import { PageShell } from '@/components/site-shell';
+import { cardTone } from '@/lib/card-tone';
 import { getStaySections } from '@/lib/stay-guides';
 import { cities } from '@/lib/travel-data';
 
@@ -48,9 +49,9 @@ export default function StayPage() {
                 return (
                   <article key={guide.slug} className="guide-topic-card">
                     <Link href={`/guide/${guide.slug}`} className="guide-card-overlay-link" aria-label={guide.title} />
-                    <div>
-                      <span>{guide.category}</span>
-                      <small>{city?.name ?? guide.regionName ?? '일본'}</small>
+                    <div className="card-thumb" data-tone={cardTone(guide.category)}>
+                      <span>{city?.name ?? guide.regionName ?? '일본'}</span>
+                      <strong>{guide.category}</strong>
                     </div>
                     <h2><Link href={`/guide/${guide.slug}`}>{guide.title}</Link></h2>
                     <p>{guide.summary}</p>
