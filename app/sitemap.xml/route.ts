@@ -33,11 +33,13 @@ function buildEntries(): Entry[] {
     priority: '0.7',
   }));
 
+  // 숙소·입장권 비교까지 갖춘 도시만 최상위 우선순위로 올린다. 아직 링크 안내만
+  // 있는 도시를 같은 순위로 밀면 색인에서 얇은 페이지로 잡힐 수 있다.
   const cityEntries: Entry[] = cities.map((city) => ({
     path: `/city/${city.slug}`,
     lastmod: toDate(city.sources?.[0]?.checkedAt),
     changefreq: 'weekly',
-    priority: '0.9',
+    priority: city.hotels.length > 0 || city.tickets.length > 0 ? '0.9' : '0.6',
   }));
 
   const landmarkEntries: Entry[] = landmarks.map((landmark) => ({

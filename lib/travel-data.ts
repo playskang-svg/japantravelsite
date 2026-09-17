@@ -663,6 +663,27 @@ export function getCity(slug: string) {
   return cities.find((city) => city.slug === slug);
 }
 
+/**
+ * 도시 페이지에 묶어 보여줄 글 전체.
+ *
+ * 손으로 고른 guideSlugs 를 앞에 두고, 그 도시의 지역 태그를 단 글(예: '교토 여행 준비',
+ * '교토 교통 준비')을 뒤에 붙인다. 손으로만 관리하면 새 글이 늘어도 도시 페이지에서는
+ * 계속 두세 편만 보인다 — 실제로 도쿄는 10편 중 2편만 연결돼 있었다.
+ */
+export function getCityGuides(city: City): Guide[] {
+  const picked = city.guideSlugs
+    .map((slug) => guides.find((guide) => guide.slug === slug))
+    .filter((guide): guide is Guide => Boolean(guide));
+
+  const seen = new Set(picked.map((guide) => guide.slug));
+  const byRegion = guides.filter((guide) => {
+    if (seen.has(guide.slug)) return false;
+    return guide.citySlug === city.slug || (guide.regionName?.startsWith(city.name) ?? false);
+  });
+
+  return [...picked, ...byRegion];
+}
+
 export function getLandmark(slug: string) {
   return landmarks.find((landmark) => landmark.slug === slug);
 }
