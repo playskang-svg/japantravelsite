@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation';
 import { PageShell } from '@/components/site-shell';
 import { SourceLink } from '@/components/source-link';
 import { getAffiliateLink, getHotelOffers } from '@/lib/affiliate-links';
-import { cities, getCity, guides, landmarks } from '@/lib/travel-data';
+import { cities, getCity, getCityGuides, landmarks } from '@/lib/travel-data';
 
 export function generateStaticParams() {
   return cities.map((city) => ({ slug: city.slug }));
@@ -27,7 +27,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
   const city = getCity((await params).slug);
   if (!city) notFound();
   const cityLandmarks = landmarks.filter((item) => city.landmarkSlugs.includes(item.slug));
-  const cityGuides = guides.filter((item) => city.guideSlugs.includes(item.slug));
+  const cityGuides = getCityGuides(city);
 
   return (
     <PageShell>
@@ -255,7 +255,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
 
       <section className="content-section">
         <div className="section-heading">
-          <div><p className="kicker">대표 랜드마크</p><h2>소개보다 방문 판단에 필요한 정보</h2></div>
+          <div><p className="kicker">{city.name} 관련 글 {cityLandmarks.length + cityGuides.length}편</p><h2>소개보다 방문 판단에 필요한 정보</h2></div>
         </div>
         <div className="simple-card-grid">
           {cityLandmarks.map((item) => (
