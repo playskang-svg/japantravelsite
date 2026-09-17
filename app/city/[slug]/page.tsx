@@ -35,7 +35,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       <section className="detail-hero city-detail-hero">
         <div>
           <span className="city-watermark" aria-hidden="true">{city.localName}</span>
-          <p className="breadcrumb"><Link href="/">홈</Link> / 도시별 여행 / {city.name}</p>
+          <p className="breadcrumb"><Link href="/">홈</Link> / <Link href="/#cities">주요도시</Link> / {city.name}</p>
           <p className="kicker">{city.localName} · {city.label}</p>
           <h1>{city.name} 여행에서<br />먼저 결정할 것</h1>
           <p>{city.intro}</p>
