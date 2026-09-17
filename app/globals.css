@@ -67,12 +67,30 @@ button, input { font: inherit; }
   overflow-x: auto; scrollbar-width: none;
 }
 .site-quicknav::-webkit-scrollbar { display: none; }
-.site-quicknav a {
-  flex: 0 0 auto; padding: 6px 13px; border-radius: 999px;
+.site-quicknav a, .site-quicknav button {
+  flex: 0 0 auto; padding: 6px 13px; border: 0; border-radius: 999px;
   background: #ffffff14; color: #eadfcb;
+  font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer;
+}
+.site-quicknav a:hover, .site-quicknav button:hover { background: var(--yellow); color: var(--ink); }
+.site-quicknav button.is-open { background: var(--yellow); color: var(--ink); }
+
+/* 칩을 누르면 펼쳐지는 하위 메뉴 줄 */
+.site-subnav {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  display: flex; gap: 6px;
+  padding: 9px 0 11px;
+  border-top: 1px solid #ffffff1f;
+  overflow-x: auto; scrollbar-width: none;
+}
+.site-subnav::-webkit-scrollbar { display: none; }
+.site-subnav a {
+  flex: 0 0 auto; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid #ffffff33; background: transparent; color: #f3e9d6;
   font-size: 13px; font-weight: 700; white-space: nowrap;
 }
-.site-quicknav a:hover { background: var(--yellow); color: var(--ink); }
+.site-subnav a:hover { border-color: var(--yellow); color: var(--yellow); }
 
 .decision-hero {
   width: min(1180px, calc(100% - 40px));
@@ -119,7 +137,7 @@ button, input { font: inherit; }
 }
 @media (max-width: 560px) {
   body { font-size: 18px; }
-  .site-header-bar, .site-quicknav, .decision-hero, .content-section { width: min(100% - 28px, 1180px); }
+  .site-header-bar, .site-quicknav, .site-subnav, .decision-hero, .content-section { width: min(100% - 28px, 1180px); }
   .site-header .brand strong { font-size: 15px; }
   .decision-hero { padding-top: 38px; }
   .hero-copy h1 { font-size: 40px; }
