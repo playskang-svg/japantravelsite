@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 2050,
-  "regionName": "오키나와 여행 준비",
+  "regionName": "오키나와",
+  "topic": "여행팁",
   "category": "안전",
   "slug": "okinawa-typhoon-season-timing",
   "title": "오키나와 태풍 시즌, 8월을 가장 조심해야 한다",

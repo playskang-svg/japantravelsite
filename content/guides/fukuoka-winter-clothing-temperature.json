@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2370,
-  "regionName": "후쿠오카 여행 준비",
-  "category": "날씨",
+  "regionName": "후쿠오카",
+  "topic": "여행팁",
+  "category": "날씨·옷차림",
   "slug": "fukuoka-winter-clothing-temperature",
   "title": "후쿠오카 겨울 옷차림, 서울보다 덜 춥다",
   "eyebrow": "후쿠오카 겨울여행 · 옷차림 준비",

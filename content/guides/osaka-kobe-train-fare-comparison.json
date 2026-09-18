@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1800,
-  "regionName": "고베 여행 준비",
-  "category": "교통",
+  "regionName": "고베",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "osaka-kobe-train-fare-comparison",
   "title": "오사카 고베 이동, 한큐 타면 330엔",
   "eyebrow": "오사카-고베 · 이동수단 비교",

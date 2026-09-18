@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1610,
-  "regionName": "가마쿠라 여행 준비",
+  "regionName": "가마쿠라",
+  "topic": "지역",
   "category": "입장권",
   "slug": "kamakura-daibutsu-kotokuin-admission-fee",
   "title": "가마쿠라 대불 배관료, 대불 속까지 들어가려면",

@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1990,
-  "regionName": "후쿠오카 여행 준비",
+  "regionName": "후쿠오카",
+  "topic": "여행팁",
   "category": "안전",
   "slug": "fukuoka-earthquake-tourist-safety-guide",
   "title": "후쿠오카 지진 행동요령, 2005년 지진 이후 대비는",

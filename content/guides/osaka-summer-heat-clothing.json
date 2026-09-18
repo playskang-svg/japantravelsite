@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2340,
-  "regionName": "오사카 여행 준비",
-  "category": "날씨",
+  "regionName": "오사카",
+  "topic": "여행팁",
+  "category": "날씨·옷차림",
   "slug": "osaka-summer-heat-clothing",
   "title": "오사카 여름 옷차림, 습도 82%부터 각오하자",
   "eyebrow": "오사카 여름여행 · 폭염 옷차림 준비",

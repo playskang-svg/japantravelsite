@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2240,
-  "regionName": "나가노 여행 준비",
-  "category": "교통",
+  "regionName": "나가노",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "nagano-winter-road-ice-rental-car",
   "title": "나가노 겨울 렌터카, 노멀타이어는 거절당한다",
   "eyebrow": "나가노 · 겨울철 도로 결빙 렌터카 주의사항",

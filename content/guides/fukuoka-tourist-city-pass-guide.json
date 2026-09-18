@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 1480,
-  "regionName": "후쿠오카 교통 준비",
+  "regionName": "후쿠오카",
+  "topic": "지역",
   "category": "교통 패스",
   "slug": "fukuoka-tourist-city-pass-guide",
   "title": "후쿠오카 투어리스트 시티패스, 외국인만 살 수 있다",

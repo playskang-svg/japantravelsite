@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 2060,
-  "regionName": "나고야 여행 준비",
+  "regionName": "나고야",
+  "topic": "여행팁",
   "category": "안전",
   "slug": "nagoya-typhoon-season-risk",
   "title": "나고야 태풍 시즌, 오키나와만큼 걱정 안 해도 된다",

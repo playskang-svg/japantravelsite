@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2210,
-  "regionName": "오키나와 여행 준비",
-  "category": "교통",
+  "regionName": "오키나와",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "okinawa-without-rental-car",
   "title": "오키나와 렌터카 없이, 나하 중심이면 가능하다",
   "eyebrow": "오키나와 여행 · 렌터카 없이 다니는 법",

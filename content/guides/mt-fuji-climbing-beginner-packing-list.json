@@ -1,7 +1,8 @@
 {
   "collection": "priority",
   "order": 2440,
-  "regionName": "후지산 여행 준비",
+  "regionName": "후지산",
+  "topic": "여행팁",
   "category": "준비물",
   "slug": "mt-fuji-climbing-beginner-packing-list",
   "title": "후지산 등산 준비물, 레인웨어가 우비보다 낫다",

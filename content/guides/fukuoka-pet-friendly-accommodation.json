@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2470,
-  "regionName": "후쿠오카 여행 준비",
-  "category": "동반",
+  "regionName": "후쿠오카",
+  "topic": "여행팁",
+  "category": "동반 여행",
   "slug": "fukuoka-pet-friendly-accommodation",
   "title": "후쿠오카 반려동물 동반 숙소, 그전에 검역부터",
   "eyebrow": "후쿠오카 여행 · 반려동물 동반 준비",

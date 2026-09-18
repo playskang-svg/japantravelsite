@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2530,
-  "regionName": "삿포로 여행 준비",
-  "category": "예약",
+  "regionName": "삿포로",
+  "topic": "여행팁",
+  "category": "예약 타이밍",
   "slug": "sapporo-snow-festival-hotel-booking-timing",
   "title": "삿포로 눈축제 숙소, 세계 3대 축제급 수요다",
   "eyebrow": "삿포로 눈축제(유키마츠리) · 숙소 예약 타이밍",

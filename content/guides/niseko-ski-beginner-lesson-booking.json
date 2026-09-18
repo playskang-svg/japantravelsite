@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2510,
-  "regionName": "니세코 스키여행 준비",
-  "category": "예약",
+  "regionName": "니세코",
+  "topic": "여행팁",
+  "category": "예약 타이밍",
   "slug": "niseko-ski-beginner-lesson-booking",
   "title": "니세코 스키 강습 예약, 성수기는 미리 서두르자",
   "eyebrow": "니세코 스키여행 · 초보자 강습 예약 안내",

@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1510,
-  "regionName": "가나자와 교통 준비",
-  "category": "교통",
+  "regionName": "가나자와",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "tokyo-kanazawa-shinkansen-fare-time",
   "title": "도쿄-가나자와 신칸센 요금, 가가야키가 가장 빠르다",
   "eyebrow": "호쿠리쿠신칸센 · 도쿄-가나자와 요금",

@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 1600,
-  "regionName": "나라 여행 준비",
-  "category": "교통",
+  "regionName": "나라",
+  "topic": "지역",
+  "category": "도시 교통",
   "slug": "namba-nara-kintetsu-train-fare",
   "title": "오사카 나라 이동, 긴테쓰가 답이다",
   "eyebrow": "오사카-나라 · 긴테쓰 나라선 요금",

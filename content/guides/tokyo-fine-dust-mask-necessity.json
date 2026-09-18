@@ -1,8 +1,9 @@
 {
   "collection": "priority",
   "order": 2380,
-  "regionName": "도쿄 여행 준비",
-  "category": "날씨",
+  "regionName": "도쿄",
+  "topic": "여행팁",
+  "category": "날씨·옷차림",
   "slug": "tokyo-fine-dust-mask-necessity",
   "title": "도쿄 미세먼지 마스크, 꽃가루가 더 문제다",
   "eyebrow": "도쿄 봄여행 · 미세먼지·꽃가루 대비",
