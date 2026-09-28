@@ -3,52 +3,52 @@
   "label": "일본여행",
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "scannedAt": "2026-09-25T00:14:54.494Z",
+  "scannedAt": "2026-09-28T00:13:16.282Z",
   "pagesCrawled": 200,
   "sitemapUrls": 268,
-  "externalChecked": 132,
+  "externalChecked": 147,
   "summary": {
     "high": 1,
-    "medium": 3,
-    "low": 24
+    "medium": 4,
+    "low": 25
   },
-  "occurrences": 173,
+  "occurrences": 161,
   "findings": [
     {
       "severity": "high",
       "kind": "page-dead",
       "scope": "site-wide",
       "page": "https://japan.noluga.com (전역)",
-      "occurrences": 146,
-      "pages": 146,
+      "occurrences": 132,
+      "pages": 132,
       "hrefs": [],
       "examples": [
         {
-          "page": "https://japan.noluga.com/guide/osaka-ryokan-onsen",
+          "page": "https://japan.noluga.com/guide/japan-esim-not-working-fix",
           "href": null,
           "text": null,
           "nav": false
         },
         {
-          "page": "https://japan.noluga.com/guide/fukuoka-late-arrival-ryokan-checkin",
+          "page": "https://japan.noluga.com/guide/toss-yen-exchange-limit",
           "href": null,
           "text": null,
           "nav": false
         },
         {
-          "page": "https://japan.noluga.com/guide/osaka-hotel-comparison-namba-umeda",
+          "page": "https://japan.noluga.com/guide/japan-dcc-block-krw-payment",
           "href": null,
           "text": null,
           "nav": false
         },
         {
-          "page": "https://japan.noluga.com/guide/japan-last-minute-flight-deal",
+          "page": "https://japan.noluga.com/guide/visit-japan-web-tax-free-qr",
           "href": null,
           "text": null,
           "nav": false
         }
       ],
-      "note": "146쪽 146건에 같은 결함이 있다. 페이지마다 고칠 문제가 아니라 공통 컴포넌트·레이아웃 한 곳의 문제다."
+      "note": "132쪽 132건에 같은 결함이 있다. 페이지마다 고칠 문제가 아니라 공통 컴포넌트·레이아웃 한 곳의 문제다."
     },
     {
       "severity": "medium",
@@ -56,7 +56,7 @@
       "page": "https://japan.noluga.com/city/osaka",
       "href": "https://www.hotelmonterey.co.jp/kr/grasmere_osaka/access",
       "status": 404,
-      "refs": 10,
+      "refs": 12,
       "text": "공식 위치·교통 안내",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
@@ -78,6 +78,16 @@
       "status": 404,
       "refs": 1,
       "text": "공식 위치·교통 안내",
+      "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
+    },
+    {
+      "severity": "medium",
+      "kind": "dead-external-link",
+      "page": "https://japan.noluga.com/guide/ginzan-onsen-day-trip",
+      "href": "https://www.city.obanazawa.yamagata.jp/kanko",
+      "status": 404,
+      "refs": 1,
+      "text": "오바나자와시 관광 안내 확인일 2026-09-15",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
     {
@@ -235,122 +245,19 @@
       "status": 0,
       "error": "리다이렉트 5회 초과",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/japan-seven-bank-atm-withdrawal",
+      "href": "https://m.hanacard.co.kr/MKCDPD7000M.web",
+      "status": 0,
+      "error": "fetch failed",
+      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
     }
   ],
   "detail": {
     "page-dead": [
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/osaka-ryokan-onsen",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/fukuoka-late-arrival-ryokan-checkin",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/osaka-hotel-comparison-namba-umeda",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/japan-last-minute-flight-deal",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/japan-flight-booking-timing",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/gimhae-japan-flight",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/daegu-japan-flight",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/ginzan-onsen-day-trip",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/incheon-japan-flight-terminal",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/japan-passport-validity",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/japan-meat-product-customs-ban",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/japan-tax-free-name-match",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/kansai-transit-pass-now",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
-      {
-        "severity": "high",
-        "kind": "page-dead",
-        "page": "https://japan.noluga.com/guide/japan-luggage-weight-check",
-        "status": 503,
-        "error": null,
-        "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-      },
       {
         "severity": "high",
         "kind": "page-dead",
