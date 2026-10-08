@@ -3,7 +3,7 @@
   "label": "일본여행",
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "updatedAt": "2026-10-07T23:08:49.009Z",
+  "updatedAt": "2026-10-08T23:24:25.278Z",
   "updatedBy": "actions",
   "networks": [
     "3hoursahead(세시간전) 아고다 숙소",
@@ -216,6 +216,13 @@
     },
     {
       "at": "2026-10-07T23:08:49.009Z",
+      "by": "actions",
+      "open": 0,
+      "new": 0,
+      "resolved": 0
+    },
+    {
+      "at": "2026-10-08T23:24:25.278Z",
       "by": "actions",
       "open": 0,
       "new": 0,
