@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  // GA4 property japan.noluga.com (psaksg GA, account 놀러가). Hardcoded so the env var no longer points to the old unowned ID.
+  // GA4 property japan.noluga.com (psaksg GA, account 놀러가). Hardcoded so the env var no longer points to the old unowned ID (deploy 2026-10-09).
   const gaId = 'G-KPWW603PKQ';
   const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
   const plausibleSrc = process.env.NEXT_PUBLIC_PLAUSIBLE_SRC ?? 'https://plausible.io/js/script.js';
