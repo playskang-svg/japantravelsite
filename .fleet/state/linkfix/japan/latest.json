@@ -3,89 +3,17 @@
   "label": "일본여행",
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "scannedAt": "2026-10-07T01:25:21.392Z",
+  "scannedAt": "2026-10-09T01:55:54.567Z",
   "pagesCrawled": 200,
   "sitemapUrls": 268,
-  "externalChecked": 284,
+  "externalChecked": 294,
   "summary": {
-    "high": 21,
+    "high": 15,
     "medium": 13,
     "low": 31
   },
-  "occurrences": 65,
+  "occurrences": 59,
   "findings": [
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/todaiji-temple-admission-fee-guide",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/namba-nara-kintetsu-train-fare",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/kamakura-daibutsu-kotokuin-admission-fee",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/enoden-noriorikun-day-pass",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/ise-jingu-worship-fee-goto-worship-order",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/nagoya-ise-kintetsu-limited-express-fare",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/himeji-castle-admission-fee-2026-increase",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/hakodate-ropeway-fare-increase",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/hakodate-streetcar-day-pass",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
     {
       "severity": "high",
       "kind": "page-dead",
@@ -145,7 +73,31 @@
     {
       "severity": "high",
       "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/minatomirai-line-day-pass",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/shin-yokohama-ramen-museum-fee",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
       "page": "https://japan.noluga.com/guide/yokohama-cosmoworld-ferris-wheel-fee",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/kobe-nunobiki-herb-garden-ropeway-fare",
       "status": 503,
       "error": null,
       "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
@@ -417,6 +369,15 @@
     {
       "severity": "low",
       "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/city/tokyo",
+      "href": "https://ko.tokyo-skytree.jp/ticket",
+      "status": 502,
+      "error": null,
+      "note": "502 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
       "page": "https://japan.noluga.com/city/osaka",
       "href": "https://kr.hotels.com/Hotel-Search?destination=Hotel+Monterey+Grasmere+Osaka",
       "status": 0,
@@ -502,15 +463,6 @@
       "href": "https://www.tokyodisneyresort.jp/tdr/guide/app_service/standbypass.html",
       "status": 0,
       "error": "The operation was aborted due to timeout",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/japan-esim-call-text-receive-forwarding",
-      "href": "https://product.kt.com/wDic/productDetail.do?ItemCode=410",
-      "status": 0,
-      "error": "fetch failed",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
