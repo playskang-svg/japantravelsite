@@ -3,65 +3,17 @@
   "label": "일본여행",
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "scannedAt": "2026-10-09T01:55:54.567Z",
+  "scannedAt": "2026-10-10T01:38:17.369Z",
   "pagesCrawled": 200,
   "sitemapUrls": 268,
-  "externalChecked": 294,
+  "externalChecked": 306,
   "summary": {
-    "high": 15,
+    "high": 9,
     "medium": 13,
-    "low": 31
+    "low": 30
   },
-  "occurrences": 59,
+  "occurrences": 52,
   "findings": [
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/shin-hakodate-hokuto-to-hakodate-station",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/goryokaku-tower-admission-fee",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/churaumi-aquarium-admission-fee",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/naha-airport-yui-rail-fare",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/okinawa-expressway-toll-fee",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
-    {
-      "severity": "high",
-      "kind": "page-dead",
-      "page": "https://japan.noluga.com/guide/yokohama-landmark-tower-skygarden-closed",
-      "status": 503,
-      "error": null,
-      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
-    },
     {
       "severity": "high",
       "kind": "page-dead",
@@ -365,15 +317,6 @@
       "status": 0,
       "error": "The operation was aborted due to timeout",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/city/tokyo",
-      "href": "https://ko.tokyo-skytree.jp/ticket",
-      "status": 502,
-      "error": null,
-      "note": "502 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
       "severity": "low",
