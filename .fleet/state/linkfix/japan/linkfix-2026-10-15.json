@@ -3,17 +3,217 @@
   "label": "일본여행",
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "scannedAt": "2026-10-09T01:55:54.567Z",
+  "scannedAt": "2026-10-15T00:32:18.915Z",
   "pagesCrawled": 200,
   "sitemapUrls": 268,
-  "externalChecked": 294,
+  "externalChecked": 257,
   "summary": {
-    "high": 15,
-    "medium": 13,
-    "low": 31
+    "high": 40,
+    "medium": 11,
+    "low": 30
   },
-  "occurrences": 59,
+  "occurrences": 81,
   "findings": [
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/osaka-namba-station-hotel-monterey-grasmere",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/usj-park-front-hotel-guide",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/hakata-station-hotel-blossom-chuo",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/miyajima-ferry-shrine-admission-cost",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/hiroshima-peace-memorial-museum-fee-hours",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/hiroden-miyajima-ferry-one-day-pass",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/teamlab-planets-tokyo-ticket-price",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/fukuoka-tourist-city-pass-guide",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/kanazawa-loop-bus-day-pass",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/tokyo-kanazawa-shinkansen-fare-time",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/matsumoto-castle-admission-fee-2025-increase",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/jigokudani-monkey-park-admission-fee",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/tokyo-nagano-shinkansen-asama-fare",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/mt-fuji-climbing-entrance-fee-2026-rules",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/shinjuku-kawaguchiko-bus-fare",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/nikko-toshogu-shrine-admission-fee",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/nikko-maas-freepass-guide",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/todaiji-temple-admission-fee-guide",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/namba-nara-kintetsu-train-fare",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/kamakura-daibutsu-kotokuin-admission-fee",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/enoden-noriorikun-day-pass",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/nagoya-ise-kintetsu-limited-express-fare",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/himeji-castle-admission-fee-2026-increase",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/hakodate-ropeway-fare-increase",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
+    {
+      "severity": "high",
+      "kind": "page-dead",
+      "page": "https://japan.noluga.com/guide/hakodate-streetcar-day-pass",
+      "status": 503,
+      "error": null,
+      "note": "사이트맵이나 내부 링크가 가리키는데 열리지 않는다"
+    },
     {
       "severity": "high",
       "kind": "page-dead",
@@ -140,7 +340,7 @@
       "page": "https://japan.noluga.com/city/osaka",
       "href": "https://www.hotelmonterey.co.jp/kr/grasmere_osaka/access",
       "status": 404,
-      "refs": 18,
+      "refs": 17,
       "text": "공식 위치·교통 안내",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
@@ -150,7 +350,7 @@
       "page": "https://japan.noluga.com/city/fukuoka",
       "href": "https://www.hotelmonterey.co.jp/kr/fukuoka/access",
       "status": 404,
-      "refs": 5,
+      "refs": 4,
       "text": "공식 위치·교통 안내",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
@@ -242,26 +442,6 @@
       "status": 404,
       "refs": 1,
       "text": "JR큐슈호텔즈 공식 - THE BLOSSOM HAKATA Premier 안내 확인일 2026-09-16",
-      "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
-    },
-    {
-      "severity": "medium",
-      "kind": "dead-external-link",
-      "page": "https://japan.noluga.com/guide/fukuoka-watanabedori-hotel-monterey-onsen-facility",
-      "href": "https://www.hotelmonterey.co.jp/fukuoka/access",
-      "status": 404,
-      "refs": 1,
-      "text": "호텔 몬토레 후쿠오카 공식 - 액세스 안내 확인일 2026-09-16",
-      "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
-    },
-    {
-      "severity": "medium",
-      "kind": "dead-external-link",
-      "page": "https://japan.noluga.com/guide/teamlab-planets-tokyo-ticket-price",
-      "href": "https://teamlabplanets.dmm.com/en",
-      "status": 404,
-      "refs": 1,
-      "text": "teamLab Planets TOKYO 공식 티켓스토어 확인일 2026-09-16",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
     {
@@ -365,15 +545,6 @@
       "status": 0,
       "error": "The operation was aborted due to timeout",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/city/tokyo",
-      "href": "https://ko.tokyo-skytree.jp/ticket",
-      "status": 502,
-      "error": null,
-      "note": "502 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
       "severity": "low",
