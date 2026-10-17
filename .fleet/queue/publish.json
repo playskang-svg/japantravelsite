@@ -5,8 +5,8 @@
   "repo": "playskang-svg/japantravelsite",
   "type": "publish",
   "createdAt": "2026-10-14T21:45:31.277Z",
-  "updatedAt": "2026-10-16T21:14:30.352Z",
-  "createdBy": "actions/38967643958",
+  "updatedAt": "2026-10-17T20:40:58.207Z",
+  "createdBy": "actions/39067555011",
   "titles": [
     {
       "keyword": "일본온천여행추천",
@@ -175,6 +175,42 @@
       "alternatives": [
         "후쿠오카관광, 초행자도 헤매지 않는 시간대별 추천 동선",
         "후쿠오카관광, 현장 구매보다 30% 아끼는 사전 예약 팁"
+      ]
+    },
+    {
+      "keyword": "동해온천",
+      "volume": 1320,
+      "grade": "1위가능",
+      "title": "동해온천, 초행자도 헤매지 않는 시간대별 추천 동선",
+      "hook": "시간 낭비 없는 효율적 일정 구성",
+      "intent": "체류 시간별 최적 코스",
+      "alternatives": [
+        "동해온천, 현장 구매보다 30% 아끼는 사전 예약 팁",
+        "동해온천, 후기만 믿고 갔다가 실망하지 않는 체크포인트"
+      ]
+    },
+    {
+      "keyword": "후쿠오카4박5일일정",
+      "volume": 1410,
+      "grade": "상위가능",
+      "title": "후쿠오카4박5일일정, 초행자도 헤매지 않는 시간대별 추천 동선",
+      "hook": "시간 낭비 없는 효율적 일정 구성",
+      "intent": "체류 시간별 최적 코스",
+      "alternatives": [
+        "후쿠오카4박5일일정, 현장 구매보다 30% 아끼는 사전 예약 팁",
+        "후쿠오카4박5일일정, 후기만 믿고 갔다가 실망하지 않는 체크포인트"
+      ]
+    },
+    {
+      "keyword": "우설맛집",
+      "volume": 1330,
+      "grade": "1위가능",
+      "title": "우설맛집, 초행자도 헤매지 않는 시간대별 추천 동선",
+      "hook": "시간 낭비 없는 효율적 일정 구성",
+      "intent": "체류 시간별 최적 코스",
+      "alternatives": [
+        "우설맛집, 현장 구매보다 30% 아끼는 사전 예약 팁",
+        "우설맛집, 후기만 믿고 갔다가 실망하지 않는 체크포인트"
       ]
     }
   ],
@@ -1380,6 +1416,311 @@
           "imageUrl": "https://ads-partners.coupang.com/image1/7BZlA-N4Bx8xclas7N_mB27hEs4b5dNeaoWRAp2qkjhj_s-BSr1YqD35OxKrsvHpgkYXkxv9625zqBV05mEgzuq1IP_OOqulb8jr5XEGuCxwgNFv3rEaRTHEnSwNqMj6WkOxWVMiZWK1CQaeuQ-PqQPvr8mehzo0IEMW1tA7MBZv9RnGPmhG6abmoyE9TfyWnTUyEqmN1rLHgRFnFPqE-6UqQ9204wo2nJ0UV8FXP0Tc9APCCG4k21wvK2HeCSqQ54NYQMg4aG7erz3k8N0StVzurLYN4NPDlX6JljrrLIlG8m3ygSDyrk1RmX8UzDr-NK04X6mU5KFlDWm-8wto4NZj1wvAYGujj9GjJu3yOsITsLS6u-4r206BzEtE0NLYWt0B-w67x0pDG4t0OEcOlWgijQuz6ifyLvREJlmlPMUymTg4CuiuOXwPij_XgcJ3l7Y_Tc-fWDF0BbtafPPDIF2Sjyt_r87hqHfl4mf9QfSdIfhkgKXH6IFNlK46bZz5jjQJrvywVl6sMoeluStui8SHRtp9JglF23FQonoPeXsL_KRYHqjx",
           "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=9494420428&itemId=28280024590&vendorItemId=95973967132&traceid=V0-153-39512e87a78cd171&requestid=20261017061430080287659149&token=31850C%7CGM&pt=0&slot=2",
           "isRocket": true,
+          "isFreeShipping": false
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-10-17T20:40:54.029Z",
+      "site": "japan",
+      "domain": "japan.noluga.com",
+      "keyword": "교토관광지",
+      "slug": null,
+      "internal": [],
+      "external": [
+        {
+          "name": "일본 정부관광국 (JNTO 한국어 공식)",
+          "url": "https://www.japan.travel/ko/kr/"
+        },
+        {
+          "name": "JR 서일본 여객철도 (간사이/오사카/교토)",
+          "url": "https://www.westjr.co.jp/global/kr/"
+        },
+        {
+          "name": "Visit Japan Web (디지털청 입국·세관)",
+          "url": "https://www.vjw.digital.go.kr"
+        }
+      ],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "8800529149",
+          "name": "2026~2027 리얼 오사카 : 오사카를 가장 멋지게 여행하는 방법, 한빛라이프, 황성민, 정현미",
+          "price": 17100,
+          "priceFormatted": "17,100원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/r865oRS6ANPLzH76r7JRfLN62sP38HUwZfJzXVhqzP0jO8UYiOx4xeljBSml67cHaWWIAg3BO-NFMNYA3m9Xb4Dk56BHvEx39rVyCs31i4je4V5GD7en-9bAhWBQwNwjzKzfhAd9JddaSlWvSGVvxodQhwdqpbpTVAMGFB77dHZ-17QAZybFqZfr-1ZIyCUZ2wwot7nBO0PpU8kitJcpyTYWCZK3zMep6psy0jVFpY7PxVuFDZU5_2HD428t_qaExB2_Pi_D4k10P5RMy1VAFte_de9wRauAVSPRTXowzREafkWB5WRbctj12F0wcyD44OLJF-lXON0sKipgQno5H1dwbBRJM42lhHaKUHe6rlmPbzYV2ZSkKIIeXoXnRcdUZs9gEfjEoM96AI5wN9xirFCJLh8ZkBA0oWlqWHAbbc_VfK0q5tJd-fudx4H59N8e0pqynw1Bs8SyJKM0emgSPPv1VpJXW4tO1gccwi7DUj5PYk6_AUzxcSE8tIy4_0OYPIlLYUd984rNTLpnS44=",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=8800529149&itemId=25625387468&vendorItemId=93651207829&traceid=V0-153-3b39d98cee921fb3&clickBeacon=0bfdf460-ca6b-11f1-ab37-ae541846ac06%7E3&requestid=20261018054053623206168166&token=31850C%7CMIXED&pt=1&slot=1",
+          "isRocket": true,
+          "isFreeShipping": false
+        },
+        {
+          "id": "10000010112537",
+          "name": "(1인)교토 북부 1일 버스투어",
+          "price": 56900,
+          "priceFormatted": "56,900원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/pLfO8Tnk2_h6dXOepHicOgNN6JwheabEr1BXjEh_aAXaxUTNVFKN__KMAQkAbsgu0_Z2P09V3gwR1FpfY4S7L77PNsmPfIu_dN6Or4Fp_flbxA9oJ50IvNC0VFSPJbwh6-rcdsfLMu0mYXe-CcezFpoD9upd0bZb1hWXdwf6JmPa11AC0N8YCvk68xX9rsNPEa8JHIb0U5JNMxrauSfXHugm_UhjEwqxai7QK5QFQq6IWgaqVUjxWnWVLR0GnMhOCF9x9ri00hDaH9cYatwVKqBS-Cu3VuhBOExpPPkUbYD-87zBekKQn86DFOrsLPg270tnfjVYbMFKWwTTVwgOVxsQxcKbrrJuE0GC9tQfhTSTHras-4GdMQYUkNAfa8YP_iiI8jYSvAmPu0Asx-2MRYKwJPlnP6Uyz4woRY6nTHFR2WDErqs6dyh5n1-yEjvqVr7jGtoEzcoHMFaCMSzCQlVJUTHM6TjCLzeV7WLwsnLo6QQsxc-f8aHBa1sKT0kRkfF2jEdsjafU8E1RF3it7_DCOaAZipYZ_0Swfv9fQV5GOihuzAYUogmdzeGcRQ==",
+          "url": "https://link.coupang.com/re/AFFTDP?lptag=AF5563346&subid=linkmgr&pageKey=10000010112537&vendorItemId=70000111475523&itemId=20002012975622&traceid=V0-153-7b2e825c41e97dca&requestid=20261018054053623206168166&token=31850C%7CMIXED&pt=0&slot=2",
+          "isRocket": false,
+          "isFreeShipping": false
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-10-17T20:40:54.794Z",
+      "site": "japan",
+      "domain": "japan.noluga.com",
+      "keyword": "필리핀환전",
+      "slug": null,
+      "internal": [],
+      "external": [
+        {
+          "name": "일본 정부관광국 (JNTO 한국어 공식)",
+          "url": "https://www.japan.travel/ko/kr/"
+        },
+        {
+          "name": "Visit Japan Web (디지털청 입국·세관)",
+          "url": "https://www.vjw.digital.go.kr"
+        },
+        {
+          "name": "외교부 해외안전여행 (일본 안전공지)",
+          "url": "https://overseas.mofa.go.kr/jp-ko/index.do"
+        }
+      ],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "9625981974",
+          "name": "필리핀 5G 데이터 Globe/Smart 전화,VPN 무료 마닐라 여행",
+          "price": 40800,
+          "priceFormatted": "40,800원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/hHYyyGyoLNofw1q2hIk_gHyh7gnKqTBdcT6teWzYYo91RBCXFIwWhQ8oMDsn1KyIugEyHoqA21xQPGe6dW26SAaYHJkyq0vXvciR0ZxYYZiYpAVDOHsM_m957Fk1YkWJ5Ojy-fWOdd-9C6hjkMQ_5XXQ1mFqZONBhFRwVXSM1IsZJS7QNCnUO8N61QPOW8NuaD8LmfrRmQUFwNCIoAPuAQpO0VJIeTt_9crYiMPJB01JYmtLoIboYTen5lHEvNkI8id_Zr4twO5iW8-_ogQXgBAtfYsYYNxMTyJxw-rnyyXcA_zLE0z_80Y1Cm-as2ncjXEmUAK05-ZsfYN6FnU2CBr-kg1xxozcfX_UO2lGAxidcraSyxBA0AjCnVPNfD6bsRBbrk-NUPvLD1QKOrFggULyOzpX_bwjxMa7MU5MJ_lSAiQY3snrOrCfCLRSCK1GW790QhxG6VM73k336WNrsfVipHboVntP-9t4iHJoX7IcVLrVFRsy5JBmXN5yagKR-vhcbdg72VqRavHD7m0u2G0F9knJ6Fngf1jIAegW2WU=",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=9625981974&itemId=28747731659&vendorItemId=95686796263&traceid=V0-153-757a5214cba2de70&clickBeacon=0c930870-ca6b-11f1-9ed8-a73a68c5ef23%7E3&requestid=20261018054054565135793925&token=31850C%7CMIXED&pt=1&slot=1",
+          "isRocket": false,
+          "isFreeShipping": true
+        },
+        {
+          "id": "8163511005",
+          "name": "바니르 여행 지갑 몽골 태국 필리핀 베트남 포켓파일+스티커 택1",
+          "price": 3680,
+          "priceFormatted": "3,680원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/wBByF5leVdAXLXfuwLxmp9uif-HuGk3DtpQViC3FPfXjZ4ODicAg66aV5KH7fRh2NV4xstFmozyszVcmou5WI7cQrIU3AQ-OHWN5j6eb4gmVsz0tDkvGvR1wDXN5IjD0CIRkCmPRkWqhFdmNxxXCKM06tW_mos3BO_jTAAd2Y9zXNeUYyIrYqvR_zWhDEWJF4X5P-742xRP6uuN9M35kddcp7p5bDwClivyzjVxvOllq9g-jsOMAdEordM2YgRgadWu4DQgcEMFnbmvJq7JckqfSZffh4Zuzpjp6kXEBGsAPNZJHiwn90NEdDv55T7gXXB9PhRtr0fosUr_UhQgRhxyOjlB6rabIbruAa9hC5dT9xNw-ehLhNBJiqNS0uNnMsZ2vBkidi1BRvbxtVhmWbkYpeRDuRvhSOta21Hz5r9jvYKsaHO1xDY3TxMG5vKqz_X2UV39W8CsPUfli6FQKeB3sXomFONFkVYunGlJcSEHpOeHA4bV6KwCCP_YND8RBHevAb3M3nkXBdryJ-CMjuM5k0bRafXEBmDqWwGdxRnMk653cQ17DT4F9",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=8163511005&itemId=23284462609&vendorItemId=92252519031&traceid=V0-153-63746bb27689dbc4&requestid=20261018054054565135793925&token=31850C%7CMIXED&pt=0&slot=2",
+          "isRocket": false,
+          "isFreeShipping": false
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-10-17T20:40:55.553Z",
+      "site": "japan",
+      "domain": "japan.noluga.com",
+      "keyword": "동해온천",
+      "slug": null,
+      "internal": [],
+      "external": [
+        {
+          "name": "일본 정부관광국 (JNTO 한국어 공식)",
+          "url": "https://www.japan.travel/ko/kr/"
+        },
+        {
+          "name": "Visit Japan Web (디지털청 입국·세관)",
+          "url": "https://www.vjw.digital.go.kr"
+        },
+        {
+          "name": "외교부 해외안전여행 (일본 안전공지)",
+          "url": "https://overseas.mofa.go.kr/jp-ko/index.do"
+        }
+      ],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "4832874626",
+          "name": "면원단 면12수 두꺼운 야상 찜질복 원단, 카키, 1개",
+          "price": 6000,
+          "priceFormatted": "6,000원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/iQGBFZHBI1q3Azkbie__Ab5GfyZQdJOdarsWDZua9urVc_mJfVTrnD7pzr0A9LCdeJSV8jRBFlf6B-auX_n7mX0WIScRMBFO5vWMpW5Nf0B3b87GKFaJybFpdu5PGGCTtrC8ey67omi3O-Otvz-nGaDVyzxepTyw3vPEOA9qFhrtAO4luj2SMqK-jMpEk_ud31grPXIu_DWmyLIrmIqvG64PZCpECqX0jt4xyVpheyPfH79i_OfQXH61h9JvnrwFSkI7zWI6iO3l1Iu7nBrtEiV3SgfwDI9OgUaVw4na789xPtAjrHFNDdX6dXmTHCXsJnz-xXAVTVFrpNp1QsoRzrBHPwFbol8dnv0dQ6gVHe0aqj5s81CJoYsUtCo1EQ3GZiK9rlmSeRNH9CFzhbG8B0NQD-8pyQQemuVJzDdkhKrhTNCtnx5Nq7zldRmF8Rnw61mzYwGpRfjjyb-4BmGnbTV95oeFRrexb-IFI16Br1MR1eiIZpvmyJRDkbjkNlBh5hbO8mDWBx4JFjLm9FbJ7bIc8Ih75QtL0CVh9j0TzLto3rrZAgBp8Sinlb1S3ZT7oyZgWu8Nq3k5Oh5rf13WWkvy",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=4832874626&itemId=6238287589&vendorItemId=73534105979&traceid=V0-153-9015edc2ecd6ab0b&clickBeacon=0d063ca0-ca6b-11f1-b59c-922c809bff5b%7E3&requestid=20261018054055325099775237&token=31850C%7CMIXED&pt=1&slot=1",
+          "isRocket": false,
+          "isFreeShipping": false
+        },
+        {
+          "id": "10000011285863",
+          "name": "A 온천 이용권(8/31~2026.10.31)",
+          "price": 9000,
+          "priceFormatted": "9,000원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/byEmpzdMpBxvodmqb1BOkOKlLatfBYulgc-XGwJIMGaeAQB89yUG072o9vmrRbDfVERF5JJe095CNkhe39dgfUqlUExf4pm3MCuQyI2M8GVnHZPJFagFOFaBJ7ihkjNVYr_0-nZi8lJL-fpjXDGjyJLOP6o2jh5gC6VikG-XPjLgfYM37o574SSVfY1o9yyCDnetINqwTVXAsVl9Q5AUx4cLuBkUDAcqeoxD4q5A7GqsTjvURy_WYRZTW2T0xNl-Nis9EpPb6ybwiADA3ReqTFncFj5T2eOBhQ63L20XOC4S9Btg2QtDAzR0xBU5aXPcs1SLG9eisC4rSkiloPQ4dVYe_4ZKU8558cQhSO-c2d8Su6ps7WoyFIZXzm5hJC1qiqDjwvVqOe3B3Z3ShUzXMF1IVpUGRY2_v2qmvimlLoqzI8pMY25z6680fUxPwG3kEaXxqM6lFxn8WLOdjklzLWChVtn5DrfgmfbdrUhhbNNVFlSng8qLQQrG4Z5Xn656g6HrA1cniL4lkq6-0qdXCssB8-YAoI6p-iASOmkcZdLEyDbcTwRgl_4WuWtEbA==",
+          "url": "https://link.coupang.com/re/AFFTDP?lptag=AF5563346&subid=linkmgr&pageKey=10000011285863&vendorItemId=70000246309487&itemId=20002162913987&traceid=V0-153-e9cc40f58a1732ad&requestid=20261018054055325099775237&token=31850C%7CMIXED&pt=0&slot=2",
+          "isRocket": false,
+          "isFreeShipping": false
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-10-17T20:40:56.004Z",
+      "site": "japan",
+      "domain": "japan.noluga.com",
+      "keyword": "가산디지털맛집",
+      "slug": null,
+      "internal": [],
+      "external": [
+        {
+          "name": "일본 정부관광국 (JNTO 한국어 공식)",
+          "url": "https://www.japan.travel/ko/kr/"
+        },
+        {
+          "name": "Visit Japan Web (디지털청 입국·세관)",
+          "url": "https://www.vjw.digital.go.kr"
+        },
+        {
+          "name": "외교부 해외안전여행 (일본 안전공지)",
+          "url": "https://overseas.mofa.go.kr/jp-ko/index.do"
+        }
+      ],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "2284612146",
+          "name": "12V8.33A 상하극성 4핀 NETPOS S-1500 Synology 호환 12V8.33A아답터",
+          "price": 27000,
+          "priceFormatted": "27,000원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/zzBZY13Z9eJ3U8sgzwShYvrRVZ6meLeQZceeBejTy4pC76py7ZTvemE7yJXKG2utFQfPaHKx2-kE264JS9MN5XTajmdN8WQPJ8MAIPMXPebnFRY4li4jySNhnotRSKAT-21qyNxXeWk86LzZYOEyw48NPULOjxvCY8mGKpU2eJVPRLLAFyKw0oBXfkS3-4srnLm0tN1lb-ADc64jKQaWSLjF--8g_NsiT62hbHp6Nx5s-D8_aHRkxqPB1k5GAt9TXS3mZnVZz2vrpeAkb_XXYaQGdpNXfmLbWyaHaJs_pmxaBVMkEnHEQgmM98hZTG5ZP6F0KwIgUoBvS1k60T9DzHn5-k2XtJb9OLX94pvvj5838iFtOGf3TTnaR16efoAVxrpr3THyT3LVW2Nh21wT1kcTY7nhUH1CWJ8sThpIeOrk5QhwTvGd6LkNbb7rNTu1XYf0TYv5w2RGOPorpe0J3MKB9eSkR09dhg3nPGsY0K3zmk6BddQTuM6_6iNYkB4UnqweCtw1CUy7WQ3s4icV_Knj2t6Q6zsBz6-C29XeXKUHRBbBQdpP",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=2284612146&itemId=3931387039&vendorItemId=71915866197&traceid=V0-153-371ac6ae2c181160&requestid=20261018054055784244154408&token=31850C%7CGM&pt=0&slot=1",
+          "isRocket": false,
+          "isFreeShipping": false
+        },
+        {
+          "id": "8969417641",
+          "name": "[로켓프레시] 경기떡집 흰가래떡 (냉동)",
+          "price": 9700,
+          "priceFormatted": "9,700원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/KUMYotHJbiBTvonfKZEgqENtHqy3rnJdDyR7CAkwMqbQ6FSqdazQvZ6GZYZE6sbbc6Vn8RrTJUXVDXGj6TH59y6A0T5-OeToIJENehigXDT-2mrkDOAy3E425OuDG37r5TApakeDdxP-SKTxkEzSay5-hYMWira5iQnQjaRS8AXskAgBJgOq-RE6qWn_hOBA1aP7zimIwWXXPZw_pWlG6Y8NlAgSf-0mf3ZJSEhTfuSI-zDI3oHKjUtQ1NxPNymqNucfEuVDVLesotkC4wk4-MzckewNIJqZ-UgR3C4u6vOOUpFQfNBw3ye7ZvxYvGVHLExfueZDczok6d6dJYlFyEEvAiB6cEWslAzt2GRDqOIT8yBG5h9Omr54vzWUIm52pw7SgT-iduCfuS95l7Dp4X0mMmTBJFU47LiIbaMCOgDn5q3zIW0DnGwE2_KgFal2rYZUDPKe2u2quEmm-B-Kz351S8XV1kzB-O4gbo5Fy5gel5i0VQ0sf7mI6pYJsPcrznaLHTedoZSJ-9NAMqk15KSXGT8oFw==",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=8969417641&itemId=26250056657&vendorItemId=93228586322&traceid=V0-153-60298bbb488020c6&requestid=20261018054055784244154408&token=31850C%7CGM&pt=0&slot=2",
+          "isRocket": true,
+          "isFreeShipping": false
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-10-17T20:40:56.776Z",
+      "site": "japan",
+      "domain": "japan.noluga.com",
+      "keyword": "후쿠오카4박5일일정",
+      "slug": null,
+      "internal": [],
+      "external": [
+        {
+          "name": "일본 정부관광국 (JNTO 한국어 공식)",
+          "url": "https://www.japan.travel/ko/kr/"
+        },
+        {
+          "name": "Visit Japan Web (디지털청 입국·세관)",
+          "url": "https://www.vjw.digital.go.kr"
+        },
+        {
+          "name": "외교부 해외안전여행 (일본 안전공지)",
+          "url": "https://overseas.mofa.go.kr/jp-ko/index.do"
+        }
+      ],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "9447912855",
+          "name": "2026~2027년 리얼 후쿠오카 : 유후인 벳푸, 한빛미디어, 원경혜",
+          "price": 15300,
+          "priceFormatted": "15,300원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/FaPhR96HHnmW20wsFf9_nXjlsXmUh7G7-ZQXkDAniUWpZ9CQPjOUHNkNRpbT9UJGE9frQSkV8XmgNUTGNAU1gmP2jUuDlmQMIEBJT2bwe3CeYbY7wweqES4HkzmIVhHUvJEt69pQw--VE0jlyzaTzf9f0vD_d_WI9pWVjUJFCo2T6gPFpP5kDbqV0EZFB9aQMI1_Ib7_28vZdzuyDSDcXLHSqW6yewVUqmgDHobXAxxStelFcYogUPcbVJKl1G1PLM6inRu_tXIxsbtN4ViNIQdwqVgfI9Yzt__UNiDssXdxkoWIc26-MsWOtqqE99d8_ReXbYFEJ128q5falWwJmIpQFUphI5gwc7BzbfPjAZB-QCSt4JH0ApF3TEao45OInMuayUX6LBwiUqJn9k-dmysTwq5XqY-40li3bIjyGL-Zye9T9A_LWIxi8JM7oYI0boE-ncnIfhP6IAKI3FWSLqOwNn9ek0JJocZZNcq536rUZ4TPn0hREm4YiOZcbGK6HhuKax1BuXXc",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=9447912855&itemId=28104547694&vendorItemId=95060614784&traceid=V0-153-67766fd95ded21a6&clickBeacon=0dc37220-ca6b-11f1-ad1b-ca7960c072af%7E3&requestid=20261018054056547320892805&token=31850C%7CMIXED&pt=1&slot=1",
+          "isRocket": true,
+          "isFreeShipping": false
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-10-17T20:40:57.631Z",
+      "site": "japan",
+      "domain": "japan.noluga.com",
+      "keyword": "우설맛집",
+      "slug": null,
+      "internal": [],
+      "external": [
+        {
+          "name": "일본 정부관광국 (JNTO 한국어 공식)",
+          "url": "https://www.japan.travel/ko/kr/"
+        },
+        {
+          "name": "Visit Japan Web (디지털청 입국·세관)",
+          "url": "https://www.vjw.digital.go.kr"
+        },
+        {
+          "name": "외교부 해외안전여행 (일본 안전공지)",
+          "url": "https://overseas.mofa.go.kr/jp-ko/index.do"
+        }
+      ],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "7940041566",
+          "name": "닌교쵸 이마한 스끼야끼소스 일본 타래 업소용 460g",
+          "price": 10840,
+          "priceFormatted": "10,840원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/8Rhts4oVpCrGazdf8R3fWJdYb9CT8VLa9fQygsd9VM_MeahgsQKqq5yi3JogNbyEGfOnFN-2lBuhf8NLExhTws3I0zcEk7oN7HShy0q8d0vXu9f8-LYEd2T3aq9xkk2MPzJiIsEcy-9Ji6COzyr_Pob6XJE8cAfxFuQmaYlkJP-s-A__096CFMZrgvyk3S41fqq0UtrAtztZH7UG2r2JycU4n_XkjQCYQPXOoHo0ue7fjTsJoLPn-eG_WJlnwhRTYbgJv4iOY9a5Nmb9VlH-yi-Foo4lJMwoMG9gWxvhp1Zgxu22CvlwKF4nji9NmvGEQXRBqREQFWatpLXVIVcVgrJgS0RR0alc8dQtLJX04DbbmGdkenrUgoJjZKac29Z9rcKokyDMTfIYpsYiYJUZ2CRlTRCseXIzC35ut95SWMp_Gt8Ben7urTJW9uJLtEx_Gd-uRgZLkjrOTSUfKWV4nyJhO5-AuCIcSQdTT6ophp7V9Hev-aufRubI55b6jpjIpLN4VM86oC53gYWJnkJJakW2VAOd3uM_22B_LPDAyABXIShkAmE=",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=7940041566&itemId=25725716300&vendorItemId=93735576921&traceid=V0-153-af19f7f95a0aee3e&requestid=20261018054057408210470953&token=31850C%7CGM&pt=0&slot=1",
+          "isRocket": false,
+          "isFreeShipping": true
+        },
+        {
+          "id": "4368765174",
+          "name": "소미 스끼야끼 노다래 소스",
+          "price": 7900,
+          "priceFormatted": "7,900원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/6g8vkEjoA6TPAq316s19XsYGeITK4BzJZyN_MvuWmwIajH6fFGtiK3eauiVVeXgMEaEfuzpEMTX_CdvNat00PQRCGQVg5iC72y2NHzZxms6aRLc419H1F0npoyehVGH45EihHHqI-DCdMO9-V9ewKZZ2bzKHxAXmkUFk8fJSDxRgSuUCkPYM1X0hVpnN64HdFHW1kZ6XMxcP_4gQexv4yiZcl1NmSUSfuEJ4VrhYk9XFxjP43UYYTZBSLGdwupDtVS5A3XyKtNEMk8gpLptwsfHRSDGFmuT6eScCoZS39o-b2X7phOa124Pr9iRpXDsB_uTyYWL9L0EElkBsujJzestfR1PM1psMsWVTdvP034sQ5_a1_FDWsUZpUfRJIM5rwXGAJqUdXpXC8DK2hNI3sl4Q5BhOkt5TTIFia4XBBwTKIt-4D2ya8i-LjmCbmOAQdOzyeWMMK3pB7IxiDj9Lv39rtzUZakECqL1IPGyzkC91Z0077PVjBn2k4yMEAH7EFIzCrXkV-7Fn7Psyqbbn7Df73Ib46I07na8DFVslyRpabJ2l",
+          "url": "https://link.coupang.com/re/AFFSDP?lptag=AF5563346&subid=linkmgr&pageKey=4368765174&itemId=5146775918&vendorItemId=72456112047&traceid=V0-153-c78227380befa165&requestid=20261018054057408210470953&token=31850C%7CGM&pt=0&slot=2",
+          "isRocket": true,
+          "isFreeShipping": false
+        }
+      ]
+    },
+    {
+      "collected_at": "2026-10-17T20:40:58.165Z",
+      "site": "japan",
+      "domain": "japan.noluga.com",
+      "keyword": "국내프라이빗온천",
+      "slug": null,
+      "internal": [],
+      "external": [
+        {
+          "name": "일본 정부관광국 (JNTO 한국어 공식)",
+          "url": "https://www.japan.travel/ko/kr/"
+        },
+        {
+          "name": "Visit Japan Web (디지털청 입국·세관)",
+          "url": "https://www.vjw.digital.go.kr"
+        },
+        {
+          "name": "외교부 해외안전여행 (일본 안전공지)",
+          "url": "https://overseas.mofa.go.kr/jp-ko/index.do"
+        }
+      ],
+      "affiliate": [],
+      "coupang": [
+        {
+          "id": "185509108",
+          "name": "디럭스 킹 노뷰",
+          "price": 80000,
+          "priceFormatted": "80,000원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/_bLVr-HoOrjqXmXV_VC3CgX_O1C21CFVy90AiVBoEnL-1k1hA-057tvp1hjdYHy_YAXhW9l17wdGIVGYAPCUM5y61GzN9sxqKz8s4sflMA3AMqWUIkhonfLuYG9j0V-4nO6T6Dtt0-lSyTBWlm3trnXi15CyQP4c4V_qIMQsoa18g7_UVe4s55vG1gy6t0fBkEQ2tgRobZoUlnUQxjWkMhHvlL9bAojGlpDqBMZw2RVwQxil2Y4SBkQ2-G1Iqt9w1tlye7zEFsDwz4HreLLCxluW69wF8pS64YXPkV4auWZOHYDvnT7XY7wtSukYDgnd_k5mv1T9-Ka6IFsHv0t58NXzprqEz4kTVpBd4jSdJ7S2G-nC0zVfrbiG1ejMsXE5Ikl6u1A4lkplm5grREFUp2Th9T2LM6EsBsseV9rycAomqjjS6tK-z2heGW5YoCKfQLGeK7stl3kzAFsAykwPOSMTxFrAKKr1bQ6wx51nd4CNgoaJtXCAYhQwtp0gFIoViqwHsyiUTtptEWktNSQuv1BRrqyrc0FQq9LrcQ1UUQ==",
+          "url": "https://link.coupang.com/re/AFFTDP?lptag=AF5563346&subid=linkmgr&pageKey=185509108&vendorItemId=4385381035&itemId=580118831&traceid=V0-153-510a68294bfffd6f&requestid=20261018054057846289714138&token=31850C%7CGM&pt=0&slot=1",
+          "isRocket": false,
+          "isFreeShipping": false
+        },
+        {
+          "id": "10000000647058",
+          "name": "슈페리어 트윈",
+          "price": 55000,
+          "priceFormatted": "55,000원",
+          "imageUrl": "https://ads-partners.coupang.com/image1/uoOzQUXiUp4rrtA0ugb2dJ7zJ-Esge1oSTorcRPbfqgqfL5WhZUU3efKNqUaNLfWnmTMmJlvKirLyCAYTKZOMxbrOUGuW0-aMEg9gohWLZtci2MP-aq4RiTm3Pv4qSntz8tNuW4oh5J3HxMR_e1SqW61HdSgEw1z0OIaC9qpI3NDryPx2-Ga-cVmJWieRrYLgmWk13SpkS-g0ypRN94y7X6TQrbm_TWozQwtW9FfYrRe5hJNuRl_NmKihh4r7SSpJQdQfnkRKBQtDAYDkynBjMhuxR0c_wRz6cPtCBlHQn_wda2cjh4LS582kfj96vx0z_jrxgXs35tyE_9WhdlinXtfY5pr1VRjjcKIZcYnLZtFJpASojbGiShRGuodukRsxSI56z67NxqZJk-kX8hyVCgn3e8PQpvmLgLedK9rM113fJK-7aP7a4xhBW59AA7Wpe3bxRGWHdnt3RGV_s4G68vhcCfD3VMni9LQLOdYfDYl1hxBtyYDnBs6g1sxgW46Ul_Jv1BJUvEE22cOQUIe15sR4PDpEWxUyYaKX1Xo16DDuYMfuPUfa-2E",
+          "url": "https://link.coupang.com/re/AFFTDP?lptag=AF5563346&subid=linkmgr&pageKey=10000000647058&vendorItemId=70000006616373&itemId=20001018374701&traceid=V0-153-831bc581f312cb5b&requestid=20261018054057846289714138&token=31850C%7CGM&pt=0&slot=2",
+          "isRocket": false,
           "isFreeShipping": false
         }
       ]
