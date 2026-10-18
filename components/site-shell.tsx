@@ -41,6 +41,12 @@ export function SiteFooter() {
         <Link href="/#cities">도시별 보기</Link>
         <Link href="/#landmarks">랜드마크</Link>
       </div>
+      <div className="footer-links" aria-label="함께 보면 좋은 정보">
+        <a href="https://noluga.com/">놀러가 · 국내여행</a>
+        <a href="https://travelcoupon.tipspedia.kr/">여행 할인쿠폰 모음</a>
+        <a href="https://travelpromotion.tipspedia.kr/">여행할인백과 · 해외 특가</a>
+        <a href="https://vpn.adbles.com/">해외여행 VPN 비교</a>
+      </div>
     </footer>
   );
 }
