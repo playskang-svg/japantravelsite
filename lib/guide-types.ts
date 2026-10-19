@@ -36,6 +36,8 @@ export type Guide = {
   publishedAt?: string;
   updatedAt?: string;
   answer: string;
+  /** 글 최상단 광고·제휴 고지 문구(제휴 링크가 있을 때만). */
+  notice?: string;
   heroImage?: GuideImage;
   buttons?: GuideButton[];
   steps: { title: string; body: string }[];

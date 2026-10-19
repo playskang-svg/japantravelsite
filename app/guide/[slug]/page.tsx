@@ -250,6 +250,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </aside>
         )}
 
+        {item.notice && (
+          <aside className="affiliate-page-notice" aria-label="쿠팡파트너스 수익 고지">
+            <strong>광고 고지</strong>
+            <span>{item.notice}</span>
+          </aside>
+        )}
+
         <div className="article-layout content-section">
           <div className="article-column">
             <section className="direct-answer" id="answer">
