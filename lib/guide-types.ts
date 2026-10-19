@@ -4,6 +4,22 @@ export type Source = {
   checkedAt: string;
 };
 
+/** 본문에 넣는 이미지. src 는 public/ 아래 경로(예: /images/guides/xxx.jpg). */
+export type GuideImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
+/** 본문 버튼. 제휴·광고성 링크면 sponsored 를 true 로 둔다. */
+export type GuideButton = {
+  href: string;
+  label: string;
+  /** 버튼 바로 위에 붙는 한 문장(클릭할 이유). */
+  lead?: string;
+  sponsored?: boolean;
+};
+
 export type Guide = {
   slug: string;
   citySlug?: string;
@@ -20,10 +36,19 @@ export type Guide = {
   publishedAt?: string;
   updatedAt?: string;
   answer: string;
+  heroImage?: GuideImage;
+  buttons?: GuideButton[];
   steps: { title: string; body: string }[];
   checklist: string[];
   comparison?: { caption: string; headers: string[]; rows: string[][] };
-  sections?: { id?: string; title: string; paragraphs: string[]; bullets?: string[] }[];
+  sections?: {
+    id?: string;
+    title: string;
+    paragraphs: string[];
+    bullets?: string[];
+    image?: GuideImage;
+    button?: GuideButton;
+  }[];
   mistakes?: string[];
   cautions?: { title: string; body: string }[];
   journeyTree?: {

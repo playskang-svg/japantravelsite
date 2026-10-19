@@ -10,6 +10,25 @@ import { SourceLink } from '@/components/source-link';
 import { getAffiliateRecommendationsForGuide } from '@/lib/guide-affiliate-mapping';
 import { regionAnchor } from '@/lib/site-nav';
 import { cities, getGuide, guides } from '@/lib/travel-data';
+import type { GuideButton, GuideImage } from '@/lib/guide-types';
+
+function GuideFigure({ image }: { image: GuideImage }) {
+  return (
+    <figure className="guide-figure">
+      <Image src={image.src} alt={image.alt} width={1200} height={675} sizes="(max-width: 760px) 100vw, 760px" style={{ width: '100%', height: 'auto' }} />
+      {image.caption && <figcaption>{image.caption}</figcaption>}
+    </figure>
+  );
+}
+
+function GuideCta({ button }: { button: GuideButton }) {
+  return (
+    <div className="guide-cta">
+      {button.lead && <p>{button.lead}</p>}
+      <a href={button.href} target="_blank" rel={button.sponsored ? 'sponsored nofollow noopener' : 'noopener'}>{button.label}</a>
+    </div>
+  );
+}
 
 export function generateStaticParams() {
   return guides.map((item) => ({ slug: item.slug }));
@@ -238,6 +257,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <p>{item.answer}</p>
             </section>
 
+            {item.heroImage && <GuideFigure image={item.heroImage} />}
+            {item.buttons?.map((button) => <GuideCta key={button.href} button={button} />)}
+
             {isEightiesGuide && item.cautions && (
               <section className="senior-caution-section senior-caution-section--early" id="cautions">
                 <p className="kicker">일정보다 먼저 확인</p>
@@ -311,8 +333,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <section className="guide-detail-section" id={section.id ?? `detail-${index + 1}`} key={section.title}>
                 <p className="kicker">실전 판단 {String(index + 1).padStart(2, '0')}</p>
                 <h2>{section.title}</h2>
+                {section.image && <GuideFigure image={section.image} />}
                 {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+                {section.button && <GuideCta button={section.button} />}
               </section>
             ))}
 

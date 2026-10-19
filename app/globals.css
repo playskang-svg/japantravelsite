@@ -1846,3 +1846,12 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 @media (max-width: 560px) {
   .article-subhead { width: calc(100% - 28px); margin: 0 auto; padding: 18px 0 4px 23px; }
 }
+
+/* 가이드 본문 이미지·버튼 (guide.heroImage / sections[].image / buttons) */
+.guide-figure { margin: 24px 0; }
+.guide-figure img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.guide-figure figcaption { margin-top: 8px; color: #6b6458; font-size: 13px; text-align: center; }
+.guide-cta { margin: 26px 0; text-align: center; }
+.guide-cta p { margin: 0 0 12px; font-weight: 700; }
+.guide-cta a { display: inline-block; min-width: 260px; padding: 15px 34px; border-radius: 999px; background: var(--red); color: #fff; font-size: 18px; font-weight: 800; text-decoration: none; box-shadow: 0 6px 16px #d9363e33; }
+.guide-cta a:hover { filter: brightness(.94); }
