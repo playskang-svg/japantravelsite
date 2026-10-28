@@ -1,151 +1,71 @@
-import React from 'react';
-import { ArrowRight, Building2, ExternalLink, Sparkles, TicketCheck } from 'lucide-react';
-import { getAffiliateLink } from '@/lib/affiliate-links';
+import { getTicketLink } from '@/lib/affiliate-links';
 import type { GuideAffiliateItem } from '@/lib/guide-affiliate-mapping';
-import { getHotel, getTicket } from '@/lib/travel-data';
+import { AffiliateDisclosure } from '@/components/booking/affiliate-disclosure';
+import { resolveItems } from '@/components/booking/booking-utils';
+import { HotelBookingCard } from '@/components/booking/hotel-booking-card';
+import { TicketBookingCard } from '@/components/booking/ticket-booking-card';
+import { WhyBookNow } from '@/components/booking/why-book-now';
 
 interface Props {
   items: GuideAffiliateItem[];
   title?: string;
   description?: string;
+  /** GA4 placement. 글 하단 'guide-recs', 랜드마크 'landmark-recs' 등 */
+  placement?: string;
+  kicker?: string;
+  /** 최대 카드 수(기본 4) */
+  max?: number;
+  /** 상단 strip 에 이미 쓴 id. 남는 게 2개 미만이면 제외 전 목록에서 채운다. */
+  excludeIds?: string[];
+  /** WhyBookNow compact 표시. 기본: placement 가 'guide-recs' 일 때만 */
+  showWhy?: boolean;
 }
 
+/**
+ * 제휴 추천 카드(SPEC §3-11). 기존 시그니처(items·title·description)는 유지하고,
+ * 내부는 새 예약 카드(HotelBookingCard·TicketBookingCard compact)로 렌더하는 래퍼다.
+ */
 export function AffiliateRecommendations({
   items,
-  title = '함께 준비하면 편한 숙소 & 필수 입장권',
-  description = '글의 일정 및 추천 조건에 맞춰 세시간전 제휴(아고다·클룩)로 바로 연결되는 공식 예약처입니다.',
+  title = '예약까지 마무리하기',
+  description = '무료취소 요금으로 잡아두면 가격이 내려도 다시 예약하면 됩니다. 제휴 링크로 예약해도 가격은 같습니다.',
+  placement = 'guide-recs',
+  kicker = '이 글의 일정에 맞춘 예약처',
+  max = 4,
+  excludeIds = [],
+  showWhy,
 }: Props) {
-  const resolvedItems = items
-    .map((item) => {
-      const affiliate = getAffiliateLink(item.id);
-      if (!affiliate) return null;
+  const all = resolveItems(items);
+  const excluded = new Set(excludeIds);
+  let picked = all.filter((item) => !excluded.has(item.id)).slice(0, max);
+  if (picked.length < 2) {
+    const ids = new Set(picked.map((item) => item.id));
+    picked = [...picked, ...all.filter((item) => !ids.has(item.id))].slice(0, Math.min(max, Math.max(2, picked.length)));
+  }
+  if (picked.length === 0) return null;
 
-      if (item.type === 'hotel') {
-        const hotel = getHotel(item.id);
-        if (!hotel) return null;
-        return {
-          ...item,
-          affiliate,
-          data: hotel,
-          kind: 'hotel' as const,
-        };
-      } else {
-        const ticket = getTicket(item.id);
-        if (!ticket) return null;
-        return {
-          ...item,
-          affiliate,
-          data: ticket,
-          kind: 'ticket' as const,
-        };
-      }
-    })
-    .filter(Boolean);
-
-  if (resolvedItems.length === 0) return null;
+  const why = showWhy ?? placement === 'guide-recs';
 
   return (
-    <section className="affiliate-recs-section" id="affiliate-picks">
-      <div className="affiliate-recs-header">
-        <div className="affiliate-recs-badge">
-          <Sparkles size={15} />
-          <span>실전 예약 가이드</span>
-        </div>
-        <h2>{title}</h2>
-        <p>{description}</p>
+    <section className="bk-recs" id="affiliate-picks" data-booking-cta-anchor="" aria-labelledby="affiliate-picks-title">
+      <header className="bk-recs__head">
+        {kicker ? <p className="kicker">{kicker}</p> : null}
+        <h2 id="affiliate-picks-title">{title}</h2>
+        {description ? <p>{description}</p> : null}
+      </header>
+      {why ? <WhyBookNow variant="compact" set="all" /> : null}
+      <div className="bk-tiles bk-tiles--2">
+        {picked.map((item) =>
+          item.kind === 'hotel' ? (
+            <HotelBookingCard key={item.id} hotel={item.hotel} offers={item.offers} placement={placement} reason={item.reason} compact />
+          ) : (
+            <TicketBookingCard key={item.id} ticket={item.ticket} affiliate={getTicketLink(item.id) ?? item.affiliate} placement={placement} reason={item.reason} compact />
+          ),
+        )}
       </div>
-
-      <div className="affiliate-recs-grid">
-        {resolvedItems.map((item) => {
-          if (!item) return null;
-          const { affiliate, data, kind, highlightReason } = item;
-          const isHotel = kind === 'hotel';
-
-          return (
-            <article key={item.id} className={`affiliate-card affiliate-card--${kind}`}>
-              <div className="affiliate-card-top">
-                <span className="affiliate-kind-pill">
-                  {isHotel ? <Building2 size={13} /> : <TicketCheck size={13} />}
-                  {isHotel ? '추천 숙소' : '필수 티켓'}
-                </span>
-                <span className={`affiliate-provider-pill provider-${affiliate.provider}`}>
-                  {affiliate.provider}
-                </span>
-              </div>
-
-              <div className="affiliate-card-body">
-                <h3 className="affiliate-card-title">{data.name}</h3>
-                {isHotel && 'localName' in data && (
-                  <p className="affiliate-card-local">{data.localName}</p>
-                )}
-                {highlightReason && (
-                  <p className="affiliate-card-highlight">
-                    <strong>추천 포인트:</strong> {highlightReason}
-                  </p>
-                )}
-                <p className="affiliate-card-fit">
-                  <span>적합</span> {data.fit}
-                </p>
-              </div>
-
-              <div className="affiliate-card-actions">
-                {isHotel && affiliate.offers && affiliate.offers.length > 1 ? (
-                  <div className="affiliate-ota-multi-box">
-                    <span className="affiliate-ota-box-title">플랫폼별 실시간 최저가 비교</span>
-                    <div className="affiliate-ota-pills-grid">
-                      {affiliate.offers.map((offer) => (
-                        <a
-                          key={offer.provider}
-                          href={offer.url}
-                          target="_blank"
-                          rel="sponsored noopener noreferrer"
-                          className={`affiliate-ota-pill-btn ota-btn--${
-                            offer.provider === '아고다' ? 'agoda' :
-                            offer.provider === '트립닷컴' ? 'tripcom' :
-                            offer.provider === '호텔스컴바인' ? 'hotelscombined' : 'hotelscom'
-                          } ${offer.isPrimary ? 'is-primary' : ''}`}
-                        >
-                          <span className="ota-pill-label">{offer.label}</span>
-                          <ArrowRight size={13} />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <a
-                    href={affiliate.url}
-                    target="_blank"
-                    rel="sponsored noopener noreferrer"
-                    className="affiliate-primary-btn"
-                  >
-                    <span>{affiliate.label ?? (isHotel ? '아고다 실시간 가격 조회' : '클룩 실시간 요금조회')}</span>
-                    <ArrowRight size={16} />
-                  </a>
-                )}
-
-                {'official' in data && data.official && (
-                  <a
-                    href={data.official.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="affiliate-official-link"
-                  >
-                    <span>공식 정보</span>
-                    <ExternalLink size={13} />
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-
-      <div className="affiliate-legal-notice">
-        <small>
-          ※ 본 페이지의 제휴 링크를 통해 예약 또는 구매가 발생할 경우 사이트 운영자에게 일정 수수료가 지급될 수 있으며,
-          이용자에게 추가 부담되는 비용은 전혀 없습니다.
-        </small>
-      </div>
+      <AffiliateDisclosure compact scope={placement.startsWith('guide') ? 'guide' : 'page'} />
     </section>
   );
 }
+
+export default AffiliateRecommendations;

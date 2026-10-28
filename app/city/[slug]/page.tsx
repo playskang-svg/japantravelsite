@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BedDouble, Building2, CheckCircle2, Clock3, ExternalLink, MapPin, PlaneLanding, Route, Sparkles, Star, TicketCheck, TicketPercent } from 'lucide-react';
+import { ArrowRight, BedDouble, Clock3, MapPin, PlaneLanding, Route, TicketCheck, TicketPercent } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import { AffiliateDisclosure } from '@/components/booking/affiliate-disclosure';
+import { BookingStickyBar } from '@/components/booking/booking-sticky-bar';
+import { barLinkFromItem, getBookingHotel, getBookingTicket, resolveItem, sponsoredProps, type BookingHotel, type BookingTicket } from '@/components/booking/booking-utils';
+import { HotelBookingCard } from '@/components/booking/hotel-booking-card';
+import { TicketBookingCard } from '@/components/booking/ticket-booking-card';
+import { CityUrgency, WhyBookNow } from '@/components/booking/why-book-now';
 import { PageShell } from '@/components/site-shell';
 import { SourceLink } from '@/components/source-link';
-import { getAffiliateLink, getHotelOffers } from '@/lib/affiliate-links';
+import { getHotelOffers, getTicketLink } from '@/lib/affiliate-links';
+import { ctaLabels, getTicketKind, heroCopy } from '@/lib/booking-copy';
 import { cities, getCity, getCityGuides, landmarks } from '@/lib/travel-data';
 
 export function generateStaticParams() {
@@ -29,13 +36,38 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
   const cityLandmarks = landmarks.filter((item) => city.landmarkSlugs.includes(item.slug));
   const cityGuides = getCityGuides(city);
 
+  // 링크가 있는 호텔·티켓만 예약 카드로 그린다(링크 없는 상품은 CTA 숨김 규칙 유지). 순위는 링크 있는 호텔 기준으로 다시 매긴다.
+  const bookingHotels = city.hotels
+    .map((hotel) => resolveItem({ id: hotel.id, type: 'hotel' }))
+    .filter((entry) => entry?.kind === 'hotel')
+    .map((entry) => getBookingHotel(entry!.id))
+    .filter((hotel): hotel is BookingHotel => Boolean(hotel));
+  const unlinkedHotelNotes = city.hotels.filter((hotel) => !bookingHotels.some((entry) => entry.id === hotel.id) && hotel.hookHeadline);
+  const bookingTickets = city.tickets
+    .filter((ticket) => getTicketLink(ticket.id)?.url)
+    .map((ticket) => getBookingTicket(ticket.id))
+    .filter((ticket): ticket is BookingTicket => Boolean(ticket));
+  const topHotel = bookingHotels[0] ? resolveItem({ id: bookingHotels[0].id, type: 'hotel' }) : null;
+  const topTicket = bookingTickets[0] ? resolveItem({ id: bookingTickets[0].id, type: 'ticket' }) : null;
+  const topHotelPrimary = topHotel?.kind === 'hotel' ? topHotel.resolved.primary : undefined;
+  const hasAffiliate = bookingHotels.length > 0 || bookingTickets.length > 0;
+
+  const stickyBar = topHotel ? (
+    <BookingStickyBar
+      placement="sticky-city"
+      primary={barLinkFromItem(topHotel)}
+      secondary={topTicket ? barLinkFromItem(topTicket) : undefined}
+    />
+  ) : null;
+
   return (
-    <PageShell>
+    <PageShell after={stickyBar}>
       <div className="city-page" style={{ '--city-accent': city.accent } as React.CSSProperties}>
       <section className="detail-hero city-detail-hero">
         <div>
           <span className="city-watermark" aria-hidden="true">{city.localName}</span>
           <p className="breadcrumb"><Link href="/">홈</Link> / <Link href="/#cities">주요도시</Link> / {city.name}</p>
+          {hasAffiliate && <AffiliateDisclosure scope="page" />}
           <p className="kicker">{city.localName} · {city.label}</p>
           <h1>{city.name} 여행에서<br />먼저 결정할 것</h1>
           <p>{city.intro}</p>
@@ -46,13 +78,35 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           <div><Clock3 size={19} /><span><strong>권장 체류</strong>{city.stay}</span></div>
           <div><PlaneLanding size={19} /><span><strong>공항 이동</strong>{city.airport}</span></div>
           <div><Route size={19} /><span><strong>핵심 원칙</strong>첫날과 마지막 날의 이동을 숙소 선택에 함께 반영하세요.</span></div>
+          {topHotel?.kind === 'hotel' && topHotelPrimary && (
+            <div>
+              <BedDouble size={19} />
+              <span className="bk-summary-cta">
+                <span><strong>{heroCopy.city.summaryRow}</strong>{topHotel.hotel.name}</span>
+                <a className="bk-btn bk-btn--primary" {...sponsoredProps({ href: topHotelPrimary.url, provider: topHotelPrimary.provider, item: topHotel.id, placement: 'city-summary', tier: 1 })}>
+                  {/* .decision-summary span 규칙(회색 13px)이 버튼 라벨에 먹지 않게 되돌린다 */}
+                  <span className="bk-btn__label" style={{ color: 'inherit', fontSize: 'inherit' }}>{ctaLabels.hotelPrimary(topHotelPrimary.provider === '트립닷컴' ? '트립닷컴' : '아고다')}</span>
+                  <ArrowRight className="bk-btn__arrow" size={16} aria-hidden="true" />
+                </a>
+                {topTicket?.kind === 'ticket' && (
+                  <a className="bk-summary-cta__alt" {...sponsoredProps({ href: topTicket.affiliate.url, provider: topTicket.affiliate.provider, item: topTicket.id, placement: 'city-summary', tier: 2 })}>
+                    {topTicket.ticket.name} {getTicketKind(topTicket.id) === 'pass' ? '가격' : '날짜·시간'} 보기 →
+                  </a>
+                )}
+              </span>
+            </div>
+          )}
         </aside>
       </section>
 
       <figure className="city-hero-visual">
-        <Image src={city.image.src} alt={city.image.alt} width={1536} height={1024} sizes="(max-width: 620px) calc(100vw - 28px), 1180px" priority />
+        <Image src={city.image.src} alt={city.image.alt} width={1536} height={1024} sizes="(max-width: 620px) calc(100vw - 28px), 1180px" preload loading="eager" />
         <figcaption><span>{city.localName}</span>{city.image.caption}</figcaption>
       </figure>
+
+      <div className="content-section" style={{ paddingTop: 0, paddingBottom: 0 }}>
+        <CityUrgency citySlug={city.slug} />
+      </div>
 
       <section className="content-section two-column-section">
         <div>
@@ -75,6 +129,40 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         </aside>
       </section>
 
+      <section className="content-section named-product-section" id="hotels" data-booking-cta-anchor="">
+        <div className="section-heading">
+          <div><p className="kicker">정확한 호텔명과 위치로 선택</p><h2>{city.name} 숙소 추천 & 핵심 조건 비교</h2></div>
+          <p className="section-note">{heroCopy.city.sectionNote}</p>
+        </div>
+        {bookingHotels.length === 0 ? (
+          <div className="stay-closing-card">
+            <BedDouble size={22} />
+            <div>
+              <h2>{city.name} 숙소는 조건별 고르는 법으로 안내합니다</h2>
+              <p>
+                {city.name}은 개별 호텔 대신 인원·위치·온천·예산 조건으로 숙소를 좁히는 방법을 먼저 안내합니다.
+                숙소 고르는 법 페이지에서 {city.name} 지역을 찾아 보세요.
+              </p>
+              <Link href="/stay" className="card-link">
+                숙소 고르는 법 전체 보기 <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <>
+            <WhyBookNow variant="compact" set="hotel" reasonCity={city.slug} />
+            <div className="bk-hub-city__list">
+              {bookingHotels.map((hotel, index) => (
+                <HotelBookingCard key={hotel.id} hotel={hotel} offers={getHotelOffers(hotel.id)} rank={index + 1} placement="city-hotels" />
+              ))}
+            </div>
+          </>
+        )}
+        {unlinkedHotelNotes.map((hotel) => (
+          <p className="bk-fineprint" key={hotel.id}><strong>{hotel.name}</strong> — {hotel.hookHeadline}</p>
+        ))}
+      </section>
+
       <section className="paper-section">
         <div className="content-section">
           <div className="section-heading">
@@ -88,174 +176,18 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         </div>
       </section>
 
-      <section className="content-section named-product-section" id="hotels">
-        <div className="section-heading">
-          <div><p className="kicker">정확한 호텔명과 위치로 선택</p><h2>{city.name} 숙소 추천 & 핵심 조건 비교</h2></div>
-          <p className="section-note">평점 순위가 아니라 공항·역 출구·마지막 일정에 맞는지 직접 확인하고 선택합니다.</p>
-        </div>
-        {city.hotels.length === 0 ? (
-          <div className="stay-closing-card">
-            <BedDouble size={22} />
-            <div>
-              <h2>{city.name} 숙소는 조건별 고르는 법으로 안내합니다</h2>
-              <p>
-                아직 {city.name}의 개별 호텔 비교표는 준비 중입니다. 대신 인원·위치·온천·예산 조건으로 숙소를 좁히는 방법을 정리한 페이지에서
-                {city.name} 지역을 검색해 보세요.
-              </p>
-              <Link href="/stay" className="card-link">
-                숙소 고르는 법 전체 보기 <ArrowRight size={16} />
-              </Link>
-            </div>
-          </div>
-        ) : (
-        <div className="hotel-showcase-list">
-          {city.hotels.map((hotel) => {
-            const offers = getHotelOffers(hotel.id);
-            return (
-              <article key={hotel.id} className="hotel-showcase-card">
-                <div className="hotel-card-media">
-                  {hotel.image && (
-                    <div className="hotel-image-wrapper">
-                      <Image
-                        src={hotel.image.src}
-                        alt={hotel.image.alt}
-                        width={640}
-                        height={360}
-                        className="hotel-thumb-img"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1080px) 300px, 340px"
-                      />
-                      {hotel.hookBadge && (
-                        <span className="hotel-media-hook-badge">{hotel.hookBadge}</span>
-                      )}
-                    </div>
-                  )}
-                  <div className="hotel-media-footer">
-                    <span className="hotel-area-badge">
-                      <Building2 size={13} />
-                      {hotel.area}
-                    </span>
-                    {hotel.rating && (
-                      <span className="hotel-rating-badge">
-                        <Star size={12} className="star-icon" />
-                        <strong>{hotel.rating}</strong>
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="hotel-card-body">
-                  <div className="hotel-title-group">
-                    <span className="hotel-local-name">{hotel.localName}</span>
-                    <h3 className="hotel-korean-name">{hotel.name}</h3>
-                  </div>
-
-                  {hotel.hookHeadline && (
-                    <div className="hotel-hook-banner">
-                      <Sparkles size={15} className="sparkle-icon" />
-                      <p>{hotel.hookHeadline}</p>
-                    </div>
-                  )}
-
-                  {hotel.perks && hotel.perks.length > 0 && (
-                    <ul className="hotel-perks-list">
-                      {hotel.perks.map((perk) => (
-                        <li key={perk}>
-                          <CheckCircle2 size={13} className="perk-check-icon" />
-                          <span>{perk}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  <dl className="hotel-specs-list">
-                    <div><dt>이런 일정에 맞음</dt><dd>{hotel.fit}</dd></div>
-                    <div><dt>선택 근거</dt><dd>{hotel.decision}</dd></div>
-                    <div><dt>예약 전 확인</dt><dd>{hotel.caution}</dd></div>
-                  </dl>
-                </div>
-
-                <div className="hotel-card-actions">
-                  {/* 제휴 판매처 링크가 아직 없는 도시는 비교 버튼 영역을 통째로 감춘다.
-                      빈 버튼 자리가 남으면 가격을 비교해 준다고 오해하게 만든다. */}
-                  {offers.length > 0 && (
-                  <>
-                  <div className="hotel-action-header">
-                    <span className="hotel-compare-badge">실시간 최저가 비교</span>
-                    {hotel.reviewCount && <small className="review-meta">{hotel.reviewCount}</small>}
-                  </div>
-
-                  <div className="hotel-ota-group">
-                    {offers.map((offer) => (
-                      <a
-                        key={offer.provider}
-                        className={`hotel-ota-btn ota-btn--${
-                          offer.provider === '아고다' ? 'agoda' :
-                          offer.provider === '트립닷컴' ? 'tripcom' :
-                          offer.provider === '호텔스컴바인' ? 'hotelscombined' : 'hotelscom'
-                        } ${offer.isPrimary ? 'is-primary' : ''}`}
-                        href={offer.url}
-                        target="_blank"
-                        rel="sponsored noopener noreferrer"
-                      >
-                        <span className="ota-btn-label">{offer.label}</span>
-                        <ArrowRight size={14} className="ota-btn-arrow" />
-                      </a>
-                    ))}
-                  </div>
-
-                  {hotel.ctaSubtext && (
-                    <p className="hotel-cta-urgency">⚡ {hotel.ctaSubtext}</p>
-                  )}
-                  </>
-                  )}
-
-                  <a
-                    href={hotel.official.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hotel-official-link"
-                  >
-                    <span>공식 위치·교통 안내</span>
-                    <ExternalLink size={12} />
-                  </a>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-        )}
-      </section>
-
-      {city.tickets.length > 0 && (
+      {bookingTickets.length > 0 && (
       <section className="ticket-ledger" id="tickets">
         <div className="content-section">
           <div className="section-heading inverse">
-            <div><p className="kicker">세시간전에서 찾을 정확한 상품명</p><h2>{city.name} 입장권·패스 비교 목록</h2></div>
+            <div><p className="kicker">{heroCopy.city.ticketsKicker}</p><h2>{heroCopy.city.ticketsTitle(city.name)}</h2></div>
             <TicketCheck size={33} />
           </div>
-          <div className="ticket-product-grid">
-            {city.tickets.map((ticket) => {
-              const affiliate = getAffiliateLink(ticket.id);
-              return (
-                <article key={ticket.id}>
-                  <span>{ticket.category}</span>
-                  <h3>{ticket.name}</h3>
-                  <p><strong>잘 맞는 경우</strong>{ticket.fit}</p>
-                  <p><strong>비교 방법</strong>{ticket.decision}</p>
-                  <p className="ticket-caution"><strong>주의</strong>{ticket.caution}</p>
-                  <div>
-                    {affiliate && (
-                      <a className="affiliate-cta light" href={affiliate.url} target="_blank" rel="sponsored noopener noreferrer">
-                        {affiliate.label ?? `${affiliate.provider} 실시간 요금조회`} <ArrowRight size={15} />
-                      </a>
-                    )}
-                    <a href={ticket.official.url} target="_blank" rel="noopener noreferrer">공식 조건 <ExternalLink size={14} /></a>
-                  </div>
-                </article>
-              );
-            })}
+          <div className="bk-ticket-grid">
+            {bookingTickets.map((ticket) => (
+              <TicketBookingCard key={ticket.id} ticket={ticket} affiliate={getTicketLink(ticket.id)!} placement="city-tickets" tone="dark" />
+            ))}
           </div>
-          <p className="affiliate-ledger-note">제휴 버튼이 표시되는 경우 사이트 운영자가 수수료를 받을 수 있습니다. 가격·재고·취소 조건은 결제 직전 판매처에서 다시 확인하세요.</p>
         </div>
       </section>
       )}

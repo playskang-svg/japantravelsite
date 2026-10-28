@@ -5,9 +5,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CoupangProductRecommendations } from '@/components/coupang-product-recommendations';
 import { AffiliateRecommendations } from '@/components/affiliate-recommendations';
+import { AffiliateDisclosure } from '@/components/booking/affiliate-disclosure';
+import { BookingStickyBar } from '@/components/booking/booking-sticky-bar';
+import { BookingStrip } from '@/components/booking/booking-strip';
+import { guideBarProps, resolveItems } from '@/components/booking/booking-utils';
+import { GuideTocCard } from '@/components/booking/guide-toc-card';
 import { PageShell } from '@/components/site-shell';
 import { SourceLink } from '@/components/source-link';
-import { getAffiliateRecommendationsForGuide } from '@/lib/guide-affiliate-mapping';
+import { getGuideBookingContext } from '@/lib/guide-affiliate-mapping';
 import { regionAnchor } from '@/lib/site-nav';
 import { cities, getGuide, guides } from '@/lib/travel-data';
 import type { GuideButton, GuideImage } from '@/lib/guide-types';
@@ -76,7 +81,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const paceNotes = isEightiesGuide
     ? ['하루 한 장소', '숙소 한 곳 연박', '이동마다 앉을 곳 확인']
     : ['하루 핵심 두 곳 이하', '점심 뒤 60~90분 휴식', '숙소 한 곳 연박'];
-  const affiliateItems = getAffiliateRecommendationsForGuide(item);
+  const booking = getGuideBookingContext(item);
+  const affiliateItems = booking.items;
+  // 실제로 렌더되는(링크가 있는) 아이템만 센다. 링크 없는 상품은 CTA 를 숨기므로 고지·목차도 그에 맞춘다.
+  const stripResolved = resolveItems(booking.stripItems).slice(0, 2);
+  const stripIds = stripResolved.map((entry) => entry.id);
+  const hasStrip = stripResolved.length > 0;
+  const hasRecs = resolveItems(affiliateItems).length > 0;
+  const hasAffiliate = hasStrip || hasRecs;
+  const barProps = guideBarProps(booking.stripItems);
   const tocItems = [
     { href: '#answer', label: '핵심 답' },
     ...(item.journeyTree ? [{ href: '#route-tree', label: '지역 여행 트리' }] : []),
@@ -84,12 +97,18 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     ...(item.comparison ? [{ href: '#compare', label: '비교표' }] : []),
     { href: '#check', label: '내 조건 체크' },
     ...(item.mistakes ? [{ href: '#mistakes', label: '흔한 실수' }] : []),
-    ...(affiliateItems.length > 0 ? [{ href: '#affiliate-picks', label: '추천 숙소·예약' }] : []),
+    ...(hasRecs ? [{ href: '#affiliate-picks', label: '예약 마무리' }] : []),
     ...(relatedGuides.length > 0 ? [{ href: '#related-guides', label: '연결해서 볼 글' }] : []),
     ...(item.cautions ? [{ href: '#cautions', label: '여행 유의사항' }] : []),
     ...(item.relatedProduct?.coupangCategory ? [{ href: '#products', label: '준비물 상품' }] : []),
     { href: '#sources', label: '공식 출처' },
     ...(item.faq ? [{ href: '#faq', label: '자주 묻는 질문' }] : []),
+  ];
+  // 본문 위 칩: 하단 recs 대신 상단 strip 으로 보낸다(SPEC §4-3 #2). 하단 recs 는 목차(aside)에만 남긴다.
+  const chipItems = [
+    ...tocItems.filter((entry) => entry.href !== '#affiliate-picks').slice(0, 1),
+    ...(hasStrip ? [{ href: '#booking-strip', label: '먼저 잡아둘 것' }] : []),
+    ...tocItems.filter((entry) => entry.href !== '#affiliate-picks').slice(1),
   ];
   const updatedAt = item.updatedAt ?? item.publishedAt ?? item.source.checkedAt;
   const [updatedYear, updatedMonth] = updatedAt.split('-');
@@ -139,7 +158,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   };
 
   return (
-    <PageShell>
+    <PageShell after={barProps ? <BookingStickyBar {...barProps} /> : null}>
       <article className={`guide-page${isFilialGuide ? ` guide-page--filial guide-page--${filialTheme}` : ''}`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll('<', '\\u003c') }} />
         {isFilialPillar && !isEightiesGuide ? (
@@ -160,7 +179,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <div className="senior-city-collage" aria-label="오사카, 도쿄, 규슈 여행 이미지">
               {cities.slice(0, 3).map((candidate, index) => (
                 <figure key={candidate.slug}>
-                  <Image src={candidate.image.src} alt={candidate.image.alt} fill sizes="(max-width: 700px) 34vw, 18vw" priority={index === 0} />
+                  <Image src={candidate.image.src} alt={candidate.image.alt} fill sizes="(max-width: 700px) 34vw, 18vw" preload={index === 0} loading={index === 0 ? 'eager' : 'lazy'} />
                   <figcaption><span>0{index + 1}</span>{candidate.name}</figcaption>
                 </figure>
               ))}
@@ -183,14 +202,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <div className="senior-pace-notes">{paceNotes.map((note) => <span key={note}><Check size={15} />{note}</span>)}</div>
             </div>
             <figure className="care-hero-visual">
-              <Image src="/images/cities/fukuoka-editorial.jpg" alt="여유로운 부모님 여행을 계획하기 좋은 규슈 후쿠오카 해안 풍경" fill priority sizes="(max-width: 760px) 100vw, 34vw" />
+              <Image src="/images/cities/fukuoka-editorial.jpg" alt="여유로운 부모님 여행을 계획하기 좋은 규슈 후쿠오카 해안 풍경" fill preload loading="eager" sizes="(max-width: 760px) 100vw, 34vw" />
               <figcaption>관광지 수보다 돌아오기 쉬운 동선을 먼저 봅니다</figcaption>
             </figure>
           </header>
         ) : isFilialGuide && themeCity ? (
           <header className={`destination-guide-hero destination-guide-hero--${filialTheme}`}>
             {filialTheme === 'tokyo' && (
-              <figure><Image src={themeCity.image.src} alt={themeCity.image.alt} fill priority sizes="(max-width: 760px) 100vw, 45vw" /></figure>
+              <figure><Image src={themeCity.image.src} alt={themeCity.image.alt} fill preload loading="eager" sizes="(max-width: 760px) 100vw, 45vw" /></figure>
             )}
             <div className="destination-hero-copy">
               <p className="breadcrumb"><Link href="/">홈</Link> / <Link href={`/city/${themeCity.slug}`}>{themeCity.name}</Link> / {item.category}</p>
@@ -207,7 +226,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <div className="destination-route-notes">{paceNotes.map((note) => <span key={note}>{note}</span>)}</div>
             </div>
             {filialTheme !== 'tokyo' && (
-              <figure><Image src={themeCity.image.src} alt={themeCity.image.alt} fill priority sizes="(max-width: 760px) 100vw, 45vw" /></figure>
+              <figure><Image src={themeCity.image.src} alt={themeCity.image.alt} fill preload loading="eager" sizes="(max-width: 760px) 100vw, 45vw" /></figure>
             )}
           </header>
         ) : (
@@ -222,10 +241,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               </p>
             )}
             <p>{item.summary}</p>
-            {(item.targetKeyword || item.audience) && (
+            {item.audience && (
               <div className="article-meta">
-                {item.targetKeyword && <span>핵심 검색어 · {item.targetKeyword}</span>}
-                {item.audience && <span>대상 · {item.audience}</span>}
+                <span>대상 · {item.audience}</span>
               </div>
             )}
           </header>
@@ -237,17 +255,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <span className="update-badge">{updatedYear}년 {Number(updatedMonth)}월 기준 확인 완료</span>
           </div>
           <nav className="topic-chips" aria-label="이 글에서 확인할 것">
-            {tocItems.map((entry) => (
+            {chipItems.map((entry) => (
               <a key={entry.href} href={entry.href}>{entry.label}</a>
             ))}
           </nav>
         </div>
 
-        {item.relatedProduct?.coupangCategory && (
-          <aside className="affiliate-page-notice" aria-label="쿠팡파트너스 수익 고지">
-            <strong>쿠팡파트너스 고지</strong>
-            <span>이 글은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
-          </aside>
+        {(hasAffiliate || item.relatedProduct?.coupangCategory) && (
+          <div style={{ width: 'min(950px, calc(100% - 28px))', margin: '0 auto' }}>
+            <AffiliateDisclosure scope="guide" coupang={Boolean(item.relatedProduct?.coupangCategory)} affiliate={hasAffiliate} />
+          </div>
         )}
 
         {item.notice && (
@@ -266,6 +283,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
             {item.heroImage && <GuideFigure image={item.heroImage} />}
             {item.buttons?.map((button) => <GuideCta key={button.href} button={button} />)}
+
+            <BookingStrip id="booking-strip" items={booking.stripItems} heading={booking.stripHeading} placement="guide-strip" />
 
             {isEightiesGuide && item.cautions && (
               <section className="senior-caution-section senior-caution-section--early" id="cautions">
@@ -354,8 +373,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               </section>
             )}
 
-            {affiliateItems.length > 0 && (
-              <AffiliateRecommendations items={affiliateItems} />
+            {hasRecs && (
+              <AffiliateRecommendations items={affiliateItems} placement="guide-recs" max={4} excludeIds={stripIds} />
             )}
 
             {relatedGuides.length > 0 && (
@@ -421,6 +440,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             ))}
             {city && <Link href={`/city/${city.slug}`}>{city.name} 전체 가이드</Link>}
             <Link href="/guides">핵심 주제글 전체</Link>
+            <GuideTocCard item={hasStrip ? booking.stripItems.find((entry) => entry.id === stripIds[0]) : undefined} placement="guide-toc" />
           </aside>
         </div>
       </article>

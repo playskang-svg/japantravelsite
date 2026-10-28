@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AffiliateClickTracker } from '@/components/booking/affiliate-click-tracker';
 import { ScrollToTopOnNavigate } from '@/components/scroll-to-top';
 import './globals.css';
 
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <ScrollToTopOnNavigate />
         {children}
+        <AffiliateClickTracker />
       </body>
     </html>
   );

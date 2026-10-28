@@ -1,23 +1,70 @@
-import { ArrowRight, BadgeJapaneseYen, CheckCircle2, ExternalLink, MapPinned, Route, TicketCheck } from 'lucide-react';
+import { ArrowRight, BadgeCheck, BadgeJapaneseYen, CheckCircle2, ExternalLink, MapPinned, Route, TicketCheck } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { AffiliateDisclosure } from '@/components/booking/affiliate-disclosure';
+import { HotelHub, TicketHub } from '@/components/booking/booking-hub';
+import { BookingStickyBar } from '@/components/booking/booking-sticky-bar';
+import { WhyBookNow } from '@/components/booking/why-book-now';
 import { HomeExplorer } from '@/components/home-explorer';
 import { PageShell } from '@/components/site-shell';
 import { cities, essentials, landmarks } from '@/lib/travel-data';
 import { priorityGuides } from '@/lib/guides-loader';
+import { ctaLabels, heroCopy } from '@/lib/booking-copy';
 
 // priorityGuides는 order 오름차순 정렬이라 최신 글이 배열 끝에 있다.
 const latest = priorityGuides.slice(-8).reverse();
 
+const homeHotelIds = ['hotel-gracery-shinjuku', 'hotel-hankyu-respire-osaka', 'jr-kyushu-hotel-blossom-hakata-chuo', 'hotel-granvia-kyoto'];
+const homeTicketIds = ['shibuya-sky-ticket', 'usj-universal-express-pass', 'teamlab-planets-entrance-pass', 'osaka-amazing-pass'];
+
 export default function Home() {
+  const stickyBar = (
+    <BookingStickyBar
+      placement="sticky-home"
+      primary={{ href: '/hotels', label: ctaLabels.internal.hotels, name: '도시별 편집부 1순위 숙소', kicker: ctaLabels.barKicker.hotel }}
+      secondary={{ href: '/tickets', label: ctaLabels.internal.tickets }}
+    />
+  );
+
   return (
-    <PageShell>
-      <HomeExplorer />
+    <PageShell after={stickyBar}>
+      <HomeExplorer
+        afterHero={
+          <div className="content-section" style={{ paddingTop: 16, paddingBottom: 0 }}>
+            <AffiliateDisclosure scope="page" />
+          </div>
+        }
+      />
 
       <section className="answer-strip" aria-label="사이트 정보 원칙">
         <span><CheckCircle2 size={15} /> 공식 출처 확인일 표시</span>
         <span><BadgeJapaneseYen size={15} /> 같은 조건으로 할인 비교</span>
         <span><Route size={15} /> 필요하지 않은 선택지도 설명</span>
+        <span><BadgeCheck size={15} /> 제휴로 예약해도 가격 동일</span>
+      </section>
+
+      <section className="content-section" id="book-first" data-booking-cta-anchor="" aria-label="지금 예약 가능한 숙소·입장권">
+        <HotelHub
+          compact
+          ids={homeHotelIds}
+          placement="home-hotels"
+          bandImage="/images/hero/home-hotels.jpg"
+          kicker={heroCopy.homeBands.hotels.kicker}
+          heading={heroCopy.homeBands.hotels.title}
+          moreLabel={heroCopy.homeBands.hotels.more}
+          id="book-first-hotels"
+        />
+        <TicketHub
+          compact
+          ids={homeTicketIds}
+          placement="home-tickets"
+          bandImage="/images/hero/home-tickets.jpg"
+          kicker={heroCopy.homeBands.tickets.kicker}
+          heading={heroCopy.homeBands.tickets.title}
+          moreLabel={heroCopy.homeBands.tickets.more}
+          id="book-first-tickets"
+        />
+        <WhyBookNow variant="compact" set="all" />
       </section>
 
       <section className="content-section city-section" id="cities">
@@ -90,6 +137,7 @@ export default function Home() {
             <h2>같은 날짜·인원·옵션으로 비교합니다</h2>
             <p>공식 사전예매, 자격 할인, 도시패스, 콤보권, 결제 혜택, 제휴 예약까지 확인하되 수수료와 취소 조건이 다르면 따로 표시합니다.</p>
             <Link className="primary-link" href="/deals">할인 확인법과 현재 정보 보기 <ArrowRight size={17} /></Link>
+            <Link className="secondary-link" href="/tickets" style={{ marginLeft: 18 }}>입장권·패스 예매처 보기 <ArrowRight size={17} /></Link>
           </div>
           <div className="deal-list">
             {[landmarks[0].deal, cities[2].deal!, landmarks[1].deal].map((deal) => (
