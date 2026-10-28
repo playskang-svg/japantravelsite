@@ -1,8 +1,13 @@
 'use client';
 
 import { ArrowRight, Clock3, MapPin, Search, TicketPercent } from 'lucide-react';
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import { PhotoHero } from '@/components/booking/photo-hero';
+import { heroCopy } from '@/lib/booking-copy';
 import { cities, guides, landmarks } from '@/lib/travel-data';
+
+const homeHeroImage = { src: '/images/hero/home-hero.jpg', alt: '밤에 조명이 켜진 도쿄 아사쿠사 센소지 본당과 짙은 남색 밤하늘' };
 
 const quickTopics = [
   {
@@ -67,14 +72,29 @@ export function HomeExplorer() {
 
   return (
     <>
-      <section className="decision-hero" id="search">
-        <div className="hero-copy">
-          <p className="kicker">출발 전부터 현지 일정까지 한 번에</p>
-          <h1>일본여행 준비물 체크리스트 2026<br />도시·관광지별 필요한 모든 것</h1>
-          <p className="hero-lead">
-            여권·환전·eSIM 같은 기본 준비부터 도시, 관광지, 도착 시간, 동행자별 교통·예약·할인까지 실제 여행 순서대로 확인하세요.
-          </p>
+      <PhotoHero
+        size="home"
+        image={homeHeroImage}
+        focus="50% 30%"
+        kicker={heroCopy.home.kicker}
+        title={<>일본여행 준비물 체크리스트 2026<br />도시·관광지별 필요한 모든 것</>}
+        deck={heroCopy.home.deck}
+        lead={heroCopy.home.lead}
+      >
+        <div className="bk-hero-actions">
+          <Link className="bk-btn bk-btn--dark" href={heroCopy.home.buttons[0].href} data-placement="home-hero">
+            <span className="bk-btn__label">{heroCopy.home.buttons[0].label}</span>
+            <ArrowRight className="bk-btn__arrow" size={16} aria-hidden="true" />
+          </Link>
+          <Link className="bk-btn bk-btn--outline-dark" href={heroCopy.home.buttons[1].href} data-placement="home-hero">
+            <span className="bk-btn__label">{heroCopy.home.buttons[1].label}</span>
+            <ArrowRight className="bk-btn__arrow" size={16} aria-hidden="true" />
+          </Link>
         </div>
+        <Link className="bk-hero-link" href={heroCopy.home.textLink.href} data-placement="home-hero">{heroCopy.home.textLink.label}</Link>
+      </PhotoHero>
+
+      <div className="content-section" id="search" style={{ paddingTop: 16, paddingBottom: 0 }}>
         <form className="search-panel" onSubmit={(event) => { event.preventDefault(); submit(); }}>
           <label htmlFor="travel-search">도시·랜드마크·상황으로 검색</label>
           <div className="search-field">
@@ -94,10 +114,10 @@ export function HomeExplorer() {
             ))}
           </div>
         </form>
-      </section>
+      </div>
 
       {submitted && (
-        <section className="search-results content-section" id="search-results" aria-live="polite">
+        <section className="search-results content-section" id="search-results" aria-live="polite" data-booking-cta-anchor="">
           <div className="section-heading compact-heading">
             <div>
               <p className="kicker">검색 결과</p>

@@ -1,8 +1,14 @@
 import type { Metadata } from 'next';
 import { ArrowRight, CheckCircle2, ExternalLink, ShieldCheck, TriangleAlert } from 'lucide-react';
 import Link from 'next/link';
+import { AffiliateDisclosure } from '@/components/booking/affiliate-disclosure';
+import { getBookingTicket } from '@/components/booking/booking-utils';
+import { PhotoHero } from '@/components/booking/photo-hero';
+import { TicketBookingCard } from '@/components/booking/ticket-booking-card';
 import { CoupangProductRecommendations } from '@/components/coupang-product-recommendations';
 import { PageShell } from '@/components/site-shell';
+import { getTicketLink } from '@/lib/affiliate-links';
+import { microcopy } from '@/lib/booking-copy';
 import { essentials, guides } from '@/lib/travel-data';
 
 export const metadata: Metadata = {
@@ -16,6 +22,22 @@ const sourceGroups = [
   { title: '입국·세관', detail: '출발일의 입국 절차, 면세 범위, 반입 제한은 정부 공식 안내에서 확인합니다.', label: 'Visit Japan Web', url: 'https://services.digital.go.jp/ko/visit-japan-web/' },
   { title: '여행 계획', detail: '교통, 안전, 기본 예절과 지역별 공식 관광정보의 출발점입니다.', label: '일본정부관광국', url: 'https://www.japan.travel/ko/plan/' },
   { title: '안전·재난', detail: '지진·태풍 등 재난 발생 시 공식 알림과 행동 지침을 확인합니다.', label: 'JNTO Safety Tips', url: 'https://www.jnto.go.jp/safety-tips/kor/' },
+];
+
+/**
+ * 운영자 보유 VPN 제휴(중앙 레지스트리 adbles-agents, status active). 링크플러스(lpweb)·링크모아(linkmoa) 클릭 추적 링크.
+ * 문구는 서비스 공통 사실만 쓴다(속도·가격·할인율 숫자는 출처가 없어 쓰지 않는다).
+ */
+const vpnOffers = [
+  { id: 'nordvpn', name: 'NordVPN', provider: 'nordvpn', note: '앱 하나로 휴대폰·노트북을 함께 쓰는 경우', url: 'https://lpweb.kr/click.php?m=nordvpn2&a=A100702444&l=0000' },
+  {
+    id: 'expressvpn',
+    name: 'ExpressVPN',
+    provider: 'expressvpn',
+    note: '요금제와 환불 조건을 먼저 비교하고 싶을 때',
+    url: 'https://lpweb.kr/click.php?m=exvpn&a=A100702444&l=9999&l_cd1=3&l_cd2=0&tu=https%3A%2F%2Fwww.expressvpn.com%2Fkr%2Fpricing%3Fproduct_type%3Dvpn',
+  },
+  { id: 'surfshark', name: 'Surfshark', provider: 'surfshark', note: '가족·일행 여러 기기에 같이 설치할 때', url: 'https://linkmoa.kr/click.php?m=surfshark&a=A100702444&l=0000' },
 ];
 
 const departurePlan = [
@@ -77,20 +99,24 @@ const scenarioChecks = [
 
 export default function EssentialsPage() {
   const relevantGuides = guides.filter((guide) => ['통신', '준비물'].includes(guide.category));
+  const esimTicket = getBookingTicket('japan-esim-klook');
+  const esimLink = getTicketLink('japan-esim-klook');
   return (
     <PageShell>
       <div className="essentials-page">
-      <header className="listing-hero">
-        <p className="breadcrumb"><Link href="/">홈</Link> / 여행 기본정보</p>
-        <p className="kicker">처음 가도 빠뜨리지 않게</p>
-        <h1>일본여행 기본정보</h1>
-        <p>준비물 목록만 나열하지 않고, 무엇을 어디에서 최종 확인해야 하는지까지 연결합니다.</p>
-      </header>
+      <PhotoHero
+        size="listing"
+        image={{ src: '/images/hero/essentials.jpg', alt: '하네다공항 전망 라운지의 통유리창 앞에서 활주로의 비행기를 바라보는 여행자들의 실루엣' }}
+        breadcrumb={<p className="breadcrumb" style={{ color: 'rgba(255, 253, 248, .82)' }}><Link href="/">홈</Link> / 여행 기본정보</p>}
+        kicker="처음 가도 빠뜨리지 않게"
+        title="일본여행 기본정보"
+        lead="준비물 목록만 나열하지 않고, 무엇을 어디에서 최종 확인해야 하는지까지 연결합니다."
+      />
 
-      <aside className="affiliate-page-notice" aria-label="쿠팡파트너스 수익 고지">
-        <strong>쿠팡파트너스 고지</strong>
-        <span>이 글은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
-      </aside>
+      <div className="content-section" style={{ paddingTop: 16, paddingBottom: 0 }}>
+        {/* 이 페이지에는 VPN 제휴 링크가 항상 있고, eSIM 카드는 링크가 등록됐을 때만 나온다. */}
+        <AffiliateDisclosure scope="page" coupang />
+      </div>
 
       <section className="content-section">
         <div className="essential-grid essential-grid-large">
@@ -118,6 +144,9 @@ export default function EssentialsPage() {
           <div><p className="kicker">시간순 체크리스트</p><h2>일본 출발 전에 준비할 것 18가지</h2></div>
           <p className="section-note">출발 직전에 몰아서 확인하지 않도록 시점별로 나눴습니다.</p>
         </div>
+        <p className="section-note">
+          숙소·입장권은 무료취소 요금으로 먼저 잡아두세요 → <Link href="/hotels">도시별 호텔</Link> / <Link href="/tickets">입장권·패스</Link>
+        </p>
         <div className="departure-stage-grid">
           {departurePlan.map((stage) => (
             <article key={stage.timing}>
@@ -145,6 +174,48 @@ export default function EssentialsPage() {
 
       <section className="content-section">
         <CoupangProductRecommendations />
+      </section>
+
+      <section className="content-section" id="connectivity" data-booking-cta-anchor="">
+        <div className="section-heading">
+          <div><p className="kicker">통신·보안은 출발 전에</p><h2>eSIM은 미리 받아 두고, 공용 와이파이는 VPN으로</h2></div>
+          <p className="section-note">공항에 내려서 유심을 찾지 않도록 출발 전에 설치까지 끝내 두세요. 가격·요금제는 결제 직전 판매처 화면에서 다시 확인하세요.</p>
+        </div>
+        {esimTicket && esimLink?.url && (
+          <TicketBookingCard
+            ticket={esimTicket}
+            affiliate={esimLink}
+            placement="essentials-esim"
+            headingLevel="h3"
+            note={{ text: microcopy.esimUrgency.text, source: { url: microcopy.esimUrgency.source.url } }}
+          />
+        )}
+        <div className="section-heading" style={{ marginTop: 40 }}>
+          <div><p className="kicker">공항·호텔 와이파이를 쓸 때</p><h3>여행용 VPN 3곳</h3></div>
+          <p className="section-note">
+            공용 와이파이에서 연결을 암호화하려는 용도입니다. 요금·환불 조건은 각 공식 페이지에서 확인하세요. 서비스별 비교는{' '}
+            <a href="https://vpn.adbles.com/" target="_blank" rel="noopener noreferrer">해외여행 VPN 비교</a>에 따로 정리했습니다.
+          </p>
+        </div>
+        <div className="simple-card-grid">
+          {vpnOffers.map((vpn) => (
+            <a
+              key={vpn.id}
+              href={vpn.url}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              data-provider={vpn.provider}
+              data-item={vpn.id}
+              data-placement="essentials-vpn"
+              data-tier="2"
+            >
+              <span>VPN · 제휴</span>
+              <h3>{vpn.name}</h3>
+              <p>{vpn.note}</p>
+              <strong>요금제·환불 조건 보기 <ExternalLink size={15} /></strong>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section className="content-section">

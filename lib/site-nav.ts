@@ -28,6 +28,7 @@ export const navSections: NavSection[] = [
     label: '숙소 고르기',
     children: [
       { label: '숙소 전체 보기', href: '/stay', note: '인원·위치·예산으로 좁히는 순서' },
+      { label: '도시별 추천 숙소 예약', href: '/hotels', note: '8개 도시 편집부 1순위 · 무료취소 요금' },
       ...stayGroups.map((group) => ({ label: group.kicker, href: `/stay#${group.id}`, note: group.label })),
     ],
   },
@@ -41,6 +42,8 @@ export const navSections: NavSection[] = [
     ],
   },
   { label: '랜드마크', href: '/#landmarks' },
+  { label: '호텔 가격 비교', href: '/hotels' },
+  { label: '입장권·패스', href: '/tickets' },
   { label: '할인·패스', href: '/deals' },
   { label: '전체 주제글', href: '/guides' },
 ];

@@ -3,9 +3,45 @@ import { Accessibility, ArrowRight, BadgeJapaneseYen, Clock3, MapPin, TicketChec
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AffiliateRecommendations } from '@/components/affiliate-recommendations';
+import { AffiliateDisclosure } from '@/components/booking/affiliate-disclosure';
+import { BookingStickyBar } from '@/components/booking/booking-sticky-bar';
+import { barLinkFromItem, resolveItem, resolveItems, sponsoredProps } from '@/components/booking/booking-utils';
 import { PageShell } from '@/components/site-shell';
 import { SourceLink } from '@/components/source-link';
+import { ctaLabels, getTicketKind } from '@/lib/booking-copy';
+import type { GuideAffiliateItem } from '@/lib/guide-affiliate-mapping';
 import { cities, getLandmark, landmarks } from '@/lib/travel-data';
+
+/** 랜드마크별 예약 묶음(SPEC §4-4). 대표 티켓 → 보조 티켓 → 인근 호텔. 링크 없는 항목은 렌더 단계에서 빠진다. */
+const landmarkBooking: Record<string, { ticket: string; hotel: string; recs: GuideAffiliateItem[] }> = {
+  'shibuya-sky': {
+    ticket: 'shibuya-sky-ticket',
+    hotel: 'shibuya-excel-hotel-tokyu',
+    recs: [
+      { id: 'shibuya-excel-hotel-tokyu', type: 'hotel', highlightReason: '시부야 스카이에서 걸어서 돌아오기 짧은 시부야역 위 호텔' },
+      { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '20분 단위 지정시간제 — 일몰대부터 찹니다' },
+      { id: 'tokyo-skytree-combo-ticket', type: 'ticket', highlightReason: '도쿄 전망대를 하나 더 비교할 때' },
+    ],
+  },
+  usj: {
+    ticket: 'usj-one-day-studio-pass',
+    hotel: 'park-front-hotel-usj',
+    recs: [
+      { id: 'park-front-hotel-usj', type: 'hotel', highlightReason: '유니버설시티역 앞, 파크 게이트까지 걷는 거리가 짧은 호텔' },
+      { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: '날짜 지정 입장권 — 입장일이 정해지면 먼저' },
+      { id: 'usj-universal-express-pass', type: 'ticket', highlightReason: '판매 수량 한정 · 날짜별 가격' },
+    ],
+  },
+  dazaifu: {
+    ticket: 'fukuoka-tourist-city-pass',
+    hotel: 'jr-kyushu-hotel-blossom-hakata-chuo',
+    recs: [
+      { id: 'jr-kyushu-hotel-blossom-hakata-chuo', type: 'hotel', highlightReason: '하카타역 인근, 다자이후행 버스·전철 출발이 가까운 호텔' },
+      { id: 'fukuoka-tourist-city-pass', type: 'ticket', highlightReason: '후쿠오카 시내와 다자이후 전철·버스를 한 장으로' },
+      { id: 'fukuoka-tower-observation-ticket', type: 'ticket', highlightReason: '다자이후 다녀온 뒤 저녁 전망대' },
+    ],
+  },
+};
 
 export function generateStaticParams() {
   return landmarks.map((item) => ({ slug: item.slug }));
@@ -26,13 +62,24 @@ export default async function LandmarkPage({ params }: { params: Promise<{ slug:
   const item = getLandmark((await params).slug);
   if (!item) notFound();
   const city = cities.find((cityItem) => cityItem.slug === item.citySlug)!;
+  const booking = landmarkBooking[item.slug];
+  const ticket = booking ? resolveItem({ id: booking.ticket, type: 'ticket' }) : null;
+  const hotel = booking ? resolveItem({ id: booking.hotel, type: 'hotel' }) : null;
+  const hasRecs = booking ? resolveItems(booking.recs).length > 0 : false;
+  const hasAffiliate = Boolean(ticket || hotel || hasRecs);
+  const barPrimary = ticket ?? hotel;
+  const barSecondary = ticket && hotel ? barLinkFromItem(hotel, { hotel: '호텔 가격 보기' }) : undefined;
+  const stickyBar = barPrimary ? (
+    <BookingStickyBar placement="sticky-landmark" primary={barLinkFromItem(barPrimary)} secondary={barSecondary} />
+  ) : null;
 
   return (
-    <PageShell>
+    <PageShell after={stickyBar}>
       <div className="landmark-page">
       <section className="detail-hero landmark-detail-hero">
         <div>
           <p className="breadcrumb"><Link href="/">홈</Link> / <Link href={`/city/${city.slug}`}>{city.name}</Link> / {item.name}</p>
+          {hasAffiliate && <AffiliateDisclosure scope="page" />}
           <p className="kicker">{item.category} · {item.localName}</p>
           <h1>{item.name},<br />갈지부터 결정하세요</h1>
           <p>{item.summary}</p>
@@ -48,6 +95,15 @@ export default async function LandmarkPage({ params }: { params: Promise<{ slug:
         <div><Clock3 size={19} /><span><strong>권장 체류</strong>{item.duration}</span></div>
         <div><TicketCheck size={19} /><span><strong>예약</strong>{item.booking}</span></div>
       </section>
+
+      {ticket?.kind === 'ticket' && (
+        <div className="bk-factbar-cta" style={{ width: 'min(1080px, calc(100% - 44px))', margin: '14px auto 0' }}>
+          <a className="bk-btn bk-btn--primary bk-btn--lg" {...sponsoredProps({ href: ticket.affiliate.url, provider: ticket.affiliate.provider, item: ticket.id, placement: 'landmark-factbar', tier: 1 })}>
+            <span className="bk-btn__label">{getTicketKind(ticket.id) === 'pass' ? ctaLabels.landmarkFactbar.pass : ctaLabels.landmarkFactbar.timed}</span>
+            <ArrowRight className="bk-btn__arrow" size={18} aria-hidden="true" />
+          </a>
+        </div>
+      )}
 
       <section className="content-section landmark-body">
         <div className="article-column">
@@ -76,39 +132,14 @@ export default async function LandmarkPage({ params }: { params: Promise<{ slug:
             </div>
           </section>
 
-          {item.slug === 'shibuya-sky' && (
+          {booking && hasRecs && (
             <AffiliateRecommendations
-              title="시부야 스카이 및 인근 추천 숙소"
-              description="공식 제휴 판매처에서 실시간 잔여 시간대와 가격을 확인하세요."
-              items={[
-                { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '일몰·야경 인기 시간대 빠른 예매 권장' },
-                { id: 'shibuya-excel-hotel-tokyu', type: 'hotel', highlightReason: '시부야 스카이 관람 후 도보 1분 귀가' },
-                { id: 'tokyo-skytree-combo-ticket', type: 'ticket', highlightReason: '도쿄 대표 랜드마크 비교 티켓' },
-              ]}
-            />
-          )}
-
-          {item.slug === 'usj' && (
-            <AffiliateRecommendations
-              title="유니버설 스튜디오 재팬 티켓 & 파트너 호텔"
-              description="입장권과 익스프레스 패스는 조기 매진될 수 있으니 여행 일정이 정해지면 먼저 확보하세요."
-              items={[
-                { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: '파크 입장 필수 1일 스튜디오 패스' },
-                { id: 'usj-universal-express-pass', type: 'ticket', highlightReason: '대기시간을 획기적으로 줄여주는 익스프레스' },
-                { id: 'park-front-hotel-usj', type: 'hotel', highlightReason: 'USJ 메인 게이트 바로 앞 공식 파트너 호텔' },
-              ]}
-            />
-          )}
-
-          {item.slug === 'dazaifu' && (
-            <AffiliateRecommendations
-              title="다자이후 및 후쿠오카 추천 패스 & 숙소"
-              description="후쿠오카 도심에서 다자이후 왕복 이동에 가장 알맞은 패스와 숙소입니다."
-              items={[
-                { id: 'fukuoka-tourist-city-pass', type: 'ticket', highlightReason: '후쿠오카 시내 + 다자이후 전철/버스 이용권' },
-                { id: 'jr-kyushu-hotel-blossom-hakata-chuo', type: 'hotel', highlightReason: '다자이후 라이너 버스 탑승 하카타역 인근' },
-                { id: 'fukuoka-tower-observation-ticket', type: 'ticket', highlightReason: '다자이후 관람 후 추천 야경 명소' },
-              ]}
+              items={booking.recs}
+              placement="landmark-recs"
+              max={3}
+              kicker={`${item.name} 일정에 맞춘 예약처`}
+              title="입장권과 가까운 숙소, 한 번에 잡아두기"
+              description="날짜가 정해지면 시간대부터 확인하세요. 제휴 링크로 예약해도 가격은 같고, 공식 웹 예매가 더 쌀 수 있으니 같은 조건으로 비교하세요."
             />
           )}
         </div>

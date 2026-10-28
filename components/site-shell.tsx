@@ -34,6 +34,8 @@ export function SiteFooter() {
       </div>
       <div className="footer-links">
         <Link href="/stay">숙소 고르는 법</Link>
+        <Link href="/hotels">도시별 호텔 가격</Link>
+        <Link href="/tickets">입장권·패스 예매처</Link>
         <Link href="/essentials">여행 기본정보</Link>
         <Link href="/guides">핵심 여행 주제글</Link>
         <Link href="/deals">할인 확인법</Link>
@@ -51,11 +53,13 @@ export function SiteFooter() {
   );
 }
 
-export function PageShell({ children }: { children: ReactNode }) {
+/** after: main 바로 뒤에 한 번 렌더할 요소(예: BookingStickyBar). */
+export function PageShell({ children, after }: { children: ReactNode; after?: ReactNode }) {
   return (
     <>
       <SiteHeader />
       <main>{children}</main>
+      {after}
       <SiteFooter />
     </>
   );
