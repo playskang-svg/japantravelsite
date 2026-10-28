@@ -20,24 +20,24 @@ export type Reason = {
   sourceKey?: string;
   /** 사이트 내부 안내 글 */
   guideHref?: string;
+  /** 특정 도시 근거일 때. 다른 도시 페이지에서는 빼고 대체 이유를 쓴다. */
+  cities?: string[];
 };
 
 const CHECKED = '2026-10-27';
 
 export const claimSources = {
-  'agoda-free-cancellation': { label: 'Agoda Partner Hub – EasyCancel 안내', url: 'https://partnerhub.agoda.com/introduction-to-easycancel/', checkedAt: CHECKED },
+  'agoda-free-cancellation': { label: '아고다 이용약관 – 취소 정책', url: 'https://www.agoda.com/ko-kr/info/agoda-policies.html#4', checkedAt: '2026-10-28' },
   'agoda-cashback': { label: '아고다 이용약관(캐시백 리워드 조항)', url: 'https://www.agoda.com/info/agoda-policies.html', checkedAt: CHECKED },
   'klook-mobile-voucher': { label: '클룩 도움말 – 예약확정 이메일', url: 'https://www.klook.com/ko/faq/category-59-question-910/', checkedAt: CHECKED },
   'klook-cancellation': { label: '클룩 도움말 – 예약 취소 및 환불', url: 'https://www.klook.com/ko/faq/category-61-question-934/', checkedAt: CHECKED },
   'klook-coupon': { label: '클룩 도움말 – 쿠폰 코드', url: 'https://www.klook.com/ko/faq/category-63-question-954/', checkedAt: CHECKED },
-  'tripcom-free-cancellation': { label: '트립닷컴 호텔 안내(취소 조건)', url: 'https://kr.trip.com/hotels/tokyo-hotels-list-228/', checkedAt: CHECKED },
   'shibuya-sky-price': { label: 'SHIBUYA SKY 입장권 개정 공식 보도자료(2025-02-27)', url: 'https://www.shibuya-scramble-square.com/assets/pdf/about/20250227scsq.pdf', checkedAt: CHECKED },
   'usj-express-sellout': { label: 'USJ 공식 – 유니버설 익스프레스 패스', url: 'https://www.usj.co.jp/web/ja/jp/tickets/lineup/expresspass', checkedAt: CHECKED },
   'teamlab-timeslot': { label: 'teamLab Planets TOKYO 공식(한국어)', url: 'https://www.teamlab.art/ko/e/planets/', checkedAt: CHECKED },
   'kyoto-season-surge': { label: '교토시관광협회 데이터 월보 2025년 4월·11월', url: 'https://www.kyokanko.or.jp/wp/wp-content/uploads/KTA_monthly_report_202504_iM7sADf.pdf', checkedAt: CHECKED },
-  'sapporo-snowfest': { label: 'さっぽろ雪まつり 공식·홋카이도신문', url: 'https://www.snowfes.com/', checkedAt: CHECKED },
+  'sapporo-snowfest': { label: 'さっぽろ雪まつり 공식', url: 'https://www.snowfes.com/', checkedAt: CHECKED },
   'klook-esim': { label: '클룩 eSIM 공식 페이지(한국어)', url: 'https://www.klook.com/ko/esim/', checkedAt: CHECKED },
-  'same-price': { label: '제휴 운영 원칙', url: '/affiliate-policy', checkedAt: CHECKED },
 } satisfies Record<string, CopySource>;
 
 export type ClaimKey = keyof typeof claimSources;
@@ -47,10 +47,9 @@ export const whyBookNow: Reason[] = [
     id: 'free-cancel',
     set: 'hotel',
     icon: 'ShieldCheck',
-    title: '무료취소 요금으로 먼저 잡아두면 손해가 없습니다',
-    body: "아고다·트립닷컴에서 '무료취소' 표시 요금을 고르면 예약 화면에 적힌 기한까지 취소 수수료가 없습니다. 가격이 내리면 다시 예약하고, 오르면 잡아둔 요금이 이득입니다. 기한과 조건은 숙소·요금제마다 다르니 결제 전 한 번 더 확인하세요.",
+    title: '무료취소 요금으로 먼저 잡아두면 가격이 내려도 다시 예약할 수 있습니다',
+    body: "아고다·트립닷컴에서 '무료취소' 표시 요금을 고르면 예약 확정 메일에 적힌 기한까지 취소 수수료가 없습니다. 가격이 내리면 취소하고 다시 예약하면 됩니다. 다만 무료취소 요금은 환불불가 요금보다 비쌀 수 있고, 기한이 지나면 수수료가 붙습니다. 기한과 조건은 숙소·요금제마다 다르니 결제 전 한 번 더 확인하세요.",
     source: claimSources['agoda-free-cancellation'],
-    extraSources: [claimSources['tripcom-free-cancellation']],
     sourceKey: 'agoda-free-cancellation',
   },
   {
@@ -62,6 +61,7 @@ export const whyBookNow: Reason[] = [
     source: claimSources['kyoto-season-surge'],
     sourceKey: 'kyoto-season-surge',
     guideHref: '/guide/kyoto-sakura-autumn-hotel-price-surge',
+    cities: ['kyoto'],
   },
   {
     id: 'timeslot',
@@ -96,9 +96,7 @@ export const whyBookNow: Reason[] = [
     set: 'all',
     icon: 'BadgeCheck',
     title: '제휴 링크로 예약해도 가격은 같습니다',
-    body: '이 사이트의 제휴 링크로 예약해도 판매처 가격 그대로이며 독자가 내는 추가 비용은 없습니다. 수수료는 판매처가 부담합니다.',
-    source: claimSources['same-price'],
-    sourceKey: 'same-price',
+    body: '이 사이트의 제휴 링크로 예약해도 판매처 화면의 가격 그대로 결제하며, 링크를 거쳤다고 붙는 추가 비용은 없습니다.',
   },
   {
     id: 'cashback',
@@ -119,18 +117,40 @@ export const whyBookNowCompact: Record<ReasonSet, string[]> = {
   ticket: ['timeslot', 'voucher', 'same-price'],
 };
 
-export function getReasons(set: ReasonSet = 'all', variant: 'compact' | 'full' = 'compact'): Reason[] {
+/** compact 에서 도시 한정 이유가 빠질 때 채우는 순서 */
+const compactFallback: Record<ReasonSet, string[]> = {
+  all: ['voucher'],
+  hotel: ['cashback'],
+  ticket: ['ticket-cancel'],
+};
+
+/**
+ * cities 가 있는 이유(예: 교토 객실단가)는 그 도시 페이지와 도시를 정하지 않은 허브에서만 보인다.
+ * citySlug 를 넘기면 다른 도시 근거는 빼고 대체 이유로 채운다.
+ */
+function fitsCity(reason: Reason, citySlug?: string) {
+  return !citySlug || !reason.cities || reason.cities.includes(citySlug);
+}
+
+export function getReasons(set: ReasonSet = 'all', variant: 'compact' | 'full' = 'compact', citySlug?: string): Reason[] {
   if (variant === 'compact') {
-    return whyBookNowCompact[set]
+    const ids = whyBookNowCompact[set];
+    const picked = ids
       .map((id) => whyBookNow.find((r) => r.id === id))
-      .filter((r): r is Reason => Boolean(r));
+      .filter((r): r is Reason => Boolean(r) && fitsCity(r as Reason, citySlug));
+    for (const id of compactFallback[set]) {
+      if (picked.length >= ids.length) break;
+      const extra = whyBookNow.find((r) => r.id === id);
+      if (extra && !picked.includes(extra) && fitsCity(extra, citySlug)) picked.push(extra);
+    }
+    return picked;
   }
-  return whyBookNow.filter((r) => set === 'all' || r.set === set || r.set === 'all');
+  return whyBookNow.filter((r) => (set === 'all' || r.set === set || r.set === 'all') && fitsCity(r, citySlug));
 }
 
 export type TrustProvider = '아고다' | '클룩' | '트립닷컴';
 
-export const providerTrust: Record<TrustProvider, { headline: string; points: string[]; source: CopySource; extraSources?: CopySource[] }> = {
+export const providerTrust: Record<TrustProvider, { headline: string; points: string[]; source?: CopySource; extraSources?: CopySource[] }> = {
   아고다: {
     headline: '무료취소 요금과 캐시백 리워드',
     points: ["'무료취소' 표시 요금은 예약 화면의 기한까지 취소 수수료 없음", '체크아웃 후 캐시백 리워드 신청(기간 내, 앱에서)', '가격·조건은 결제 직전 다시 확인'],
@@ -145,8 +165,7 @@ export const providerTrust: Record<TrustProvider, { headline: string; points: st
   },
   트립닷컴: {
     headline: '요금별 취소 조건 표시',
-    points: ['요금마다 취소 조건을 함께 표시', '같은 호텔도 날짜별로 조건이 다름', '무료취소 요금으로 먼저 잡고 내리면 다시 예약'],
-    source: claimSources['tripcom-free-cancellation'],
+    points: ['요금마다 취소 조건을 함께 표시', '같은 호텔도 날짜·요금제별로 조건이 다름', '무료취소 요금은 환불불가보다 비쌀 수 있으니 차액과 기한을 함께 확인'],
   },
 };
 
@@ -172,8 +191,8 @@ export const cityUrgency: Partial<Record<string, Urgency>> = {
     validUntil: '2027-12-31',
   },
   sapporo: {
-    headline: '2027 삿포로 눈축제 2월 4일~11일 — 시내 숙소는 몇 달 전에 잡으세요',
-    body: '2026년 축제에는 약 253만 9천 명이 다녀갔습니다. 축제 주간 숙소는 무료취소 요금으로 먼저 잡아두고, 가격이 내리면 다시 예약하세요.',
+    headline: '2027 삿포로 눈축제 2월 4일~11일 — 시내 숙소는 일찍 확인하세요',
+    body: '공식 일정은 2027년 2월 4일~11일입니다. 일정이 정해졌다면 무료취소 요금으로 먼저 잡아두고, 가격이 내리면 다시 예약하세요.',
     guideSlug: 'sapporo-snow-festival-hotel-booking-timing',
     source: claimSources['sapporo-snowfest'],
     sourceKey: 'sapporo-snowfest',
@@ -181,7 +200,7 @@ export const cityUrgency: Partial<Record<string, Urgency>> = {
   },
   tokyo: {
     headline: '시부야 스카이는 날짜가 아니라 시간대를 삽니다',
-    body: '20분 단위 지정시간제라 일몰 시간대가 매진되면 살 수 없습니다. 웹 티켓은 입장일 2주 전 0시에 판매가 열리고 입장 전날까지 무료취소됩니다.',
+    body: '20분 단위 지정시간제라 원하는 시간대가 매진되면 살 수 없습니다. 웹 티켓은 입장일 2주 전 0시에 판매가 열리고 입장 전날까지 무료취소됩니다.',
     guideSlug: 'shibuya-sky-official-vs-klook',
     source: claimSources['shibuya-sky-price'],
     sourceKey: 'shibuya-sky-price',
@@ -197,8 +216,8 @@ export const cityUrgency: Partial<Record<string, Urgency>> = {
 
 export const ticketUrgency: Partial<Record<string, { text: string; short: string; source: CopySource; sourceKey: string }>> = {
   'shibuya-sky-ticket': {
-    text: '20분 단위 지정시간제 — 일몰 시간대는 매진되면 살 수 없습니다. 웹 판매는 입장일 2주 전 0시 시작.',
-    short: '일몰 시간대부터 매진',
+    text: '20분 단위 지정시간제 — 원하는 시간대가 매진되면 살 수 없습니다. 웹 판매는 입장일 2주 전 0시 시작.',
+    short: '시간대 매진 시 구매 불가',
     source: claimSources['shibuya-sky-price'],
     sourceKey: 'shibuya-sky-price',
   },
@@ -256,7 +275,7 @@ export function getTicketKind(id: string): TicketKind {
 }
 
 export const ctaLabels = {
-  hotelPrimary: (provider: '아고다' | '트립닷컴' = '아고다') => `${provider} 무료취소 요금 보기`,
+  hotelPrimary: (provider: '아고다' | '트립닷컴' = '아고다') => `${provider} 가격·취소 조건 보기`,
   hotelPrimaryShort: '아고다 가격 보기',
   hotelSecondary: '트립닷컴 가격 비교',
   hotelSecondaryStrip: '트립닷컴 가격도 비교 →',
@@ -311,7 +330,8 @@ export const heroCopy = {
     ticketsKicker: '지정 시간대·수량이 정해진 표부터',
   },
   guide: { stripHeading: '이 글의 결론대로 잡아두기', stripHeadingFallback: '일본 어디를 가든 먼저 잡아둘 것' },
-  hotelsLead: '가격이 내리면 다시 예약하면 되고, 오르면 잡아둔 요금이 이득입니다. 8개 도시 18곳을 공항·역 출구·마지막 일정 기준으로 골랐습니다.',
+  hotelsLead: (cityCount: number, hotelCount: number) =>
+    `무료취소 요금으로 잡아두면 가격이 내려도 다시 예약할 수 있습니다. ${cityCount}개 도시 ${hotelCount}곳을 공항·역 출구·마지막 일정 기준으로 골랐습니다.`,
   ticketsLead: '시부야 스카이·팀랩처럼 입장 시간이 정해진 표는 원하는 시간대가 매진되면 살 수 없습니다. 날짜가 정해진 날 시간대부터 잡으세요.',
 } as const;
 

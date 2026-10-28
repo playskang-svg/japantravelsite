@@ -35,7 +35,7 @@ const quickTopics = [
 
 type Result = { type: string; title: string; description: string; href: string };
 
-export function HomeExplorer() {
+export function HomeExplorer({ afterHero }: { afterHero?: React.ReactNode } = {}) {
   const [query, setQuery] = useState('');
   const [submitted, setSubmitted] = useState('');
 
@@ -93,6 +93,8 @@ export function HomeExplorer() {
         </div>
         <Link className="bk-hero-link" href={heroCopy.home.textLink.href} data-placement="home-hero">{heroCopy.home.textLink.label}</Link>
       </PhotoHero>
+
+      {afterHero}
 
       <div className="content-section" id="search" style={{ paddingTop: 16, paddingBottom: 0 }}>
         <form className="search-panel" onSubmit={(event) => { event.preventDefault(); submit(); }}>

@@ -94,7 +94,7 @@ function HubSection({
           ) : null}
         </header>
       )}
-      <div className={`bk-tiles${columns === 3 ? ' bk-tiles--3' : ''}`}>{children}</div>
+      <div className={`bk-tiles${columns === 3 ? ' bk-tiles--3' : columns === 4 ? ' bk-tiles--4' : ''}`}>{children}</div>
       {bandImage && moreLabel ? (
         <p className="bk-hub__foot">
           <Link className="bk-hub__more" href={moreHref}>
@@ -361,7 +361,7 @@ export default HotelHub;
 /** /deals 예약처 신뢰 블록(SPEC §5-5 providerTrust). 근거 링크는 sponsored 가 아닌 일반 출처 링크다. */
 export function ProviderTrust({
   kicker = '예약처별로 확인된 조건',
-  heading = '아고다·클룩·트립닷컴, 무엇을 믿고 쓰나',
+  heading = '아고다·클룩·트립닷컴, 확인된 조건',
   id = 'provider-trust',
 }: {
   kicker?: string;
@@ -380,7 +380,7 @@ export function ProviderTrust({
       </header>
       <ul className="bk-why__list">
         {entries.map(([provider, trust]) => {
-          const sources = [trust.source, ...(trust.extraSources ?? [])];
+          const sources = [trust.source, ...(trust.extraSources ?? [])].filter((source): source is NonNullable<typeof source> => Boolean(source));
           return (
             <li key={provider} className="bk-why__item">
               <ShieldCheck className="bk-why__icon" size={20} aria-hidden="true" />
@@ -389,6 +389,7 @@ export function ProviderTrust({
                   {provider} · {trust.headline}
                 </h3>
                 <p className="bk-why__body">{trust.points.join(' · ')}</p>
+                {sources.length > 0 ? (
                 <p className="bk-why__source">
                   {sources.map((source, index) => (
                     <span key={source.url}>
@@ -399,6 +400,7 @@ export function ProviderTrust({
                     </span>
                   ))}
                 </p>
+                ) : null}
               </div>
             </li>
           );

@@ -83,7 +83,7 @@ export default function DealsPage() {
 
       <div className="content-section" style={{ paddingTop: 24, paddingBottom: 0 }}>
         <AffiliateDisclosure />
-        <WhyBookNow variant="full" set="all" kicker="할인보다 먼저" heading="할인을 찾기 전에 — 무료취소 요금으로 먼저 잡아두는 쪽이 손해가 없습니다" />
+        <WhyBookNow variant="full" set="all" kicker="할인보다 먼저" heading="할인을 찾기 전에 — 무료취소 요금으로 먼저 잡아두면 가격이 내려도 다시 예약할 수 있습니다" />
       </div>
 
       <section className="content-section deal-method-layout">
@@ -102,7 +102,7 @@ export default function DealsPage() {
 
       <section className="paper-section">
         <div className="content-section">
-          <div className="section-heading"><div><p className="kicker">2026년 9월 1일 확인</p><h2>지금 확인된 공식 할인</h2></div><p className="section-note">예약해도 독자 가격은 같고, 무료취소 요금으로 먼저 잡아둘 수 있는 예약처만 모았습니다.</p></div>
+          <div className="section-heading"><div><p className="kicker">2026년 9월 1일 확인</p><h2>지금 확인된 공식 할인</h2></div><p className="section-note">공식 사이트에서 확인한 할인과 조건입니다. 확인일 이후 바뀔 수 있으니 예약 전 공식 근거를 다시 확인하세요.</p></div>
           <div className="verified-deal-grid">
             {deals.map((deal) => (
               <article key={deal.title}>
@@ -126,7 +126,7 @@ export default function DealsPage() {
           <p className="section-note">이 페이지에는 가격을 적지 않습니다. 버튼을 누르면 판매처의 실시간 가격과 취소 조건이 열립니다.</p>
         </div>
         <TicketHub compact columns={3} ids={pickTicketIds} placement="deals-picks" kicker="시간대·날짜가 먼저 차는 표" heading="입장권·패스" id="deal-picks-tickets" />
-        <HotelHub compact columns={3} ids={pickHotelIds} placement="deals-picks" kicker="무료취소 요금으로 먼저" heading="도시별 편집부 1순위 숙소" id="deal-picks-hotels" />
+        <HotelHub compact columns={4} ids={pickHotelIds} placement="deals-picks" kicker="무료취소 요금으로 먼저" heading="도시별 편집부 1순위 숙소" id="deal-picks-hotels" />
         <ProviderTrust />
       </section>
 

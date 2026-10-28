@@ -51,21 +51,23 @@ export type WhyBookNowProps = {
   variant?: 'compact' | 'full';
   tone?: 'light' | 'dark';
   citySlug?: string;
+  /** 도시 페이지: 다른 도시 근거(예: 교토 객실단가)를 빼기 위한 도시. 긴급성 콜아웃은 띄우지 않는다. */
+  reasonCity?: string;
   set?: ReasonSet;
   heading?: string;
   kicker?: string;
 };
 
-export function WhyBookNow({ variant = 'compact', tone = 'light', citySlug, set = 'all', heading, kicker }: WhyBookNowProps) {
+export function WhyBookNow({ variant = 'compact', tone = 'light', citySlug, reasonCity, set = 'all', heading, kicker }: WhyBookNowProps) {
   const id = useId();
   const titleId = `bk-why-${id.replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const urgency = citySlug ? getCityUrgency(citySlug) : undefined;
-  const reasons = getReasons(set, variant).filter((r) => (variant === 'full' ? Boolean(r.source) : true)).slice(0, variant === 'full' ? 6 : 3);
+  const reasons = getReasons(set, variant, reasonCity ?? citySlug).filter((r) => (variant === 'full' ? Boolean(r.source) : true)).slice(0, variant === 'full' ? 6 : 3);
   if (reasons.length === 0 && !urgency) return null;
 
   const isFull = variant === 'full';
   const className = ['bk-why', `bk-why--${variant}`, tone === 'dark' ? 'bk-why--dark bk-on-dark' : ''].filter(Boolean).join(' ');
-  const resolvedHeading = heading ?? (isFull ? '왜 먼저 잡아두나 — 근거 있는 이유만' : '먼저 잡아두는 이유');
+  const resolvedHeading = heading ?? (isFull ? '먼저 잡아두는 이유(근거 있는 것만)' : '먼저 잡아두는 이유');
 
   return (
     <section className={className} aria-labelledby={titleId}>

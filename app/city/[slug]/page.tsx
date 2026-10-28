@@ -150,7 +150,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           </div>
         ) : (
           <>
-            <WhyBookNow variant="compact" set="hotel" />
+            <WhyBookNow variant="compact" set="hotel" reasonCity={city.slug} />
             <div className="bk-hub-city__list">
               {bookingHotels.map((hotel, index) => (
                 <HotelBookingCard key={hotel.id} hotel={hotel} offers={getHotelOffers(hotel.id)} rank={index + 1} placement="city-hotels" />

@@ -28,7 +28,13 @@ export default function Home() {
 
   return (
     <PageShell after={stickyBar}>
-      <HomeExplorer />
+      <HomeExplorer
+        afterHero={
+          <div className="content-section" style={{ paddingTop: 16, paddingBottom: 0 }}>
+            <AffiliateDisclosure scope="page" />
+          </div>
+        }
+      />
 
       <section className="answer-strip" aria-label="사이트 정보 원칙">
         <span><CheckCircle2 size={15} /> 공식 출처 확인일 표시</span>
@@ -36,10 +42,6 @@ export default function Home() {
         <span><Route size={15} /> 필요하지 않은 선택지도 설명</span>
         <span><BadgeCheck size={15} /> 제휴로 예약해도 가격 동일</span>
       </section>
-
-      <div className="content-section" style={{ paddingTop: 24, paddingBottom: 0 }}>
-        <AffiliateDisclosure scope="page" />
-      </div>
 
       <section className="content-section" id="book-first" data-booking-cta-anchor="" aria-label="지금 예약 가능한 숙소·입장권">
         <HotelHub

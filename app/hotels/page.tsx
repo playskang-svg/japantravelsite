@@ -54,6 +54,8 @@ function structuredData() {
 }
 
 export default function HotelsPage() {
+  const linkedHotels = listLinkedHotels();
+  const linkedCityCount = new Set(linkedHotels.map((hotel) => hotel.citySlug)).size;
   return (
     <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replaceAll('<', '\\u003c') }} />
@@ -68,7 +70,7 @@ export default function HotelsPage() {
         }
         kicker="편집부가 위치로 고른 숙소"
         title="일본 호텔, 무료취소 요금으로 먼저 잡아두세요"
-        lead={heroCopy.hotelsLead}
+        lead={heroCopy.hotelsLead(linkedCityCount, linkedHotels.length)}
       />
 
       <div className="content-section" style={{ paddingTop: 24 }}>
@@ -77,7 +79,7 @@ export default function HotelsPage() {
         <p className="section-note">
           인원·온천·다다미방처럼 방 조건부터 좁히고 싶다면 <Link href="/stay">숙소 고르는 법</Link>을 먼저 보세요.
         </p>
-        <WhyBookNow variant="full" set="hotel" kicker="예약 전에" heading="왜 먼저 잡아두나 — 근거 있는 이유만" />
+        <WhyBookNow variant="full" set="hotel" kicker="예약 전에" heading="먼저 잡아두는 이유(근거 있는 것만)" />
         <HotelHub showCityHeaders placement="hotels-hub" />
 
         <section className="guide-faq" aria-labelledby="hotels-faq-title" style={{ marginTop: 64 }}>

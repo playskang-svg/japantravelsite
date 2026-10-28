@@ -36,7 +36,9 @@
   --bk-typo-grain: rgba(255, 253, 248, .06);
 
   /* 사진 오버레이 */
-  --bk-hero-overlay: linear-gradient(180deg, rgba(14, 36, 41, .30) 0%, rgba(14, 36, 41, .55) 40%, rgba(14, 36, 41, .88) 100%);
+  --bk-hero-overlay: linear-gradient(180deg, rgba(14, 36, 41, .45) 0%, rgba(14, 36, 41, .68) 40%, rgba(14, 36, 41, .92) 100%);
+  --bk-band-overlay: linear-gradient(180deg, rgba(14, 36, 41, .50) 0%, rgba(14, 36, 41, .80) 55%, rgba(14, 36, 41, .94) 100%);
+  --bk-band-overlay-desk: linear-gradient(90deg, rgba(14, 36, 41, .92) 0%, rgba(14, 36, 41, .75) 45%, rgba(14, 36, 41, .25) 85%);
   --bk-hero-overlay-desk: linear-gradient(90deg, rgba(14, 36, 41, .90) 0%, rgba(14, 36, 41, .70) 42%, rgba(14, 36, 41, .15) 78%);
   --bk-img-scrim: linear-gradient(180deg, rgba(14, 36, 41, 0) 50%, rgba(14, 36, 41, .72) 100%);
 
@@ -525,6 +527,20 @@ a[class*='bk-']:focus-visible {
 }
 /* 글 하단(article-column ~700px)은 항상 2열 */
 .bk-tiles.bk-tiles--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* 4장 묶음은 태블릿에서 2x2 (3열이면 1장이 혼자 남는다) */
+@media (min-width: 620px) and (max-width: 899px) {
+  .bk-tiles.bk-tiles--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* 2열 그리드에서 홀수 마지막 카드는 가로형으로 한 줄을 채운다(고아 카드 방지) */
+.bk-tiles--2 > .bk-tile:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+.bk-tiles--2 > .bk-tile:last-child:nth-child(odd) .bk-tile__media { flex: 0 0 40%; aspect-ratio: auto; min-height: 140px; }
+.bk-tiles--2 > .bk-tile:last-child:nth-child(odd) .bk-tile__body { flex: 1 1 0; }
+/* 좁은 화면 2열 타일: 화살표를 빼고 패딩을 줄여 버튼 문구가 잘리지 않게 */
+@media (max-width: 419px) {
+  .bk-tiles--2 .bk-tile__cta { padding: 0 6px; font-size: 13.5px; letter-spacing: -.02em; }
+  .bk-tiles--2 .bk-tile__cta .bk-btn__arrow { display: none; }
+  .bk-tiles--2 .bk-tile__cta .bk-btn__label { overflow: visible; text-overflow: clip; }
+}
 
 /* ───────── TicketBookingCard (full) ───────── */
 
@@ -606,12 +622,13 @@ a[class*='bk-']:focus-visible {
   background: var(--ink);
 }
 .bk-band__img { object-fit: cover; }
-.bk-band::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--bk-hero-overlay); }
+.bk-band::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--bk-band-overlay); }
 .bk-band__copy { position: relative; z-index: 2; padding: 14px 16px; min-width: 0; }
-.bk-band__kicker { margin: 0 0 4px; color: var(--yellow); font-size: 12.5px; font-weight: 800; letter-spacing: .06em; }
+.bk-band__kicker { margin: 0 0 4px; color: var(--yellow); font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
 .bk-band__title { margin: 0; color: var(--white); font-family: var(--bk-serif); font-size: 21px; line-height: 1.3; letter-spacing: -.02em; text-shadow: 0 2px 12px rgba(0, 0, 0, .3); }
 @media (min-width: 900px) {
   .bk-band { height: 220px; }
+  .bk-band::before { background: var(--bk-band-overlay-desk); }
   .bk-band__copy { padding: 24px 28px; }
   .bk-band__title { font-size: 32px; }
 }
@@ -687,7 +704,8 @@ a[class*='bk-']:focus-visible {
 .bk-hero__img { object-fit: cover; object-position: center; }
 .bk-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--bk-hero-overlay); }
 .bk-hero__inner { position: relative; z-index: 2; width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 96px 0 32px; min-width: 0; }
-.bk-hero .bk-hero__kicker { color: var(--yellow); }
+.bk-hero .bk-hero__kicker { color: var(--yellow); text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.bk-hero .breadcrumb { text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
 .bk-hero__title { margin: 0; color: var(--white); font-family: var(--bk-serif); font-size: clamp(30px, 4vw, 52px); line-height: 1.18; letter-spacing: -.03em; text-shadow: 0 2px 18px rgba(0, 0, 0, .25); overflow-wrap: anywhere; }
 .bk-hero__deck { max-width: 560px; margin: 18px 0 0; font-family: var(--bk-serif); font-size: 22px; line-height: 1.35; color: var(--white); }
 .bk-hero__lead { max-width: 620px; margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: rgba(255, 253, 248, .88); }

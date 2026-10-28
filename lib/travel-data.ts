@@ -947,7 +947,7 @@ export const universalTickets: TicketPick[] = [
     category: '교통 패스',
     // 맞는 실사 사진 없음 → 타이포 패널
     fit: '간사이공항에서 교토·신오사카·덴노지로 환승 없이 가는 여행자, 짐이 많거나 늦은 도착편',
-    decision: '공식 안내상 2026년 11월 1일 발매분부터 하루카 편도 할인 티켓 요금이 오르며 적용 요금은 구매일 기준입니다(2026-10-27 확인). 11월 이후 여행이라도 미리 사두면 인상 전 요금이 적용될 수 있으니, 클룩 상품에도 같은 기준인지 유효기간·취소 조건으로 확인하세요.',
+    decision: '공식 안내상 하루카 편도 할인 티켓은 2026년 11월 1일 발매분부터 요금이 개정되며, 적용 요금은 구매일 기준입니다(2026-10-27 확인). 클룩 상품은 유효기간·취소 조건을 공식 상품과 같은 기준으로 비교하세요.',
     caution: '난바 방면은 하루카가 서지 않아 난카이 라피트가 맞습니다. 일본 여권 소지자는 구매 불가이고, 편도 상품이라 돌아올 때는 별도 구매가 필요합니다.',
     official: { label: 'JR서일본 공식 HARUKA 편도 티켓(한국어)', url: 'https://www.westjr.co.jp/travel-information/kr/tickets-passes/oneway/haruka/', checkedAt: '2026-10-27' },
   },
@@ -969,7 +969,7 @@ export const universalTickets: TicketPick[] = [
     fit: '도쿄에서 2~3일간 하루 3회 이상 지하철을 타고, 신주쿠·긴자·아사쿠사·롯폰기처럼 메트로·도에이 역 주변으로 동선이 짜인 여행자',
     decision: '첫 개찰 시점부터 시간 단위로 계산되므로 오후 도착일에 개시하면 다음 날 같은 시각까지 쓸 수 있습니다. 야마노테선(JR) 위주 동선이면 본전이 안 나오니 숙소·명소의 최근접 역이 메트로·도에이인지 먼저 확인하세요.',
     caution: 'JR·사철은 탈 수 없고, 일본 여권 소지자는 구매할 수 없습니다. 클룩 바우처는 공항·시내 지정 교환처에서 실물로 바꿔야 하므로 교환처 운영시간을 확인하세요.',
-    official: { label: '도쿄메트로 공식 여행자용 승차권 안내(한국어)', url: 'https://www.tokyometro.jp/kr/ticket/travel/index.html', checkedAt: '2026-10-27' },
+    official: { label: '도쿄도교통국(도에이) 공식 승차권 안내 — Tokyo Subway Ticket(영문)', url: 'https://www.kotsu.metro.tokyo.jp/eng/tickets/', checkedAt: '2026-10-28' },
   },
 ];
 
