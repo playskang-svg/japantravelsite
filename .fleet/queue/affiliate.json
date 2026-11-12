@@ -4,8 +4,8 @@
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
   "type": "affiliate",
-  "createdAt": "2026-11-10T23:27:19.904Z",
-  "createdBy": "actions/42923101068",
+  "createdAt": "2026-11-12T00:47:16.705Z",
+  "createdBy": "actions/43129597822",
   "networks": [
     "3hoursahead(세시간전) 아고다 숙소",
     "클룩 입장권·패스",
@@ -14,44 +14,73 @@
   "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 예약 시 일정액의 수수료를 받을 수 있습니다.",
   "coupangEnabled": true,
   "slice": {
-    "day": 5,
+    "day": 0,
     "of": 7,
-    "files": 31
+    "files": 39
   },
   "existingLinks": [],
   "productIds": [],
   "barePages": [
-    "content/guides/70s-filial-trip-kyushu-onsen.json",
-    "content/guides/beppu-jigoku-meguri-admission-fee.json",
-    "content/guides/chubu-centrair-airport-to-nagoya-station.json",
-    "content/guides/daegu-japan-flight.json",
-    "content/guides/fukuoka-capsule-hotel-hakata-tenjin.json",
-    "content/guides/fukuoka-tourist-city-pass-guide.json",
-    "content/guides/galaxy-japan-esim-support.json",
-    "content/guides/go-taxi-app-korea-signup.json",
-    "content/guides/goryokaku-tower-admission-fee.json",
-    "content/guides/harukas-observation-deck-discount.json",
-    "content/guides/hiroden-miyajima-ferry-one-day-pass.json",
-    "content/guides/hotel-luggage-storage-before-checkin.json",
-    "content/guides/japan-entry-form-flight-writing.json",
-    "content/guides/japan-esim-call-text-receive-forwarding.json",
-    "content/guides/japan-flight-booking-timing.json",
-    "content/guides/japan-taxfree-refund-method-november-2026.json",
-    "content/guides/japan-trip-packing-checklist.json",
-    "content/guides/kakaopay-paypay-japan-usage.json",
-    "content/guides/kamakura-daibutsu-kotokuin-admission-fee.json",
-    "content/guides/kyoto-summer-humidity-clothing.json",
-    "content/guides/nagasaki-streetcar-day-pass.json",
-    "content/guides/nagoya-castle-admission-fee-2026-increase.json",
-    "content/guides/okinawa-november-weather-what-to-wear.json",
-    "content/guides/osaka-amazing-pass-still-selling.json",
-    "content/guides/osaka-ferry-from-busan.json",
-    "content/guides/sapporo-station-odori-susukino-hotel.json",
-    "content/guides/suntory-kakubin-price-where-to-buy.json",
-    "content/guides/takayama-jinya-admission-fee.json",
-    "content/guides/todaiji-temple-admission-fee-guide.json",
-    "content/guides/tokyo-power-adapter-necessity.json"
+    "content/guides/aso-volcano-safety-status-kumamoto.json",
+    "content/guides/beppu-onsen-tattoo-policy.json",
+    "content/guides/bic-camera-tax-free-coupon-17percent.json",
+    "content/guides/donkihote-cosmetics-popular-categories.json",
+    "content/guides/fukuoka-marine-world-uminonakamichi-guide.json",
+    "content/guides/fukuoka-parents-esim.json",
+    "content/guides/fukuoka-pet-friendly-accommodation.json",
+    "content/guides/fukuoka-subway-oneday-pass-breakeven.json",
+    "content/guides/gimhae-japan-flight.json",
+    "content/guides/ginzan-onsen-day-trip.json",
+    "content/guides/gion-geisha-photography-manner-fine.json",
+    "content/guides/ise-jingu-worship-fee-goto-worship-order.json",
+    "content/guides/japan-esim-not-working-fix.json",
+    "content/guides/japan-filial-trip-70s.json",
+    "content/guides/japan-filial-trip-80s.json",
+    "content/guides/japan-liquid-jelly-carry-on.json",
+    "content/guides/japan-taxfree-item-customs-rule.json",
+    "content/guides/kobe-port-tower-admission-fee.json",
+    "content/guides/kobe-subway-day-pass-transition.json",
+    "content/guides/korea-customs-liquor-taxfree-limit.json",
+    "content/guides/kyoto-sakura-autumn-hotel-price-surge.json",
+    "content/guides/matsuyama-dogo-vs-city-hotel.json",
+    "content/guides/miyajima-ferry-shrine-admission-cost.json",
+    "content/guides/nagasaki-peace-park-atomic-bomb-museum-fee.json",
+    "content/guides/okinawa-expressway-toll-fee.json",
+    "content/guides/okinawa-mosquito-insect-packing.json",
+    "content/guides/osaka-namba-vs-umeda-hotel.json",
+    "content/guides/osaka-ryokan-onsen.json",
+    "content/guides/osaka-summer-heat-clothing.json",
+    "content/guides/osaka-winter-clothing-december-january.json"
   ],
-  "newKeywords": [],
-  "instructions": "# 제휴링크 갱신 — 일본여행\n\n너는 맥에서 무인으로 돌고 있다. 사람에게 물어볼 수 없다.\n\n## 규칙\n\n1. **제휴 URL을 지어내지 않는다.** 새 링크가 필요하면 반드시 아래 명령으로 실제 링크를 받아온다:\n   ```\n   node /home/runner/work/japantravelsite/japantravelsite/_agents/agents/linkmgr/scripts/linkmgr.mjs collect --site japan --kw \"<키워드>\" --coupang\n   ```\n2. 가격·재고를 본문에 단정해 쓰지 않는다. \"현재 39,900원\" 같은 문장은 다음 주에 거짓이 된다.\n   가격대나 조건으로 쓴다 — \"3만 원대\", \"로켓배송 여부는 링크에서 확인\".\n3. 제휴링크를 넣은 글에는 고지 문구가 반드시 있어야 한다:\n   > 이 글에는 제휴 링크가 포함되어 있으며, 예약 시 일정액의 수수료를 받을 수 있습니다.\n4. **한 글에 제휴링크는 최대 4개.** 이미 그만큼 있으면 추가하지 말고 교체만 한다.\n   링크 하나당 본문 700자 이상이어야 한다 — 짧은 글에 여러 개 넣지 않는다.\n5. 글의 흐름과 무관한 자리에 링크를 끼워 넣지 않는다. 독자가 그 상품을 필요로 하는 문단에만 넣는다.\n   링크가 촘촘하면 독자는 광고글로 읽고 되돌아간다.\n6. 커밋하지 않는다. 배포하지 않는다.\n\n## 1. 제휴링크가 없는 글 (31건)\n\n아래 글에는 제휴링크가 하나도 없다. 글 주제에 **자연스럽게 맞는 것만** 붙인다.\n맞는 상품이 없으면 붙이지 않는다 — 억지로 넣은 링크는 이탈률만 올린다.\n\n- `content/guides/70s-filial-trip-kyushu-onsen.json`\n- `content/guides/beppu-jigoku-meguri-admission-fee.json`\n- `content/guides/chubu-centrair-airport-to-nagoya-station.json`\n- `content/guides/daegu-japan-flight.json`\n- `content/guides/fukuoka-capsule-hotel-hakata-tenjin.json`\n- `content/guides/fukuoka-tourist-city-pass-guide.json`\n- `content/guides/galaxy-japan-esim-support.json`\n- `content/guides/go-taxi-app-korea-signup.json`\n- `content/guides/goryokaku-tower-admission-fee.json`\n- `content/guides/harukas-observation-deck-discount.json`\n- `content/guides/hiroden-miyajima-ferry-one-day-pass.json`\n- `content/guides/hotel-luggage-storage-before-checkin.json`\n- `content/guides/japan-entry-form-flight-writing.json`\n- `content/guides/japan-esim-call-text-receive-forwarding.json`\n- `content/guides/japan-flight-booking-timing.json`\n- `content/guides/japan-taxfree-refund-method-november-2026.json`\n- `content/guides/japan-trip-packing-checklist.json`\n- `content/guides/kakaopay-paypay-japan-usage.json`\n- `content/guides/kamakura-daibutsu-kotokuin-admission-fee.json`\n- `content/guides/kyoto-summer-humidity-clothing.json`\n- `content/guides/nagasaki-streetcar-day-pass.json`\n- `content/guides/nagoya-castle-admission-fee-2026-increase.json`\n- `content/guides/okinawa-november-weather-what-to-wear.json`\n- `content/guides/osaka-amazing-pass-still-selling.json`\n- `content/guides/osaka-ferry-from-busan.json`\n- `content/guides/sapporo-station-odori-susukino-hotel.json`\n- `content/guides/suntory-kakubin-price-where-to-buy.json`\n- `content/guides/takayama-jinya-admission-fee.json`\n- `content/guides/todaiji-temple-admission-fee-guide.json`\n- `content/guides/tokyo-power-adapter-necessity.json`\n\n---\n\n끝나면 `git diff --stat` 으로 무엇을 바꿨는지 출력한다."
+  "newKeywords": [
+    {
+      "keyword": "도쿄여행추천",
+      "volume": 1470
+    },
+    {
+      "keyword": "필리핀환전",
+      "volume": 1500
+    },
+    {
+      "keyword": "한국료칸",
+      "volume": 1430
+    },
+    {
+      "keyword": "후쿠오카몬토레호텔",
+      "volume": 1480
+    },
+    {
+      "keyword": "후쿠오카관광",
+      "volume": 1490
+    },
+    {
+      "keyword": "스스키노호텔",
+      "volume": 1470
+    },
+    {
+      "keyword": "대만돈환전",
+      "volume": 1460
+    }
+  ],
+  "instructions": "# 제휴링크 갱신 — 일본여행\n\n너는 맥에서 무인으로 돌고 있다. 사람에게 물어볼 수 없다.\n\n## 규칙\n\n1. **제휴 URL을 지어내지 않는다.** 새 링크가 필요하면 반드시 아래 명령으로 실제 링크를 받아온다:\n   ```\n   node /home/runner/work/japantravelsite/japantravelsite/_agents/agents/linkmgr/scripts/linkmgr.mjs collect --site japan --kw \"<키워드>\" --coupang\n   ```\n2. 가격·재고를 본문에 단정해 쓰지 않는다. \"현재 39,900원\" 같은 문장은 다음 주에 거짓이 된다.\n   가격대나 조건으로 쓴다 — \"3만 원대\", \"로켓배송 여부는 링크에서 확인\".\n3. 제휴링크를 넣은 글에는 고지 문구가 반드시 있어야 한다:\n   > 이 글에는 제휴 링크가 포함되어 있으며, 예약 시 일정액의 수수료를 받을 수 있습니다.\n4. **한 글에 제휴링크는 최대 4개.** 이미 그만큼 있으면 추가하지 말고 교체만 한다.\n   링크 하나당 본문 700자 이상이어야 한다 — 짧은 글에 여러 개 넣지 않는다.\n5. 글의 흐름과 무관한 자리에 링크를 끼워 넣지 않는다. 독자가 그 상품을 필요로 하는 문단에만 넣는다.\n   링크가 촘촘하면 독자는 광고글로 읽고 되돌아간다.\n6. 커밋하지 않는다. 배포하지 않는다.\n\n## 1. 제휴링크가 없는 글 (39건)\n\n아래 글에는 제휴링크가 하나도 없다. 글 주제에 **자연스럽게 맞는 것만** 붙인다.\n맞는 상품이 없으면 붙이지 않는다 — 억지로 넣은 링크는 이탈률만 올린다.\n\n- `content/guides/aso-volcano-safety-status-kumamoto.json`\n- `content/guides/beppu-onsen-tattoo-policy.json`\n- `content/guides/bic-camera-tax-free-coupon-17percent.json`\n- `content/guides/donkihote-cosmetics-popular-categories.json`\n- `content/guides/fukuoka-marine-world-uminonakamichi-guide.json`\n- `content/guides/fukuoka-parents-esim.json`\n- `content/guides/fukuoka-pet-friendly-accommodation.json`\n- `content/guides/fukuoka-subway-oneday-pass-breakeven.json`\n- `content/guides/gimhae-japan-flight.json`\n- `content/guides/ginzan-onsen-day-trip.json`\n- `content/guides/gion-geisha-photography-manner-fine.json`\n- `content/guides/ise-jingu-worship-fee-goto-worship-order.json`\n- `content/guides/japan-esim-not-working-fix.json`\n- `content/guides/japan-filial-trip-70s.json`\n- `content/guides/japan-filial-trip-80s.json`\n- `content/guides/japan-liquid-jelly-carry-on.json`\n- `content/guides/japan-taxfree-item-customs-rule.json`\n- `content/guides/kobe-port-tower-admission-fee.json`\n- `content/guides/kobe-subway-day-pass-transition.json`\n- `content/guides/korea-customs-liquor-taxfree-limit.json`\n- `content/guides/kyoto-sakura-autumn-hotel-price-surge.json`\n- `content/guides/matsuyama-dogo-vs-city-hotel.json`\n- `content/guides/miyajima-ferry-shrine-admission-cost.json`\n- `content/guides/nagasaki-peace-park-atomic-bomb-museum-fee.json`\n- `content/guides/okinawa-expressway-toll-fee.json`\n- `content/guides/okinawa-mosquito-insect-packing.json`\n- `content/guides/osaka-namba-vs-umeda-hotel.json`\n- `content/guides/osaka-ryokan-onsen.json`\n- `content/guides/osaka-summer-heat-clothing.json`\n- `content/guides/osaka-winter-clothing-december-january.json`\n\n## 3. 새로 발굴된 키워드 (7건)\n\ngoldkey 가 새로 찾은 키워드다. 이 주제를 다루는 **기존 글이 이미 있다면**\n그 글에 해당 키워드용 제휴링크가 붙어 있는지 보고, 없으면 붙인다.\n기존 글이 없으면 아무것도 하지 않는다 — 새 글은 postgen 몫이다.\n\n- 도쿄여행추천 (월 1470)\n- 필리핀환전 (월 1500)\n- 한국료칸 (월 1430)\n- 후쿠오카몬토레호텔 (월 1480)\n- 후쿠오카관광 (월 1490)\n- 스스키노호텔 (월 1470)\n- 대만돈환전 (월 1460)\n\n---\n\n끝나면 `git diff --stat` 으로 무엇을 바꿨는지 출력한다."
 }
