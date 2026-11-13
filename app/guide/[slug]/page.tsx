@@ -87,6 +87,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const stripResolved = resolveItems(booking.stripItems).slice(0, 2);
   const stripIds = stripResolved.map((entry) => entry.id);
   const hasStrip = stripResolved.length > 0;
+  // 도시가 정해지지 않은 글의 공통 예약 카드(fallback)는 본문 주제와 무관하므로 본문 뒤로 내린다(2026-11-13 네이버 노출 하락 대응).
+  const stripOnTop = Boolean(item.citySlug);
   const hasRecs = resolveItems(affiliateItems).length > 0;
   const hasAffiliate = hasStrip || hasRecs;
   const barProps = guideBarProps(booking.stripItems);
@@ -284,7 +286,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             {item.heroImage && <GuideFigure image={item.heroImage} />}
             {item.buttons?.map((button) => <GuideCta key={button.href} button={button} />)}
 
-            <BookingStrip id="booking-strip" items={booking.stripItems} heading={booking.stripHeading} placement="guide-strip" />
+            {stripOnTop && <BookingStrip id="booking-strip" items={booking.stripItems} heading={booking.stripHeading} placement="guide-strip" />}
 
             {isEightiesGuide && item.cautions && (
               <section className="senior-caution-section senior-caution-section--early" id="cautions">
@@ -376,6 +378,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             {hasRecs && (
               <AffiliateRecommendations items={affiliateItems} placement="guide-recs" max={4} excludeIds={stripIds} />
             )}
+
+            {!stripOnTop && <BookingStrip id="booking-strip" items={booking.stripItems} heading={booking.stripHeading} placement="guide-strip" />}
 
             {relatedGuides.length > 0 && (
               <section className="related-guide-section" id="related-guides">

@@ -10,6 +10,10 @@ import { PageShell } from '@/components/site-shell';
 import { cities, essentials, landmarks } from '@/lib/travel-data';
 import { priorityGuides } from '@/lib/guides-loader';
 import { ctaLabels, heroCopy } from '@/lib/booking-copy';
+import type { Metadata } from 'next';
+
+// 홈 캐노니컬 누락 보완(2026-11-13).
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 // priorityGuides는 order 오름차순 정렬이라 최신 글이 배열 끝에 있다.
 const latest = priorityGuides.slice(-8).reverse();
