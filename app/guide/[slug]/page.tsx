@@ -9,7 +9,6 @@ import { AffiliateDisclosure } from '@/components/booking/affiliate-disclosure';
 import { BookingStickyBar } from '@/components/booking/booking-sticky-bar';
 import { BookingStrip } from '@/components/booking/booking-strip';
 import { guideBarProps, resolveItems } from '@/components/booking/booking-utils';
-import { GuideTocCard } from '@/components/booking/guide-toc-card';
 import { PageShell } from '@/components/site-shell';
 import { SourceLink } from '@/components/source-link';
 import { getGuideBookingContext } from '@/lib/guide-affiliate-mapping';
@@ -88,7 +87,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const stripIds = stripResolved.map((entry) => entry.id);
   const hasStrip = stripResolved.length > 0;
   // 도시가 정해지지 않은 글의 공통 예약 카드(fallback)는 본문 주제와 무관하므로 본문 뒤로 내린다(2026-11-13 네이버 노출 하락 대응).
-  const stripOnTop = Boolean(item.citySlug);
+  // 2026-11-14 추가 대응: 도시 지정 글도 예약 카드를 '결정 순서'(본문 핵심) 뒤로 내린다. 답·결정 순서가 먼저 보이고 제휴 링크는 그 다음.
+  const stripAfterSteps = Boolean(item.citySlug);
   const hasRecs = resolveItems(affiliateItems).length > 0;
   const hasAffiliate = hasStrip || hasRecs;
   const barProps = guideBarProps(booking.stripItems);
@@ -286,7 +286,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             {item.heroImage && <GuideFigure image={item.heroImage} />}
             {item.buttons?.map((button) => <GuideCta key={button.href} button={button} />)}
 
-            {stripOnTop && <BookingStrip id="booking-strip" items={booking.stripItems} heading={booking.stripHeading} placement="guide-strip" />}
 
             {isEightiesGuide && item.cautions && (
               <section className="senior-caution-section senior-caution-section--early" id="cautions">
@@ -338,6 +337,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               </div>
             </section>
 
+            {stripAfterSteps && <BookingStrip id="booking-strip" items={booking.stripItems} heading={booking.stripHeading} placement="guide-strip" />}
+
             {item.comparison && (
               <section id="compare">
                 <p className="kicker">한눈에 비교</p>
@@ -379,7 +380,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <AffiliateRecommendations items={affiliateItems} placement="guide-recs" max={4} excludeIds={stripIds} />
             )}
 
-            {!stripOnTop && <BookingStrip id="booking-strip" items={booking.stripItems} heading={booking.stripHeading} placement="guide-strip" />}
+            {!stripAfterSteps && <BookingStrip id="booking-strip" items={booking.stripItems} heading={booking.stripHeading} placement="guide-strip" />}
 
             {relatedGuides.length > 0 && (
               <section className="related-guide-section" id="related-guides">
@@ -444,7 +445,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             ))}
             {city && <Link href={`/city/${city.slug}`}>{city.name} 전체 가이드</Link>}
             <Link href="/guides">핵심 주제글 전체</Link>
-            <GuideTocCard item={hasStrip ? booking.stripItems.find((entry) => entry.id === stripIds[0]) : undefined} placement="guide-toc" />
+            {/* 목차 옆 예약 카드는 본문 예약 카드와 같은 상품을 한 번 더 보여줘 제휴 링크만 늘렸다(2026-11-14 제거, 네이버 노출 하락 대응). */}
           </aside>
         </div>
       </article>
