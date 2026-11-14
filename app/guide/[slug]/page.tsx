@@ -9,6 +9,8 @@ import { AffiliateRecommendations } from '@/components/affiliate-recommendations
 import { AffiliateDisclosure } from '@/components/booking/affiliate-disclosure';
 import { CoupangPickCards } from '@/components/coupang-pick-cards';
 import { getCoupangPicks } from '@/lib/coupang-picks';
+import { TravelConnectCard } from '@/components/travelconnect-card';
+import { getTravelConnectPick } from '@/lib/travelconnect-picks';
 import { BookingStickyBar } from '@/components/booking/booking-sticky-bar';
 import { BookingStrip } from '@/components/booking/booking-strip';
 import { guideBarProps, resolveItems } from '@/components/booking/booking-utils';
@@ -96,6 +98,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const hasAffiliate = hasStrip || hasRecs;
   // 쿠팡파트너스(psa1226) 상품 카드: lib/coupang-picks.ts 에 등록된 글만. 본문 중간~결론 앞에 둔다.
   const coupangPicks = getCoupangPicks(item.slug);
+  // 네이버 여행 커넥트 패키지 카드: lib/travelconnect-picks.ts 에 등록된 글만. 상단(핵심 답 바로 아래) 1개 + 결론/FAQ 위 버튼 1개, 같은 URL.
+  const travelConnect = getTravelConnectPick(item.slug);
   const barProps = guideBarProps(booking.stripItems);
   const tocItems = [
     { href: '#answer', label: '핵심 답' },
@@ -268,9 +272,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </nav>
         </div>
 
-        {(hasAffiliate || item.relatedProduct?.coupangCategory || coupangPicks) && (
+        {(hasAffiliate || item.relatedProduct?.coupangCategory || coupangPicks || travelConnect) && (
           <div style={{ width: 'min(950px, calc(100% - 28px))', margin: '0 auto' }}>
-            <AffiliateDisclosure scope="guide" coupang={Boolean(item.relatedProduct?.coupangCategory) || Boolean(coupangPicks)} affiliate={hasAffiliate} />
+            <AffiliateDisclosure scope="guide" coupang={Boolean(item.relatedProduct?.coupangCategory) || Boolean(coupangPicks)} affiliate={hasAffiliate} travelconnect={Boolean(travelConnect)} />
           </div>
         )}
 
@@ -290,6 +294,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
             {item.heroImage && <GuideFigure image={item.heroImage} />}
             {item.buttons?.map((button) => <GuideCta key={button.href} button={button} />)}
+            {travelConnect && <TravelConnectCard pick={travelConnect} variant="top" />}
 
 
             {isEightiesGuide && item.cautions && (
@@ -383,6 +388,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 <ul>{item.mistakes.map((mistake) => <li key={mistake}>{mistake}</li>)}</ul>
               </section>
             )}
+
+            {travelConnect && <TravelConnectCard pick={travelConnect} variant="bottom" />}
 
             {hasRecs && (
               <AffiliateRecommendations items={affiliateItems} placement="guide-recs" max={4} excludeIds={stripIds} />

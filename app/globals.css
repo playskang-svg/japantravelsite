@@ -1867,3 +1867,12 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .coupang-pick-card a { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding: 12px 22px; border-radius: 999px; background: var(--red); color: #fff; font-size: 15px; font-weight: 800; text-decoration: none; }
 .coupang-pick-card a:hover { filter: brightness(.94); }
 .coupang-pick-note { margin: 14px 0 0; color: var(--ink-soft); font-size: 12.5px; }
+
+.tc-card { margin: 24px 0; padding: 18px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); text-align: center; }
+.tc-card__lead { margin: 0 0 12px; font-weight: 700; font-size: 15px; line-height: 1.6; word-break: keep-all; }
+.tc-card__meta { margin: 0 0 14px; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.tc-card__meta strong { font-size: 15px; line-height: 1.45; }
+.tc-card__meta span { color: var(--ink-soft); font-size: 13.5px; }
+.tc-card__meta small { color: var(--ink-soft); font-size: 12.5px; }
+.tc-card__button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 260px; padding: 14px 28px; border-radius: 999px; background: var(--red); color: #fff; font-size: 16px; font-weight: 800; text-decoration: none; box-shadow: 0 6px 16px #d9363e33; }
+.tc-card__button:hover { filter: brightness(.94); }
