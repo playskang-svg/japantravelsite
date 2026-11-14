@@ -30,7 +30,7 @@ export function AffiliateDisclosure({ compact = false, scope = 'page', coupang =
     <aside className="bk-disclosure" aria-label="제휴 고지">
       {coupang ? (
         <p className="bk-disclosure__line">
-          <strong>쿠팡파트너스</strong> 이 글은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+          <strong>쿠팡파트너스</strong> 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
         </p>
       ) : null}
       {affiliate ? (

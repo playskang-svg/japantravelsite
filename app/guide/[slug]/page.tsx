@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import { ArrowRight, Check, CircleAlert, ShieldAlert, TriangleAlert } from 'lucide-react';
 import Image from 'next/image';
@@ -6,6 +7,8 @@ import { notFound } from 'next/navigation';
 import { CoupangProductRecommendations } from '@/components/coupang-product-recommendations';
 import { AffiliateRecommendations } from '@/components/affiliate-recommendations';
 import { AffiliateDisclosure } from '@/components/booking/affiliate-disclosure';
+import { CoupangPickCards } from '@/components/coupang-pick-cards';
+import { getCoupangPicks } from '@/lib/coupang-picks';
 import { BookingStickyBar } from '@/components/booking/booking-sticky-bar';
 import { BookingStrip } from '@/components/booking/booking-strip';
 import { guideBarProps, resolveItems } from '@/components/booking/booking-utils';
@@ -91,6 +94,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const stripAfterSteps = Boolean(item.citySlug);
   const hasRecs = resolveItems(affiliateItems).length > 0;
   const hasAffiliate = hasStrip || hasRecs;
+  // 쿠팡파트너스(psa1226) 상품 카드: lib/coupang-picks.ts 에 등록된 글만. 본문 중간~결론 앞에 둔다.
+  const coupangPicks = getCoupangPicks(item.slug);
   const barProps = guideBarProps(booking.stripItems);
   const tocItems = [
     { href: '#answer', label: '핵심 답' },
@@ -263,9 +268,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </nav>
         </div>
 
-        {(hasAffiliate || item.relatedProduct?.coupangCategory) && (
+        {(hasAffiliate || item.relatedProduct?.coupangCategory || coupangPicks) && (
           <div style={{ width: 'min(950px, calc(100% - 28px))', margin: '0 auto' }}>
-            <AffiliateDisclosure scope="guide" coupang={Boolean(item.relatedProduct?.coupangCategory)} affiliate={hasAffiliate} />
+            <AffiliateDisclosure scope="guide" coupang={Boolean(item.relatedProduct?.coupangCategory) || Boolean(coupangPicks)} affiliate={hasAffiliate} />
           </div>
         )}
 
@@ -359,14 +364,17 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </section>
 
             {item.sections?.map((section, index) => (
-              <section className="guide-detail-section" id={section.id ?? `detail-${index + 1}`} key={section.title}>
-                <p className="kicker">실전 판단 {String(index + 1).padStart(2, '0')}</p>
-                <h2>{section.title}</h2>
-                {section.image && <GuideFigure image={section.image} />}
-                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
-                {section.button && <GuideCta button={section.button} />}
-              </section>
+              <Fragment key={section.title}>
+                <section className="guide-detail-section" id={section.id ?? `detail-${index + 1}`}>
+                  <p className="kicker">실전 판단 {String(index + 1).padStart(2, '0')}</p>
+                  <h2>{section.title}</h2>
+                  {section.image && <GuideFigure image={section.image} />}
+                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+                  {section.button && <GuideCta button={section.button} />}
+                </section>
+                {coupangPicks && coupangPicks.afterSection === index && <CoupangPickCards picks={coupangPicks.picks} />}
+              </Fragment>
             ))}
 
             {item.mistakes && (
