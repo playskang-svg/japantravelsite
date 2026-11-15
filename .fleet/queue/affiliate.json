@@ -4,8 +4,8 @@
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
   "type": "affiliate",
-  "createdAt": "2026-11-14T22:29:40.189Z",
-  "createdBy": "actions/43648139276",
+  "createdAt": "2026-11-15T22:53:40.474Z",
+  "createdBy": "actions/43771528657",
   "networks": [
     "3hoursahead(세시간전) 아고다 숙소",
     "클룩 입장권·패스",
@@ -14,51 +14,85 @@
   "disclosure": "이 글에는 제휴 링크가 포함되어 있으며, 예약 시 일정액의 수수료를 받을 수 있습니다.",
   "coupangEnabled": true,
   "slice": {
-    "day": 2,
+    "day": 3,
     "of": 7,
-    "files": 30
+    "files": 46
   },
-  "existingLinks": [
-    {
-      "file": "content/guides/agoda-cashback-reward-guide.json",
-      "network": "agoda",
-      "label": "아고다/세시간전",
-      "url": "https://www.agoda.com/info/agoda-policies.html"
-    }
-  ],
+  "existingLinks": [],
   "productIds": [],
   "barePages": [
-    "content/guides/agoda-cashback-reward-guide.json",
-    "content/guides/beppu-ropeway-fare.json",
-    "content/guides/dogo-onsen-tattoo-policy.json",
-    "content/guides/donkihote-shopping-list-coupon-refund-2026-11.json",
-    "content/guides/fukuoka-3-person-hotel-room.json",
-    "content/guides/fukuoka-flight-cancellation-insurance.json",
-    "content/guides/hakata-station-hotel-blossom-chuo.json",
-    "content/guides/hakata-station-hotel-pick.json",
-    "content/guides/hakodate-streetcar-day-pass.json",
-    "content/guides/japan-esim-hotspot-tethering.json",
-    "content/guides/japan-medicine-carry-rules.json",
-    "content/guides/japan-pregnant-flight-checklist.json",
-    "content/guides/japan-rental-car-etc-card-expressway-pass.json",
-    "content/guides/kiddyland-vs-sanrio-store-difference.json",
-    "content/guides/kyoto-subway-bus-1day-pass.json",
-    "content/guides/nagano-winter-road-ice-rental-car.json",
-    "content/guides/nagasaki-station-shinchi-hotel.json",
-    "content/guides/nagoya-ise-kintetsu-limited-express-fare.json",
-    "content/guides/namba-nara-kintetsu-train-fare.json",
-    "content/guides/narita-skyliner-vs-nex.json",
-    "content/guides/okinawa-rental-car-accident-guide.json",
-    "content/guides/osaka-earthquake-tourist-safety-guide.json",
-    "content/guides/osaka-hotel-comparison-namba-umeda.json",
-    "content/guides/osaka-namba-onsen-hotel.json",
-    "content/guides/roppongi-hills-vs-shibuya-sky.json",
-    "content/guides/sapporo-onsen-tattoo-hotel.json",
-    "content/guides/tokyo-earthquake-tourist-safety-guide.json",
-    "content/guides/uniqlo-japan-korea-price-compare.json",
-    "content/guides/usj-battery-day.json",
-    "content/keyword-queue.md"
+    "content/guides/70s-filial-trip-tokyo.json",
+    "content/guides/80s-filial-trip-tokyo.json",
+    "content/guides/churaumi-aquarium-admission-fee.json",
+    "content/guides/disneysea-fantasysprings-dpa-guide.json",
+    "content/guides/donkihote-mobile-coupon-tax-free.json",
+    "content/guides/fukuoka-airport-terminal-shuttle.json",
+    "content/guides/fukuoka-earthquake-tourist-safety-guide.json",
+    "content/guides/fukuoka-family-stay-with-kids.json",
+    "content/guides/fukuoka-hakata-vs-tenjin-hotel.json",
+    "content/guides/fukuoka-onsen-ryokan-nearby.json",
+    "content/guides/fukuoka-shopping-canal-city-tenjin-hakata-donki.json",
+    "content/guides/fukuoka-tatami-room-hotel.json",
+    "content/guides/fukuoka-tower-observation-deck-guide.json",
+    "content/guides/glover-garden-admission-fee.json",
+    "content/guides/hakodate-rental-car-necessity.json",
+    "content/guides/hakodate-ropeway-fare-increase.json",
+    "content/guides/himeji-castle-admission-fee-2026-increase.json",
+    "content/guides/inasayama-ropeway-night-view-fare.json",
+    "content/guides/incheon-japan-flight-terminal.json",
+    "content/guides/iphone-japan-esim-setup.json",
+    "content/guides/japan-autumn-foliage-2026-forecast.json",
+    "content/guides/japan-esim-3n4d-data.json",
+    "content/guides/japan-exchange-3n4d-how-much.json",
+    "content/guides/japan-meat-product-customs-ban.json",
+    "content/guides/japan-sim-tray-eject-alternative.json",
+    "content/guides/japan-sim-vs-esim-tradeoffs.json",
+    "content/guides/japan-tap-water-shower-filter.json",
+    "content/guides/jigokudani-altitude-sickness-nagano.json",
+    "content/guides/kenrokuen-garden-admission-fee-hours.json",
+    "content/guides/kobe-maya-night-view-cable-car-fare.json"
   ],
-  "newKeywords": [],
-  "instructions": "# 제휴링크 갱신 — 일본여행\n\n너는 맥에서 무인으로 돌고 있다. 사람에게 물어볼 수 없다.\n\n## 규칙\n\n1. **제휴 URL을 지어내지 않는다.** 새 링크가 필요하면 반드시 아래 명령으로 실제 링크를 받아온다:\n   ```\n   node /home/runner/work/japantravelsite/japantravelsite/_agents/agents/linkmgr/scripts/linkmgr.mjs collect --site japan --kw \"<키워드>\" --coupang\n   ```\n2. 가격·재고를 본문에 단정해 쓰지 않는다. \"현재 39,900원\" 같은 문장은 다음 주에 거짓이 된다.\n   가격대나 조건으로 쓴다 — \"3만 원대\", \"로켓배송 여부는 링크에서 확인\".\n3. 제휴링크를 넣은 글에는 고지 문구가 반드시 있어야 한다:\n   > 이 글에는 제휴 링크가 포함되어 있으며, 예약 시 일정액의 수수료를 받을 수 있습니다.\n4. **한 글에 제휴링크는 최대 4개.** 이미 그만큼 있으면 추가하지 말고 교체만 한다.\n   링크 하나당 본문 700자 이상이어야 한다 — 짧은 글에 여러 개 넣지 않는다.\n5. 글의 흐름과 무관한 자리에 링크를 끼워 넣지 않는다. 독자가 그 상품을 필요로 하는 문단에만 넣는다.\n   링크가 촘촘하면 독자는 광고글로 읽고 되돌아간다.\n6. 커밋하지 않는다. 배포하지 않는다.\n\n## 1. 제휴링크가 없는 글 (30건)\n\n아래 글에는 제휴링크가 하나도 없다. 글 주제에 **자연스럽게 맞는 것만** 붙인다.\n맞는 상품이 없으면 붙이지 않는다 — 억지로 넣은 링크는 이탈률만 올린다.\n\n- `content/guides/agoda-cashback-reward-guide.json`\n- `content/guides/beppu-ropeway-fare.json`\n- `content/guides/dogo-onsen-tattoo-policy.json`\n- `content/guides/donkihote-shopping-list-coupon-refund-2026-11.json`\n- `content/guides/fukuoka-3-person-hotel-room.json`\n- `content/guides/fukuoka-flight-cancellation-insurance.json`\n- `content/guides/hakata-station-hotel-blossom-chuo.json`\n- `content/guides/hakata-station-hotel-pick.json`\n- `content/guides/hakodate-streetcar-day-pass.json`\n- `content/guides/japan-esim-hotspot-tethering.json`\n- `content/guides/japan-medicine-carry-rules.json`\n- `content/guides/japan-pregnant-flight-checklist.json`\n- `content/guides/japan-rental-car-etc-card-expressway-pass.json`\n- `content/guides/kiddyland-vs-sanrio-store-difference.json`\n- `content/guides/kyoto-subway-bus-1day-pass.json`\n- `content/guides/nagano-winter-road-ice-rental-car.json`\n- `content/guides/nagasaki-station-shinchi-hotel.json`\n- `content/guides/nagoya-ise-kintetsu-limited-express-fare.json`\n- `content/guides/namba-nara-kintetsu-train-fare.json`\n- `content/guides/narita-skyliner-vs-nex.json`\n- `content/guides/okinawa-rental-car-accident-guide.json`\n- `content/guides/osaka-earthquake-tourist-safety-guide.json`\n- `content/guides/osaka-hotel-comparison-namba-umeda.json`\n- `content/guides/osaka-namba-onsen-hotel.json`\n- `content/guides/roppongi-hills-vs-shibuya-sky.json`\n- `content/guides/sapporo-onsen-tattoo-hotel.json`\n- `content/guides/tokyo-earthquake-tourist-safety-guide.json`\n- `content/guides/uniqlo-japan-korea-price-compare.json`\n- `content/guides/usj-battery-day.json`\n- `content/keyword-queue.md`\n\n## 2. 이미 붙어 있는 제휴링크 (1건 — 아고다/세시간전 1건)\n\n아래 링크가 걸린 문단을 확인한다. **품절·단종된 상품을 가리키는 문장**이 있으면\nlinkmgr 로 대체 상품을 받아 교체한다. 대체할 것이 없으면 그 링크와 상품 설명을 걷어낸다.\n\n가격·재고를 단정한 문장(\"현재 O원\", \"품절 임박\", \"단 O개 남음\")은 전부 조건 표현으로 바꾼다.\n\n- `content/guides/agoda-cashback-reward-guide.json` — 아고다/세시간전\n\n---\n\n끝나면 `git diff --stat` 으로 무엇을 바꿨는지 출력한다."
+  "newKeywords": [
+    {
+      "keyword": "후쿠오카관광",
+      "volume": 1430
+    },
+    {
+      "keyword": "달러환전우대",
+      "volume": 1430
+    },
+    {
+      "keyword": "도쿄여행추천",
+      "volume": 1400
+    },
+    {
+      "keyword": "국내온천추천",
+      "volume": 1370
+    },
+    {
+      "keyword": "대만돈환전",
+      "volume": 1410
+    },
+    {
+      "keyword": "한국료칸",
+      "volume": 1430
+    },
+    {
+      "keyword": "후쿠오카몬토레호텔",
+      "volume": 1410
+    },
+    {
+      "keyword": "유성봉명동맛집",
+      "volume": 1500
+    },
+    {
+      "keyword": "중국돈환전",
+      "volume": 1450
+    },
+    {
+      "keyword": "동해온천",
+      "volume": 1410
+    }
+  ],
+  "instructions": "# 제휴링크 갱신 — 일본여행\n\n너는 맥에서 무인으로 돌고 있다. 사람에게 물어볼 수 없다.\n\n## 규칙\n\n1. **제휴 URL을 지어내지 않는다.** 새 링크가 필요하면 반드시 아래 명령으로 실제 링크를 받아온다:\n   ```\n   node /home/runner/work/japantravelsite/japantravelsite/_agents/agents/linkmgr/scripts/linkmgr.mjs collect --site japan --kw \"<키워드>\" --coupang\n   ```\n2. 가격·재고를 본문에 단정해 쓰지 않는다. \"현재 39,900원\" 같은 문장은 다음 주에 거짓이 된다.\n   가격대나 조건으로 쓴다 — \"3만 원대\", \"로켓배송 여부는 링크에서 확인\".\n3. 제휴링크를 넣은 글에는 고지 문구가 반드시 있어야 한다:\n   > 이 글에는 제휴 링크가 포함되어 있으며, 예약 시 일정액의 수수료를 받을 수 있습니다.\n4. **한 글에 제휴링크는 최대 4개.** 이미 그만큼 있으면 추가하지 말고 교체만 한다.\n   링크 하나당 본문 700자 이상이어야 한다 — 짧은 글에 여러 개 넣지 않는다.\n5. 글의 흐름과 무관한 자리에 링크를 끼워 넣지 않는다. 독자가 그 상품을 필요로 하는 문단에만 넣는다.\n   링크가 촘촘하면 독자는 광고글로 읽고 되돌아간다.\n6. 커밋하지 않는다. 배포하지 않는다.\n\n## 1. 제휴링크가 없는 글 (46건)\n\n아래 글에는 제휴링크가 하나도 없다. 글 주제에 **자연스럽게 맞는 것만** 붙인다.\n맞는 상품이 없으면 붙이지 않는다 — 억지로 넣은 링크는 이탈률만 올린다.\n\n- `content/guides/70s-filial-trip-tokyo.json`\n- `content/guides/80s-filial-trip-tokyo.json`\n- `content/guides/churaumi-aquarium-admission-fee.json`\n- `content/guides/disneysea-fantasysprings-dpa-guide.json`\n- `content/guides/donkihote-mobile-coupon-tax-free.json`\n- `content/guides/fukuoka-airport-terminal-shuttle.json`\n- `content/guides/fukuoka-earthquake-tourist-safety-guide.json`\n- `content/guides/fukuoka-family-stay-with-kids.json`\n- `content/guides/fukuoka-hakata-vs-tenjin-hotel.json`\n- `content/guides/fukuoka-onsen-ryokan-nearby.json`\n- `content/guides/fukuoka-shopping-canal-city-tenjin-hakata-donki.json`\n- `content/guides/fukuoka-tatami-room-hotel.json`\n- `content/guides/fukuoka-tower-observation-deck-guide.json`\n- `content/guides/glover-garden-admission-fee.json`\n- `content/guides/hakodate-rental-car-necessity.json`\n- `content/guides/hakodate-ropeway-fare-increase.json`\n- `content/guides/himeji-castle-admission-fee-2026-increase.json`\n- `content/guides/inasayama-ropeway-night-view-fare.json`\n- `content/guides/incheon-japan-flight-terminal.json`\n- `content/guides/iphone-japan-esim-setup.json`\n- `content/guides/japan-autumn-foliage-2026-forecast.json`\n- `content/guides/japan-esim-3n4d-data.json`\n- `content/guides/japan-exchange-3n4d-how-much.json`\n- `content/guides/japan-meat-product-customs-ban.json`\n- `content/guides/japan-sim-tray-eject-alternative.json`\n- `content/guides/japan-sim-vs-esim-tradeoffs.json`\n- `content/guides/japan-tap-water-shower-filter.json`\n- `content/guides/jigokudani-altitude-sickness-nagano.json`\n- `content/guides/kenrokuen-garden-admission-fee-hours.json`\n- `content/guides/kobe-maya-night-view-cable-car-fare.json`\n\n## 3. 새로 발굴된 키워드 (10건)\n\ngoldkey 가 새로 찾은 키워드다. 이 주제를 다루는 **기존 글이 이미 있다면**\n그 글에 해당 키워드용 제휴링크가 붙어 있는지 보고, 없으면 붙인다.\n기존 글이 없으면 아무것도 하지 않는다 — 새 글은 postgen 몫이다.\n\n- 후쿠오카관광 (월 1430)\n- 달러환전우대 (월 1430)\n- 도쿄여행추천 (월 1400)\n- 국내온천추천 (월 1370)\n- 대만돈환전 (월 1410)\n- 한국료칸 (월 1430)\n- 후쿠오카몬토레호텔 (월 1410)\n- 유성봉명동맛집 (월 1500)\n- 중국돈환전 (월 1450)\n- 동해온천 (월 1410)\n\n---\n\n끝나면 `git diff --stat` 으로 무엇을 바꿨는지 출력한다."
 }
