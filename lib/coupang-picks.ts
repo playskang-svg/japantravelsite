@@ -74,6 +74,12 @@ export const COUPANG_PICKS: Record<string, CoupangPickConfig> = {
       { key: 'multi', lead: "휴대폰·보조배터리를 한 콘센트에서 함께 충전한다면 USB 포트가 있는 멀티어댑터를 비교해 보세요." },
     ],
   },
+  'japan-onsen-trip-first-timer-guide': {
+    afterSection: 5,
+    picks: [
+      { key: 'toiletry', lead: "온천에 가져갈 작은 수건과 세면용품을 따로 담아 두려면 파우치 크기와 구성을 비교해 보세요." },
+    ],
+  },
   'japan-luggage-weight-check': {
     afterSection: 0,
     picks: [

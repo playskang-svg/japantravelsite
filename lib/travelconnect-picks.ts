@@ -41,6 +41,30 @@ export const TRAVELCONNECT_PICKS: Record<string, TravelConnectPick> = {
     duration: '3박 4일',
     lead: '쇼핑 동선을 짰다면 항공·숙소를 어디서 예약할지 정할 차례입니다. 온천과 쇼핑을 함께 넣은 후쿠오카·규슈 패키지를 비교해 보세요.',
   },
+  'japan-onsen-trip-first-timer-guide': {
+    href: 'https://naver.me/GsBIs88L',
+    name: '오이타·규슈·후쿠오카 4일 호텔·온천·라라포트 자유쇼핑',
+    price: 872903,
+    departure: '2026-12-07',
+    duration: '3박 4일',
+    lead: '온천 숙박을 일정에 넣고 싶은데 직접 짜기 부담스럽다면, 온천 2박이 들어간 규슈 패키지 일정표를 비교해 보세요.',
+  },
+  'fukuoka-package-tour-checklist-cancellation': {
+    href: 'https://naver.me/GsBIs88L',
+    name: '오이타·규슈·후쿠오카 4일 호텔·온천·라라포트 자유쇼핑',
+    price: 872903,
+    departure: '2026-12-07',
+    duration: '3박 4일',
+    lead: '숙박지와 포함 항목, 취소 규정을 체크했다면 실제 상품 상세에서 같은 기준으로 읽어 보세요. 이 글에서 예로 든 상품입니다.',
+  },
+  'osaka-package-tour-3n4d-what-included': {
+    href: 'https://naver.me/5o0zxzta',
+    name: '김포출발 간사이 교토·고베·나라·오사카 4일',
+    price: 806550,
+    departure: '2026-12-07',
+    duration: '3박 4일',
+    lead: '도시 수와 포함 문구를 기준으로 비교해 봤다면, 이 글에서 예로 든 3박4일 상품의 상세 일정을 직접 확인해 보세요.',
+  },
 };
 
 export function getTravelConnectPick(slug: string) {
