@@ -467,10 +467,34 @@ function baseCandidates(guide: Guide, citySlug: string | undefined) {
  */
 export function getAffiliateRecommendationsForGuide(guide: Guide): GuideAffiliateItem[] {
   const citySlug = resolveGuideCity(guide);
+  const essentials = departureEssentialsForGuide(guide, citySlug);
+  if (essentials) return essentials;
   const candidates = dedupe(baseCandidates(guide, citySlug)).filter(hasLink);
   // 후보에 한 종류만 있을 때 섞을 수 있도록, 같은 도시(없으면 일본 전역) 기본값을 예비로 둔다.
   const reserve = [...((citySlug && cityDefaults[citySlug]) || []), ...allJapanDefaults].filter(hasLink);
   return pickMixed(candidates, reserve);
+}
+
+/**
+ * 도시가 없는 정보형 글(면세·결제·준비물·택시 앱 등)은 읽는 사람이 호텔·테마파크를 찾는 게 아니라
+ * 출국 전에 챙길 것을 확인하는 중이다. 이런 글에 USJ·시부야 스카이·신주쿠 호텔 기본값이 붙으면
+ * 상품이 글과 맞지 않아 클릭만 늘고 예약으로 이어지지 않는다(WO-261116-1535-travel-rev).
+ * 직접 고른(custom) 글은 그대로 두고, 이런 글에는 출국·도착 직후 필요한 상품만 보여준다.
+ */
+const departureEssentialsCategories = new Set(['환전·결제', '준비물', '수하물·기내', '교통 패스']);
+const departureEssentials: GuideAffiliateItem[] = [
+  { id: 'japan-esim-klook', type: 'ticket', highlightReason: '출국 전에 사 두면 도착 즉시 쓰는 일본 eSIM' },
+  { id: 'japan-haruka-kansai-airport-express', type: 'ticket', highlightReason: '간사이공항 → 오사카·교토 JR 하루카 편도' },
+  { id: 'japan-keisei-skyliner', type: 'ticket', highlightReason: '나리타공항 → 닛포리·우에노 스카이라이너 편도' },
+  { id: 'japan-tokyo-subway-ticket', type: 'ticket', highlightReason: '도쿄 지하철 무제한 승차권, 도착 후 이동 한 번에' },
+];
+
+function departureEssentialsForGuide(guide: Guide, citySlug: string | undefined): GuideAffiliateItem[] | null {
+  if (citySlug || customGuideMap[guide.slug]) return null;
+  if (!departureEssentialsCategories.has(guide.category)) return null;
+  const boost = categoryBoost(guide, citySlug);
+  const picked = dedupe([...boost, ...departureEssentials]).filter(hasLink).slice(0, MAX_RECOMMENDATIONS);
+  return picked.length >= 2 ? picked : null;
 }
 
 const ticketFirstCategories = new Set(['입장권', '교통 패스', '통신', '공항 이동', '항공권']);
@@ -483,6 +507,8 @@ const ticketFirstCategories = new Set(['입장권', '교통 패스', '통신', '
 export function getTopPicksForGuide(guide: Guide): GuideAffiliateItem[] {
   const items = getAffiliateRecommendationsForGuide(guide);
   const citySlug = resolveGuideCity(guide);
+  const essentials = departureEssentialsForGuide(guide, citySlug);
+  if (essentials) return essentials.slice(0, 2);
   const pool = dedupe([...items, ...((citySlug && cityDefaults[citySlug]) || []), ...allJapanDefaults]).filter(hasLink);
   const hotel = pool.find((i) => i.type === 'hotel');
   const ticket = pool.find((i) => i.type === 'ticket');
