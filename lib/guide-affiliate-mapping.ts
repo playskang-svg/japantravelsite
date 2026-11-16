@@ -481,7 +481,7 @@ export function getAffiliateRecommendationsForGuide(guide: Guide): GuideAffiliat
  * 상품이 글과 맞지 않아 클릭만 늘고 예약으로 이어지지 않는다(WO-261116-1535-travel-rev).
  * 직접 고른(custom) 글은 그대로 두고, 이런 글에는 출국·도착 직후 필요한 상품만 보여준다.
  */
-const departureEssentialsCategories = new Set(['환전·결제', '준비물', '수하물·기내', '교통 패스']);
+const departureEssentialsCategories = new Set(['환전·결제', '준비물', '수하물·기내', '교통 패스', '통신']);
 const departureEssentials: GuideAffiliateItem[] = [
   { id: 'japan-esim-klook', type: 'ticket', highlightReason: '출국 전에 사 두면 도착 즉시 쓰는 일본 eSIM' },
   { id: 'japan-haruka-kansai-airport-express', type: 'ticket', highlightReason: '간사이공항 → 오사카·교토 JR 하루카 편도' },
