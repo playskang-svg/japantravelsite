@@ -9,10 +9,12 @@ type Props = {
   affiliate?: boolean;
   /** 네이버 여행 커넥트 패키지 카드가 있는 글 */
   travelconnect?: boolean;
+  /** 네이버 쇼핑 커넥트 상품 카드가 있는 글(eSIM 등) */
+  shoppingconnect?: boolean;
 };
 
 /** 제휴 고지(SPEC §3-7). 페이지의 첫 제휴 링크보다 DOM·시각 모두 위에 둔다. 접지 않는다. */
-export function AffiliateDisclosure({ compact = false, scope = 'page', coupang = false, affiliate = true, travelconnect = false }: Props) {
+export function AffiliateDisclosure({ compact = false, scope = 'page', coupang = false, affiliate = true, travelconnect = false, shoppingconnect = false }: Props) {
   const subject = scope === 'guide' ? '이 글' : '이 페이지';
 
   if (compact) {
@@ -26,7 +28,7 @@ export function AffiliateDisclosure({ compact = false, scope = 'page', coupang =
     );
   }
 
-  if (!coupang && !affiliate && !travelconnect) return null;
+  if (!coupang && !affiliate && !travelconnect && !shoppingconnect) return null;
 
   return (
     <aside className="bk-disclosure" aria-label="제휴 고지">
@@ -38,6 +40,11 @@ export function AffiliateDisclosure({ compact = false, scope = 'page', coupang =
       {travelconnect ? (
         <p className="bk-disclosure__line">
           <strong>네이버 여행 커넥트</strong> 네이버 여행 커넥트 활동의 일환으로 예약·이용 완료 시 수수료를 받을 수 있습니다.
+        </p>
+      ) : null}
+      {shoppingconnect ? (
+        <p className="bk-disclosure__line">
+          <strong>네이버 쇼핑 커넥트</strong> 네이버 쇼핑 커넥트 활동의 일환으로 구매 완료 시 수수료를 받을 수 있습니다.
         </p>
       ) : null}
       {affiliate ? (

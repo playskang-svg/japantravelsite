@@ -11,6 +11,8 @@ import { CoupangPickCards } from '@/components/coupang-pick-cards';
 import { getCoupangPicks } from '@/lib/coupang-picks';
 import { TravelConnectCard } from '@/components/travelconnect-card';
 import { getTravelConnectPick } from '@/lib/travelconnect-picks';
+import { ShoppingConnectCard } from '@/components/shoppingconnect-card';
+import { getShoppingConnectPick } from '@/lib/shoppingconnect-picks';
 import { BookingStickyBar } from '@/components/booking/booking-sticky-bar';
 import { BookingStrip } from '@/components/booking/booking-strip';
 import { guideBarProps, resolveItems } from '@/components/booking/booking-utils';
@@ -100,6 +102,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const coupangPicks = getCoupangPicks(item.slug);
   // 네이버 여행 커넥트 패키지 카드: lib/travelconnect-picks.ts 에 등록된 글만. 상단(핵심 답 바로 아래) 1개 + 결론/FAQ 위 버튼 1개, 같은 URL.
   const travelConnect = getTravelConnectPick(item.slug);
+  // 네이버 쇼핑 커넥트 eSIM 카드: lib/shoppingconnect-picks.ts 에 등록된 글만. 하단 추천 바로 위 1개.
+  const shoppingConnect = getShoppingConnectPick(item.slug);
   const barProps = guideBarProps(booking.stripItems);
   const tocItems = [
     { href: '#answer', label: '핵심 답' },
@@ -272,9 +276,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </nav>
         </div>
 
-        {(hasAffiliate || item.relatedProduct?.coupangCategory || coupangPicks || travelConnect) && (
+        {(hasAffiliate || item.relatedProduct?.coupangCategory || coupangPicks || travelConnect || shoppingConnect) && (
           <div style={{ width: 'min(950px, calc(100% - 28px))', margin: '0 auto' }}>
-            <AffiliateDisclosure scope="guide" coupang={Boolean(item.relatedProduct?.coupangCategory) || Boolean(coupangPicks)} affiliate={hasAffiliate} travelconnect={Boolean(travelConnect)} />
+            <AffiliateDisclosure scope="guide" coupang={Boolean(item.relatedProduct?.coupangCategory) || Boolean(coupangPicks)} affiliate={hasAffiliate} travelconnect={Boolean(travelConnect)} shoppingconnect={Boolean(shoppingConnect)} />
           </div>
         )}
 
@@ -390,6 +394,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             )}
 
             {travelConnect && <TravelConnectCard pick={travelConnect} variant="bottom" />}
+
+            {shoppingConnect && <ShoppingConnectCard pick={shoppingConnect} />}
 
             {hasRecs && (
               <AffiliateRecommendations items={affiliateItems} placement="guide-recs" max={4} excludeIds={stripIds} />
