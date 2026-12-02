@@ -1,13 +1,13 @@
 {
   "site": "japan",
-  "scoredAt": "2026-12-01T08:35:20.629Z",
+  "scoredAt": "2026-12-02T15:10:25.922Z",
   "rows": [
     {
       "keyword": "강원도온천호텔",
       "from": "료칸",
-      "volume": 1400,
+      "volume": 1410,
       "volumePc": 260,
-      "volumeMobile": 1140,
+      "volumeMobile": 1150,
       "adComp": "높음",
       "adDepth": 10,
       "hasWebBlock": true,
@@ -15,45 +15,26 @@
         [
           "korean.visitkorea.or.kr",
           1
+        ],
+        [
+          "www.expedia.co.kr",
+          4
         ]
       ],
       "bigCount": 0,
-      "targeted": 2,
+      "targeted": 3,
       "ourRank": null,
-      "domainCount": 1,
+      "domainCount": 2,
       "grade": "1위가능",
       "why": "1위 관공서(korean.visitkorea.or.kr) — 신청 절차만 있고 비용·준비물·소요시간을 정리해주지 않는다. 실용 콘텐츠로 비집을 수 있다.",
       "incumbent": "관공서"
     },
     {
-      "keyword": "양념게장맛집",
-      "from": "환전",
-      "volume": 1480,
-      "volumePc": 110,
-      "volumeMobile": 1370,
-      "adComp": "높음",
-      "adDepth": 10,
-      "hasWebBlock": true,
-      "top": [
-        [
-          "itour.incheon.go.kr",
-          1
-        ]
-      ],
-      "bigCount": 0,
-      "targeted": 2,
-      "ourRank": null,
-      "domainCount": 1,
-      "grade": "1위가능",
-      "why": "1위 관공서(itour.incheon.go.kr) — 신청 절차만 있고 비용·준비물·소요시간을 정리해주지 않는다. 실용 콘텐츠로 비집을 수 있다.",
-      "incumbent": "관공서"
-    },
-    {
       "keyword": "태국바트환전",
       "from": "환전",
-      "volume": 1350,
-      "volumePc": 210,
-      "volumeMobile": 1140,
+      "volume": 1380,
+      "volumePc": 220,
+      "volumeMobile": 1160,
       "adComp": "중간",
       "adDepth": 3,
       "hasWebBlock": true,
@@ -64,12 +45,43 @@
         ]
       ],
       "bigCount": 1,
-      "targeted": 2,
+      "targeted": 3,
       "ourRank": null,
       "domainCount": 1,
       "grade": "1위가능",
       "why": "1위 백과(namu.wiki) — 정의만 있고 실행 정보가 없다.",
       "incumbent": "백과"
+    },
+    {
+      "keyword": "후쿠오카특가",
+      "from": "일본여행",
+      "volume": 1350,
+      "volumePc": 340,
+      "volumeMobile": 1010,
+      "adComp": "높음",
+      "adDepth": 10,
+      "hasWebBlock": true,
+      "top": [
+        [
+          "www.skyscanner.co.kr",
+          1
+        ],
+        [
+          "flyit.co.kr",
+          2
+        ],
+        [
+          "www.tikitikit.kr",
+          6
+        ]
+      ],
+      "bigCount": 0,
+      "targeted": 0,
+      "ourRank": null,
+      "domainCount": 3,
+      "grade": "1위가능",
+      "why": "질의어를 정면으로 겨냥한 글이 없다 · 1위 전문사이트(www.skyscanner.co.kr)",
+      "incumbent": "전문사이트"
     },
     {
       "keyword": "둔산맛집",
@@ -95,11 +107,54 @@
       "incumbent": "전문사이트"
     },
     {
+      "keyword": "한국료칸",
+      "from": "료칸",
+      "volume": 1460,
+      "volumePc": 390,
+      "volumeMobile": 1070,
+      "adComp": "높음",
+      "adDepth": 10,
+      "hasWebBlock": true,
+      "top": [
+        [
+          "ko.wikipedia.org",
+          1
+        ],
+        [
+          "korean.visitkorea.or.kr",
+          1
+        ],
+        [
+          "www.booking.com",
+          1
+        ],
+        [
+          "www.expedia.co.kr",
+          3
+        ],
+        [
+          "kr.hotels.com",
+          3
+        ],
+        [
+          "namu.wiki",
+          4
+        ]
+      ],
+      "bigCount": 2,
+      "targeted": 2,
+      "ourRank": null,
+      "domainCount": 6,
+      "grade": "1위가능",
+      "why": "1위 백과(ko.wikipedia.org) — 정의만 있고 실행 정보가 없다.",
+      "incumbent": "백과"
+    },
+    {
       "keyword": "후쿠오카몬토레호텔",
       "from": "료칸",
-      "volume": 1380,
+      "volume": 1370,
       "volumePc": 310,
-      "volumeMobile": 1070,
+      "volumeMobile": 1060,
       "adComp": "중간",
       "adDepth": 8,
       "hasWebBlock": true,
@@ -109,38 +164,7 @@
           1
         ],
         [
-          "kr.trip.com",
-          2
-        ],
-        [
           "www.agoda.com",
-          4
-        ]
-      ],
-      "bigCount": 0,
-      "targeted": 1,
-      "ourRank": null,
-      "domainCount": 3,
-      "grade": "상위가능",
-      "why": "겨냥한 글 1건 · 1위 전문사이트(www.hotelmonterey.co.jp)",
-      "incumbent": "전문사이트"
-    },
-    {
-      "keyword": "후쿠오카료칸숙소",
-      "from": "료칸",
-      "volume": 1340,
-      "volumePc": 290,
-      "volumeMobile": 1050,
-      "adComp": "높음",
-      "adDepth": 10,
-      "hasWebBlock": true,
-      "top": [
-        [
-          "kr.trip.com",
-          1
-        ],
-        [
-          "ryokannote.co.kr",
           1
         ]
       ],
@@ -149,38 +173,46 @@
       "ourRank": null,
       "domainCount": 2,
       "grade": "상위가능",
-      "why": "겨냥한 글 1건 · 1위 전문사이트(kr.trip.com)",
+      "why": "겨냥한 글 1건 · 1위 전문사이트(www.hotelmonterey.co.jp)",
       "incumbent": "전문사이트"
     },
     {
-      "keyword": "국내온천펜션",
-      "from": "료칸",
-      "volume": 1450,
-      "volumePc": 260,
-      "volumeMobile": 1190,
+      "keyword": "항공권가격비교",
+      "from": "삿포로",
+      "volume": 1370,
+      "volumePc": 480,
+      "volumeMobile": 890,
       "adComp": "높음",
       "adDepth": 10,
       "hasWebBlock": true,
       "top": [
         [
-          "kr.trip.com",
+          "www.skyscanner.co.kr",
           1
+        ],
+        [
+          "www.airport.co.kr",
+          2
+        ],
+        [
+          "kr.trip.com",
+          3
         ]
       ],
       "bigCount": 0,
-      "targeted": 1,
+      "targeted": 2,
       "ourRank": null,
-      "domainCount": 1,
+      "domainCount": 3,
       "grade": "상위가능",
-      "why": "겨냥한 글 1건 · 1위 전문사이트(kr.trip.com)",
+      "why": "겨냥한 글 2건 · 1위 전문사이트(www.skyscanner.co.kr)",
       "incumbent": "전문사이트"
     },
     {
       "keyword": "태국돈환전",
       "from": "환전",
-      "volume": 1420,
+      "volume": 1430,
       "volumePc": 130,
-      "volumeMobile": 1290,
+      "volumeMobile": 1300,
       "adComp": "낮음",
       "adDepth": 2,
       "hasWebBlock": true,
@@ -191,7 +223,7 @@
         ],
         [
           "namu.wiki",
-          3
+          4
         ]
       ],
       "bigCount": 1,
@@ -203,92 +235,10 @@
       "incumbent": "전문사이트"
     },
     {
-      "keyword": "한국료칸",
-      "from": "료칸",
-      "volume": 1460,
-      "volumePc": 380,
-      "volumeMobile": 1080,
-      "adComp": "높음",
-      "adDepth": 10,
-      "hasWebBlock": true,
-      "top": [
-        [
-          "www.expedia.co.kr",
-          1
-        ],
-        [
-          "kr.hotels.com",
-          1
-        ],
-        [
-          "namu.wiki",
-          2
-        ],
-        [
-          "www.booking.com",
-          3
-        ],
-        [
-          "korean.visitkorea.or.kr",
-          4
-        ]
-      ],
-      "bigCount": 1,
-      "targeted": 2,
-      "ourRank": null,
-      "domainCount": 5,
-      "grade": "상위가능",
-      "why": "겨냥한 글 2건 · 1위 전문사이트(www.expedia.co.kr)",
-      "incumbent": "전문사이트"
-    },
-    {
-      "keyword": "오사카벚꽃개화시기",
-      "from": "일본여행",
-      "volume": 1500,
-      "volumePc": 420,
-      "volumeMobile": 1080,
-      "adComp": "중간",
-      "adDepth": 7,
-      "hasWebBlock": true,
-      "top": [
-        [
-          "soultrip7.kr",
-          1
-        ],
-        [
-          "travelerz.kr",
-          1
-        ],
-        [
-          "www.kkday.com",
-          2
-        ],
-        [
-          "www.fun-japan.jp",
-          2
-        ],
-        [
-          "exploretechlife.com",
-          3
-        ],
-        [
-          "yomolabs.kr",
-          4
-        ]
-      ],
-      "bigCount": 0,
-      "targeted": 6,
-      "ourRank": null,
-      "domainCount": 6,
-      "grade": "경쟁있음",
-      "why": "겨냥한 글 6건 · 1위 전문사이트(soultrip7.kr)",
-      "incumbent": "전문사이트"
-    },
-    {
       "keyword": "호텔예약사이트순위",
       "from": "삿포로",
-      "volume": 1370,
-      "volumePc": 410,
+      "volume": 1390,
+      "volumePc": 430,
       "volumeMobile": 960,
       "adComp": "높음",
       "adDepth": 10,
@@ -304,50 +254,23 @@
         ]
       ],
       "bigCount": 1,
-      "targeted": 22,
+      "targeted": 24,
       "ourRank": null,
       "domainCount": 2,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 22건 · 1위 백과(namu.wiki)",
+      "why": "겨냥한 글 24건 · 1위 백과(namu.wiki)",
       "incumbent": "백과"
-    },
-    {
-      "keyword": "함박스테이크맛집",
-      "from": "환전",
-      "volume": 1500,
-      "volumePc": 110,
-      "volumeMobile": 1390,
-      "adComp": "중간",
-      "adDepth": 8,
-      "hasWebBlock": true,
-      "top": [
-        [
-          "view.nate.com",
-          2
-        ]
-      ],
-      "bigCount": 0,
-      "targeted": 6,
-      "ourRank": null,
-      "domainCount": 1,
-      "grade": "경쟁있음",
-      "why": "겨냥한 글 6건 · 1위 전문사이트(view.nate.com)",
-      "incumbent": "전문사이트"
     },
     {
       "keyword": "국내선항공권예매",
       "from": "삿포로",
-      "volume": 1470,
-      "volumePc": 500,
-      "volumeMobile": 970,
+      "volume": 1500,
+      "volumePc": 520,
+      "volumeMobile": 980,
       "adComp": "높음",
       "adDepth": 10,
       "hasWebBlock": true,
       "top": [
-        [
-          "www.airportal.go.kr",
-          1
-        ],
         [
           "www.airport.co.kr",
           1
@@ -357,36 +280,40 @@
           1
         ],
         [
-          "www.skyscanner.co.kr",
+          "www.jejuair.net",
+          1
+        ],
+        [
+          "www.airportal.go.kr",
           2
         ],
         [
-          "sky.interpark.com",
-          3
+          "www.skyscanner.co.kr",
+          4
         ],
         [
           "air.auction.co.kr",
-          3
+          5
         ],
         [
           "flyasiana.com",
-          4
+          6
         ]
       ],
       "bigCount": 0,
-      "targeted": 6,
+      "targeted": 7,
       "ourRank": null,
       "domainCount": 7,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 6건 · 1위 관공서(www.airportal.go.kr)",
-      "incumbent": "관공서"
+      "why": "겨냥한 글 7건 · 1위 전문사이트(www.airport.co.kr)",
+      "incumbent": "전문사이트"
     },
     {
       "keyword": "후쿠오카볼거리",
       "from": "일본여행",
-      "volume": 1370,
-      "volumePc": 470,
-      "volumeMobile": 900,
+      "volume": 1390,
+      "volumePc": 480,
+      "volumeMobile": 910,
       "adComp": "중간",
       "adDepth": 8,
       "hasWebBlock": true,
@@ -396,59 +323,78 @@
           1
         ],
         [
+          "www.expedia.co.kr",
+          2
+        ],
+        [
           "www.tripadvisor.co.kr",
-          3
+          2
         ],
         [
           "trippick.co",
-          3
-        ],
-        [
-          "www.expedia.co.kr",
-          4
+          5
         ]
       ],
       "bigCount": 0,
-      "targeted": 6,
+      "targeted": 3,
       "ourRank": null,
       "domainCount": 4,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 6건 · 1위 전문사이트(kr.trip.com)",
+      "why": "겨냥한 글 3건 · 1위 전문사이트(kr.trip.com)",
       "incumbent": "전문사이트"
     },
     {
-      "keyword": "오사카1박2일",
+      "keyword": "공주동학사맛집",
+      "from": "환전",
+      "volume": 1380,
+      "volumePc": 100,
+      "volumeMobile": 1280,
+      "adComp": "중간",
+      "adDepth": 8,
+      "hasWebBlock": true,
+      "top": [
+        [
+          "www.chungnam.go.kr",
+          1
+        ]
+      ],
+      "bigCount": 0,
+      "targeted": 4,
+      "ourRank": null,
+      "domainCount": 1,
+      "grade": "경쟁있음",
+      "why": "겨냥한 글 4건 · 1위 관공서(www.chungnam.go.kr)",
+      "incumbent": "관공서"
+    },
+    {
+      "keyword": "도쿄여행추천",
       "from": "일본여행",
-      "volume": 1340,
-      "volumePc": 390,
-      "volumeMobile": 950,
+      "volume": 1490,
+      "volumePc": 510,
+      "volumeMobile": 980,
       "adComp": "높음",
       "adDepth": 10,
       "hasWebBlock": true,
       "top": [
         [
-          "ab.koreatripmap.com",
+          "www.gotokyo.org",
           1
-        ],
-        [
-          "www.sherlocktrip.kr",
-          2
         ]
       ],
       "bigCount": 0,
-      "targeted": 25,
+      "targeted": 10,
       "ourRank": null,
-      "domainCount": 2,
+      "domainCount": 1,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 25건 · 1위 전문사이트(ab.koreatripmap.com)",
+      "why": "겨냥한 글 10건 · 1위 전문사이트(www.gotokyo.org)",
       "incumbent": "전문사이트"
     },
     {
       "keyword": "마산관광호텔",
       "from": "료칸",
-      "volume": 1490,
+      "volume": 1480,
       "volumePc": 280,
-      "volumeMobile": 1210,
+      "volumeMobile": 1200,
       "adComp": "높음",
       "adDepth": 10,
       "hasWebBlock": true,
@@ -462,7 +408,7 @@
           1
         ],
         [
-          "korean.visitkorea.or.kr",
+          "www.changwon.go.kr",
           2
         ],
         [
@@ -470,7 +416,7 @@
           2
         ],
         [
-          "www.changwon.go.kr",
+          "korean.visitkorea.or.kr",
           3
         ],
         [
@@ -482,10 +428,6 @@
           4
         ],
         [
-          "www.expedia.co.kr",
-          4
-        ],
-        [
           "changwon.go.kr",
           5
         ]
@@ -493,94 +435,40 @@
       "bigCount": 0,
       "targeted": 20,
       "ourRank": null,
-      "domainCount": 9,
+      "domainCount": 8,
       "grade": "경쟁있음",
       "why": "겨냥한 글 20건 · 1위 전문사이트(www.masanhotel.co.kr)",
-      "incumbent": "전문사이트"
-    },
-    {
-      "keyword": "도쿄여행추천",
-      "from": "일본여행",
-      "volume": 1480,
-      "volumePc": 500,
-      "volumeMobile": 980,
-      "adComp": "높음",
-      "adDepth": 10,
-      "hasWebBlock": true,
-      "top": [
-        [
-          "www.gotokyo.org",
-          3
-        ],
-        [
-          "www.klook.com",
-          7
-        ],
-        [
-          "tokyomina.com",
-          8
-        ]
-      ],
-      "bigCount": 0,
-      "targeted": 4,
-      "ourRank": null,
-      "domainCount": 3,
-      "grade": "경쟁있음",
-      "why": "겨냥한 글 4건 · 1위 전문사이트(www.gotokyo.org)",
-      "incumbent": "전문사이트"
-    },
-    {
-      "keyword": "2월오키나와",
-      "from": "일본여행",
-      "volume": 1480,
-      "volumePc": 400,
-      "volumeMobile": 1080,
-      "adComp": "높음",
-      "adDepth": 9,
-      "hasWebBlock": true,
-      "top": [
-        [
-          "travelweatherfairy.com",
-          1
-        ]
-      ],
-      "bigCount": 0,
-      "targeted": 5,
-      "ourRank": null,
-      "domainCount": 1,
-      "grade": "경쟁있음",
-      "why": "겨냥한 글 5건 · 1위 전문사이트(travelweatherfairy.com)",
       "incumbent": "전문사이트"
     },
     {
       "keyword": "후쿠오카관광",
       "from": "일본여행",
       "volume": 1440,
-      "volumePc": 460,
-      "volumeMobile": 980,
+      "volumePc": 470,
+      "volumeMobile": 970,
       "adComp": "높음",
       "adDepth": 10,
       "hasWebBlock": true,
       "top": [
         [
-          "www.crossroadfukuoka.jp",
-          1
-        ],
-        [
           "www.tripadvisor.co.kr",
           1
         ],
         [
-          "www.japan.travel",
-          2
-        ],
-        [
           "www.expedia.co.kr",
-          3
+          2
         ],
         [
           "www.kkday.com",
           3
+        ],
+        [
+          "www.japan.travel",
+          4
+        ],
+        [
+          "www.crossroadfukuoka.jp",
+          4
         ]
       ],
       "bigCount": 0,
@@ -588,15 +476,15 @@
       "ourRank": null,
       "domainCount": 5,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 4건 · 1위 전문사이트(www.crossroadfukuoka.jp)",
+      "why": "겨냥한 글 4건 · 1위 전문사이트(www.tripadvisor.co.kr)",
       "incumbent": "전문사이트"
     },
     {
       "keyword": "달러환전우대",
       "from": "환전",
-      "volume": 1360,
-      "volumePc": 290,
-      "volumeMobile": 1070,
+      "volume": 1410,
+      "volumePc": 300,
+      "volumeMobile": 1110,
       "adComp": "중간",
       "adDepth": 8,
       "hasWebBlock": true,
@@ -607,61 +495,34 @@
         ]
       ],
       "bigCount": 0,
-      "targeted": 4,
+      "targeted": 6,
       "ourRank": null,
       "domainCount": 1,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 4건 · 1위 관공서(exchange.kfb.or.kr)",
+      "why": "겨냥한 글 6건 · 1위 관공서(exchange.kfb.or.kr)",
       "incumbent": "관공서"
-    },
-    {
-      "keyword": "교토여행코스",
-      "from": "일본여행",
-      "volume": 1350,
-      "volumePc": 470,
-      "volumeMobile": 880,
-      "adComp": "높음",
-      "adDepth": 10,
-      "hasWebBlock": true,
-      "top": [
-        [
-          "www.japan.travel",
-          1
-        ],
-        [
-          "pinroute.net",
-          2
-        ]
-      ],
-      "bigCount": 0,
-      "targeted": 9,
-      "ourRank": null,
-      "domainCount": 2,
-      "grade": "경쟁있음",
-      "why": "겨냥한 글 9건 · 1위 전문사이트(www.japan.travel)",
-      "incumbent": "전문사이트"
     },
     {
       "keyword": "일본온천마을",
       "from": "일본여행",
-      "volume": 1340,
-      "volumePc": 260,
-      "volumeMobile": 1080,
+      "volume": 1360,
+      "volumePc": 270,
+      "volumeMobile": 1090,
       "adComp": "높음",
       "adDepth": 10,
       "hasWebBlock": true,
       "top": [
         [
-          "www.gotokyo.org",
+          "www.airportal.go.kr",
           1
+        ],
+        [
+          "www.gotokyo.org",
+          3
         ],
         [
           "www.japan.travel",
-          1
-        ],
-        [
-          "www.japanryokanguide.com",
-          3
+          8
         ]
       ],
       "bigCount": 0,
@@ -669,14 +530,60 @@
       "ourRank": null,
       "domainCount": 3,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 9건 · 1위 전문사이트(www.gotokyo.org)",
+      "why": "겨냥한 글 9건 · 1위 관공서(www.airportal.go.kr)",
+      "incumbent": "관공서"
+    },
+    {
+      "keyword": "교토여행코스",
+      "from": "일본여행",
+      "volume": 1350,
+      "volumePc": 480,
+      "volumeMobile": 870,
+      "adComp": "높음",
+      "adDepth": 10,
+      "hasWebBlock": true,
+      "top": [
+        [
+          "www.japan.travel",
+          2
+        ]
+      ],
+      "bigCount": 0,
+      "targeted": 8,
+      "ourRank": null,
+      "domainCount": 1,
+      "grade": "경쟁있음",
+      "why": "겨냥한 글 8건 · 1위 전문사이트(www.japan.travel)",
+      "incumbent": "전문사이트"
+    },
+    {
+      "keyword": "엔화환율조회",
+      "from": "환전",
+      "volume": 1350,
+      "volumePc": 140,
+      "volumeMobile": 1210,
+      "adComp": "중간",
+      "adDepth": 2,
+      "hasWebBlock": true,
+      "top": [
+        [
+          "finance.daum.net",
+          1
+        ]
+      ],
+      "bigCount": 0,
+      "targeted": 4,
+      "ourRank": null,
+      "domainCount": 1,
+      "grade": "경쟁있음",
+      "why": "겨냥한 글 4건 · 1위 전문사이트(finance.daum.net)",
       "incumbent": "전문사이트"
     },
     {
       "keyword": "유럽항공권",
       "from": "삿포로",
-      "volume": 1490,
-      "volumePc": 390,
+      "volume": 1500,
+      "volumePc": 400,
       "volumeMobile": 1100,
       "adComp": "높음",
       "adDepth": 10,
@@ -689,14 +596,22 @@
         [
           "www.hotelscombined.co.kr",
           1
+        ],
+        [
+          "www.expedia.co.kr",
+          3
+        ],
+        [
+          "www.google.com",
+          4
         ]
       ],
       "bigCount": 0,
-      "targeted": 17,
+      "targeted": 14,
       "ourRank": null,
-      "domainCount": 2,
+      "domainCount": 4,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 17건 · 1위 전문사이트(www.skyscanner.co.kr)",
+      "why": "겨냥한 글 14건 · 1위 전문사이트(www.skyscanner.co.kr)",
       "incumbent": "전문사이트"
     },
     {
@@ -711,56 +626,29 @@
       "top": [
         [
           "www.tripadvisor.co.kr",
-          1
+          4
         ]
       ],
       "bigCount": 0,
-      "targeted": 5,
+      "targeted": 4,
       "ourRank": null,
       "domainCount": 1,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 5건 · 1위 전문사이트(www.tripadvisor.co.kr)",
+      "why": "겨냥한 글 4건 · 1위 전문사이트(www.tripadvisor.co.kr)",
       "incumbent": "전문사이트"
     },
     {
-      "keyword": "계룡산맛집",
+      "keyword": "관양동맛집",
       "from": "환전",
-      "volume": 1490,
-      "volumePc": 180,
+      "volume": 1480,
+      "volumePc": 170,
       "volumeMobile": 1310,
-      "adComp": "중간",
-      "adDepth": 6,
-      "hasWebBlock": true,
-      "top": [
-        [
-          "www.tripadvisor.co.kr",
-          1
-        ],
-        [
-          "korean.visitkorea.or.kr",
-          1
-        ]
-      ],
-      "bigCount": 0,
-      "targeted": 3,
-      "ourRank": null,
-      "domainCount": 2,
-      "grade": "경쟁있음",
-      "why": "겨냥한 글 3건 · 1위 전문사이트(www.tripadvisor.co.kr)",
-      "incumbent": "전문사이트"
-    },
-    {
-      "keyword": "인창동맛집",
-      "from": "환전",
-      "volume": 1450,
-      "volumePc": 160,
-      "volumeMobile": 1290,
       "adComp": "높음",
       "adDepth": 10,
       "hasWebBlock": true,
       "top": [
         [
-          "ggtour.or.kr",
+          "korean.visitkorea.or.kr",
           1
         ],
         [
@@ -769,19 +657,42 @@
         ]
       ],
       "bigCount": 0,
-      "targeted": 4,
+      "targeted": 7,
       "ourRank": null,
       "domainCount": 2,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 4건 · 1위 관공서(ggtour.or.kr)",
+      "why": "겨냥한 글 7건 · 1위 관공서(korean.visitkorea.or.kr)",
       "incumbent": "관공서"
     },
     {
-      "keyword": "판암동맛집",
+      "keyword": "인창동맛집",
       "from": "환전",
       "volume": 1450,
       "volumePc": 170,
       "volumeMobile": 1280,
+      "adComp": "높음",
+      "adDepth": 10,
+      "hasWebBlock": true,
+      "top": [
+        [
+          "www.siksinhot.com",
+          1
+        ]
+      ],
+      "bigCount": 0,
+      "targeted": 8,
+      "ourRank": null,
+      "domainCount": 1,
+      "grade": "경쟁있음",
+      "why": "겨냥한 글 8건 · 1위 전문사이트(www.siksinhot.com)",
+      "incumbent": "전문사이트"
+    },
+    {
+      "keyword": "판암동맛집",
+      "from": "환전",
+      "volume": 1440,
+      "volumePc": 170,
+      "volumeMobile": 1270,
       "adComp": "중간",
       "adDepth": 6,
       "hasWebBlock": true,
@@ -816,19 +727,61 @@
         [
           "hotspringdohwa.imweb.me",
           1
-        ],
+        ]
+      ],
+      "bigCount": 0,
+      "targeted": 14,
+      "ourRank": null,
+      "domainCount": 1,
+      "grade": "경쟁있음",
+      "why": "겨냥한 글 14건 · 1위 전문사이트(hotspringdohwa.imweb.me)",
+      "incumbent": "전문사이트"
+    },
+    {
+      "keyword": "계룡산맛집",
+      "from": "환전",
+      "volume": 1430,
+      "volumePc": 180,
+      "volumeMobile": 1250,
+      "adComp": "중간",
+      "adDepth": 6,
+      "hasWebBlock": true,
+      "top": [
         [
-          "korean.visitkorea.or.kr",
+          "www.tripadvisor.co.kr",
           1
         ]
       ],
       "bigCount": 0,
-      "targeted": 12,
+      "targeted": 5,
       "ourRank": null,
-      "domainCount": 2,
+      "domainCount": 1,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 12건 · 1위 전문사이트(hotspringdohwa.imweb.me)",
+      "why": "겨냥한 글 5건 · 1위 전문사이트(www.tripadvisor.co.kr)",
       "incumbent": "전문사이트"
+    },
+    {
+      "keyword": "루피아환전",
+      "from": "환전",
+      "volume": 1400,
+      "volumePc": 190,
+      "volumeMobile": 1210,
+      "adComp": "낮음",
+      "adDepth": 2,
+      "hasWebBlock": true,
+      "top": [
+        [
+          "namu.wiki",
+          1
+        ]
+      ],
+      "bigCount": 1,
+      "targeted": 6,
+      "ourRank": null,
+      "domainCount": 1,
+      "grade": "경쟁있음",
+      "why": "겨냥한 글 6건 · 1위 백과(namu.wiki)",
+      "incumbent": "백과"
     },
     {
       "keyword": "도쿄에어텔",
@@ -849,7 +802,7 @@
           1
         ],
         [
-          "www.tripstore.kr",
+          "airteltour.com",
           2
         ],
         [
@@ -861,20 +814,20 @@
           3
         ],
         [
-          "kr.trip.com",
-          4
+          "www.tripstore.kr",
+          3
         ],
         [
-          "airteltour.com",
+          "kr.trip.com",
           4
         ]
       ],
       "bigCount": 0,
-      "targeted": 12,
+      "targeted": 15,
       "ourRank": null,
       "domainCount": 7,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 12건 · 1위 전문사이트(www.expedia.co.kr)",
+      "why": "겨냥한 글 15건 · 1위 전문사이트(www.expedia.co.kr)",
       "incumbent": "전문사이트"
     },
     {
@@ -897,42 +850,85 @@
         ]
       ],
       "bigCount": 0,
-      "targeted": 11,
+      "targeted": 12,
       "ourRank": null,
       "domainCount": 2,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 11건 · 1위 전문사이트(matple.com)",
+      "why": "겨냥한 글 12건 · 1위 전문사이트(matple.com)",
       "incumbent": "전문사이트"
     },
     {
-      "keyword": "루피아환전",
-      "from": "환전",
-      "volume": 1360,
-      "volumePc": 190,
-      "volumeMobile": 1170,
-      "adComp": "낮음",
-      "adDepth": 2,
+      "keyword": "F-4비자",
+      "from": "이자카야",
+      "volume": 1370,
+      "volumePc": 860,
+      "volumeMobile": 510,
+      "adComp": "높음",
+      "adDepth": 10,
       "hasWebBlock": true,
       "top": [
         [
+          "seumbiz.com",
+          1
+        ],
+        [
           "namu.wiki",
           1
+        ],
+        [
+          "yoonhjs.com",
+          1
+        ],
+        [
+          "hanvisa.net",
+          2
         ]
       ],
       "bigCount": 1,
-      "targeted": 6,
+      "targeted": 27,
       "ourRank": null,
-      "domainCount": 1,
+      "domainCount": 4,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 6건 · 1위 백과(namu.wiki)",
-      "incumbent": "백과"
+      "why": "겨냥한 글 27건 · 1위 전문사이트(seumbiz.com)",
+      "incumbent": "전문사이트"
+    },
+    {
+      "keyword": "항공권가격",
+      "from": "삿포로",
+      "volume": 1350,
+      "volumePc": 630,
+      "volumeMobile": 720,
+      "adComp": "높음",
+      "adDepth": 10,
+      "hasWebBlock": true,
+      "top": [
+        [
+          "www.skyscanner.co.kr",
+          1
+        ],
+        [
+          "kr.trip.com",
+          1
+        ],
+        [
+          "www.airport.co.kr",
+          2
+        ]
+      ],
+      "bigCount": 0,
+      "targeted": 11,
+      "ourRank": null,
+      "domainCount": 3,
+      "grade": "경쟁있음",
+      "why": "겨냥한 글 11건 · 1위 전문사이트(www.skyscanner.co.kr)",
+      "incumbent": "전문사이트"
     },
     {
       "keyword": "태국비자",
       "from": "이자카야",
       "volume": 1500,
-      "volumePc": 400,
-      "volumeMobile": 1100,
+      "volumePc": 410,
+      "volumeMobile": 1090,
       "adComp": "높음",
       "adDepth": 10,
       "hasWebBlock": true,
@@ -940,65 +936,61 @@
         [
           "seoul.thaiembassy.org",
           1
+        ],
+        [
+          "www.thaievisa.go.th",
+          3
         ]
       ],
       "bigCount": 0,
-      "targeted": 10,
+      "targeted": 9,
       "ourRank": null,
-      "domainCount": 1,
+      "domainCount": 2,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 10건 · 1위 전문사이트(seoul.thaiembassy.org)",
+      "why": "겨냥한 글 9건 · 1위 전문사이트(seoul.thaiembassy.org)",
       "incumbent": "전문사이트"
     },
     {
       "keyword": "영국비자",
       "from": "이자카야",
-      "volume": 1480,
+      "volume": 1490,
       "volumePc": 440,
-      "volumeMobile": 1040,
+      "volumeMobile": 1050,
       "adComp": "높음",
       "adDepth": 10,
       "hasWebBlock": true,
       "top": [
         [
-          "visa.vfsglobal.com",
-          1
-        ],
-        [
-          "namu.wiki",
-          1
-        ],
-        [
           "www.gov.uk",
-          2
-        ],
-        [
-          "www.ivisa.com",
-          2
-        ],
-        [
-          "gs.severance.healthcare",
-          3
+          1
         ],
         [
           "whic.mofa.go.kr",
+          2
+        ],
+        [
+          "uketaapply.co.kr",
           4
+        ],
+        [
+          "www.ivisa.com",
+          5
         ]
       ],
-      "bigCount": 1,
-      "targeted": 13,
+      "bigCount": 0,
+      "targeted": 10,
       "ourRank": null,
-      "domainCount": 6,
+      "domainCount": 4,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 13건 · 1위 전문사이트(visa.vfsglobal.com)",
+      "why": "겨냥한 글 10건 · 1위 전문사이트(www.gov.uk)",
       "incumbent": "전문사이트"
     },
     {
       "keyword": "가평온천",
       "from": "료칸",
-      "volume": 1470,
-      "volumePc": 240,
-      "volumeMobile": 1230,
+      "volume": 1460,
+      "volumePc": 250,
+      "volumeMobile": 1210,
       "adComp": "중간",
       "adDepth": 7,
       "hasWebBlock": true,
@@ -1010,16 +1002,12 @@
         [
           "nol.yanolja.com",
           1
-        ],
-        [
-          "www.booking.com",
-          2
         ]
       ],
       "bigCount": 0,
       "targeted": 4,
       "ourRank": null,
-      "domainCount": 3,
+      "domainCount": 2,
       "grade": "경쟁있음",
       "why": "겨냥한 글 4건 · 1위 전문사이트(yeonin.tourok.co.kr)",
       "incumbent": "전문사이트"
@@ -1052,69 +1040,63 @@
         ],
         [
           "www.skyviewhotel.kr",
-          3
+          2
         ]
       ],
       "bigCount": 0,
-      "targeted": 8,
+      "targeted": 7,
       "ourRank": null,
       "domainCount": 5,
       "grade": "경쟁있음",
-      "why": "겨냥한 글 8건 · 1위 전문사이트(www.masanhotel.co.kr)",
-      "incumbent": "전문사이트"
-    },
-    {
-      "keyword": "길음맛집",
-      "from": "환전",
-      "volume": 1340,
-      "volumePc": 130,
-      "volumeMobile": 1210,
-      "adComp": "중간",
-      "adDepth": 5,
-      "hasWebBlock": true,
-      "top": [
-        [
-          "www.tripadvisor.co.kr",
-          1
-        ]
-      ],
-      "bigCount": 0,
-      "targeted": 5,
-      "ourRank": null,
-      "domainCount": 1,
-      "grade": "경쟁있음",
-      "why": "겨냥한 글 5건 · 1위 전문사이트(www.tripadvisor.co.kr)",
+      "why": "겨냥한 글 7건 · 1위 전문사이트(www.masanhotel.co.kr)",
       "incumbent": "전문사이트"
     },
     {
       "keyword": "12월일본여행추천",
       "from": "일본여행",
-      "volume": 1390,
+      "volume": 1420,
       "volumePc": 390,
-      "volumeMobile": 1000,
+      "volumeMobile": 1030,
       "adComp": "중간",
       "adDepth": 8,
       "hasWebBlock": false,
       "top": [],
       "bigCount": 0,
-      "targeted": 3,
+      "targeted": 1,
       "ourRank": null,
       "domainCount": 0,
       "grade": "진입불가",
       "why": "웹사이트 블록 없음(블로그·카페 위주)"
     },
     {
-      "keyword": "공주동학사맛집",
-      "from": "환전",
-      "volume": 1410,
-      "volumePc": 100,
-      "volumeMobile": 1310,
-      "adComp": "중간",
-      "adDepth": 8,
+      "keyword": "국내온천펜션",
+      "from": "료칸",
+      "volume": 1480,
+      "volumePc": 260,
+      "volumeMobile": 1220,
+      "adComp": "높음",
+      "adDepth": 10,
       "hasWebBlock": false,
       "top": [],
       "bigCount": 0,
-      "targeted": 7,
+      "targeted": 1,
+      "ourRank": null,
+      "domainCount": 0,
+      "grade": "진입불가",
+      "why": "웹사이트 블록 없음(블로그·카페 위주)"
+    },
+    {
+      "keyword": "양념게장맛집",
+      "from": "환전",
+      "volume": 1450,
+      "volumePc": 120,
+      "volumeMobile": 1330,
+      "adComp": "높음",
+      "adDepth": 10,
+      "hasWebBlock": false,
+      "top": [],
+      "bigCount": 0,
+      "targeted": 1,
       "ourRank": null,
       "domainCount": 0,
       "grade": "진입불가",
@@ -1123,15 +1105,15 @@
     {
       "keyword": "학하동맛집",
       "from": "환전",
-      "volume": 1440,
+      "volume": 1420,
       "volumePc": 230,
-      "volumeMobile": 1210,
+      "volumeMobile": 1190,
       "adComp": "중간",
       "adDepth": 3,
       "hasWebBlock": false,
       "top": [],
       "bigCount": 0,
-      "targeted": 5,
+      "targeted": 6,
       "ourRank": null,
       "domainCount": 0,
       "grade": "진입불가",
@@ -1140,9 +1122,9 @@
     {
       "keyword": "1월삿포로",
       "from": "일본여행",
-      "volume": 1330,
-      "volumePc": 470,
-      "volumeMobile": 860,
+      "volume": 1360,
+      "volumePc": 480,
+      "volumeMobile": 880,
       "adComp": "중간",
       "adDepth": 8,
       "hasWebBlock": false,
