@@ -28,8 +28,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: 'https://3ha.in/r/684222', label: '아고다 실시간 가격 조회', badge: '단독특가', isPrimary: true },
       { provider: '트립닷컴', url: 'https://3ha.in/r/684441', label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=호텔그레이서리신주쿠', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Hotel+Gracery+Shinjuku', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'shibuya-excel-hotel-tokyu': {
@@ -39,8 +37,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: 'https://3ha.in/r/684229', label: '아고다 실시간 가격 조회', badge: '단독특가', isPrimary: true },
       { provider: '트립닷컴', url: 'https://3ha.in/r/684444', label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=시부야엑셀호텔도큐', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Shibuya+Excel+Hotel+Tokyu', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'hotel-monterey-grasmere-osaka': {
@@ -50,8 +46,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: 'https://3ha.in/r/684241', label: '아고다 실시간 가격 조회', badge: '단독특가', isPrimary: true },
       { provider: '트립닷컴', url: 'https://3ha.in/r/684446', label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=호텔몬토레그라스미어오사카', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Hotel+Monterey+Grasmere+Osaka', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'hotel-hankyu-respire-osaka': {
@@ -61,8 +55,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: 'https://3ha.in/r/684242', label: '아고다 실시간 가격 조회', badge: '단독특가', isPrimary: true },
       { provider: '트립닷컴', url: 'https://3ha.in/r/684447', label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=호텔한큐레스파이어오사카', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Hotel+Hankyu+RESPIRE+OSAKA', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'park-front-hotel-usj': {
@@ -72,8 +64,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: 'https://3ha.in/r/684243', label: '아고다 실시간 가격 조회', badge: '단독특가', isPrimary: true },
       { provider: '트립닷컴', url: 'https://3ha.in/r/684448', label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=더파크프론트호텔앳유니버설스튜디오재팬', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=The+Park+Front+Hotel+at+Universal+Studios+Japan', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'jr-kyushu-hotel-blossom-hakata-chuo': {
@@ -83,8 +73,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: 'https://3ha.in/r/684234', label: '아고다 실시간 가격 조회', badge: '단독특가', isPrimary: true },
       { provider: '트립닷컴', url: 'https://3ha.in/r/684453', label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=JR큐슈호텔블라섬하카타센트럴', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=JR+Kyushu+Hotel+Blossom+Hakata+Chuo', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'the-blossom-hakata-premier': {
@@ -94,8 +82,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: 'https://3ha.in/r/684244', label: '아고다 실시간 가격 조회', badge: '단독특가', isPrimary: true },
       { provider: '트립닷컴', url: 'https://3ha.in/r/684450', label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=더블라섬하카타프리미어', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=THE+BLOSSOM+HAKATA+Premier', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'hotel-monterey-fukuoka': {
@@ -105,8 +91,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: 'https://3ha.in/r/684245', label: '아고다 실시간 가격 조회', badge: '단독특가', isPrimary: true },
       { provider: '트립닷컴', url: 'https://3ha.in/r/684451', label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=호텔몬토레후쿠오카', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Hotel+Monterey+Fukuoka', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
 
@@ -169,8 +153,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: agodaHotelLink('81775'), label: '아고다 실시간 가격 조회', badge: '아고다 제휴가', isPrimary: true },
       { provider: '트립닷컴', url: tripLink('https://kr.trip.com/hotels/kyoto-hotel-detail-993497/hotel-granvia-kyoto'), label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=호텔그란비아교토', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Hotel+Granvia+Kyoto', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'daiwa-roynet-kyoto-hachijoguchi': {
@@ -180,8 +162,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: agodaHotelLink('400294'), label: '아고다 실시간 가격 조회', badge: '아고다 제휴가', isPrimary: true },
       { provider: '트립닷컴', url: tripLink('https://kr.trip.com/hotels/kyoto-hotel-detail-704894/daiwa-roynet-hotel-kyoto-hachijoguchi'), label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=다이와로이넷호텔교토하치조구치', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Daiwa+Roynet+Hotel+Kyoto-Hachijoguchi', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'jr-tower-hotel-nikko-sapporo': {
@@ -191,8 +171,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: agodaHotelLink('65806'), label: '아고다 실시간 가격 조회', badge: '아고다 제휴가', isPrimary: true },
       { provider: '트립닷컴', url: tripLink('https://kr.trip.com/hotels/sapporo-hotel-detail-705159/jr-tower-hotel-nikko-sapporo'), label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=JR타워호텔닛코삿포로', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=JR+Tower+Hotel+Nikko+Sapporo', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'cross-hotel-sapporo': {
@@ -202,8 +180,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: agodaHotelLink('186504'), label: '아고다 실시간 가격 조회', badge: '아고다 제휴가', isPrimary: true },
       { provider: '트립닷컴', url: tripLink('https://kr.trip.com/hotels/sapporo-hotel-detail-703370/cross-hotel-sapporo'), label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=크로스호텔삿포로', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Cross+Hotel+Sapporo', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'nagoya-marriott-associa': {
@@ -213,8 +189,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: agodaHotelLink('6984'), label: '아고다 실시간 가격 조회', badge: '아고다 제휴가', isPrimary: true },
       { provider: '트립닷컴', url: tripLink('https://kr.trip.com/hotels/nagoya-hotel-detail-926345/nagoya-marriott-associa-hotel'), label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=나고야매리어트어소시아호텔', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Nagoya+Marriott+Associa+Hotel', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'dormy-inn-premium-nagoya-sakae': {
@@ -224,8 +198,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: agodaHotelLink('782911'), label: '아고다 실시간 가격 조회', badge: '아고다 제휴가', isPrimary: true },
       { provider: '트립닷컴', url: tripLink('https://kr.trip.com/hotels/nagoya-hotel-detail-2200363/dormy-inn-premium-nagoya-sakae'), label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=도미인프리미엄나고야사카에', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Dormy+Inn+Premium+Nagoya+Sakae', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'hotel-ocean-naha-kokusaidori': {
@@ -235,8 +207,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: agodaHotelLink('305882'), label: '아고다 실시간 가격 조회', badge: '아고다 제휴가', isPrimary: true },
       { provider: '트립닷컴', url: tripLink('https://kr.trip.com/hotels/naha-hotel-detail-704042/hotel-ocean-kokusai-dori'), label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=호텔오션나하고쿠사이도리', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Hotel+Ocean+Naha+Kokusaidori', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'hotel-granvia-hiroshima': {
@@ -246,8 +216,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: agodaHotelLink('8189'), label: '아고다 실시간 가격 조회', badge: '아고다 제휴가', isPrimary: true },
       { provider: '트립닷컴', url: tripLink('https://kr.trip.com/hotels/hiroshima-hotel-detail-705127/hotel-granvia-hiroshima'), label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=호텔그란비아히로시마', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Hotel+Granvia+Hiroshima', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
   'hiroshima-washington-hotel': {
@@ -257,8 +225,6 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     offers: [
       { provider: '아고다', url: agodaHotelLink('488215'), label: '아고다 실시간 가격 조회', badge: '아고다 제휴가', isPrimary: true },
       { provider: '트립닷컴', url: tripLink('https://kr.trip.com/hotels/hiroshima-hotel-detail-705653/hiroshima-washington-hotel'), label: '트립닷컴 실시간 요금조회', isPrimary: false },
-      { provider: '호텔스컴바인', url: 'https://www.hotelscombined.co.kr/Hotel/Search?destination=히로시마워싱턴호텔', label: '호텔스컴바인 실시간 가격 비교', isPrimary: false },
-      { provider: '호텔스닷컴', url: 'https://kr.hotels.com/Hotel-Search?destination=Hiroshima+Washington+Hotel', label: '호텔스닷컴 실시간 요금조회', isPrimary: false },
     ],
   },
 
@@ -362,11 +328,11 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
+  // 2026-12-10 세시간전 유심사 정식 제휴링크(playskang AID 136206, 구매 20% 할인 옵션)
   'japan-esim-klook': {
-    provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/109393-japan-esim-high-speed-internet-qr-code-voucher/'),
-    label: '클룩 실시간 가격 조회',
-    unverified: true,
+    provider: '세시간전',
+    url: 'https://3ha.in/r/802301',
+    label: '유심사 일본 eSIM 할인가 보기',
   },
   'japan-jr-pass-7day': {
     provider: '클룩',

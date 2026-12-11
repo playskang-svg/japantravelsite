@@ -166,37 +166,9 @@ const customGuideMap: Record<string, GuideAffiliateItem[]> = {
     { id: 'sapporo-jr-hokkaido-rail-pass', type: 'ticket', highlightReason: '오타루·후라노 등 JR 근교 이동용 홋카이도 레일패스' },
   ],
 
-  // 22. 아이폰 일본 eSIM 설정
-  'iphone-japan-esim-setup': [
-    { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '20분 단위 지정시간제 도쿄 전망대' },
-    { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: 'eSIM 데이터로 공식 앱 정리권 받는 USJ' },
-    { id: 'hotel-gracery-shinjuku', type: 'hotel', highlightReason: '신주쿠역 동쪽 출구 도보 약 5분 호텔' },
-    { id: 'hotel-hankyu-respire-osaka', type: 'hotel', highlightReason: 'JR 오사카역 연결교 출구 도보 약 3분 호텔' },
-  ],
 
-  // 23. 일본 eSIM 3박4일 데이터
-  'japan-esim-3n4d-data': [
-    { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '20분 단위 지정시간제 도쿄 전망대' },
-    { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: 'USJ 1일 입장권' },
-    { id: 'osaka-amazing-pass', type: 'ticket', highlightReason: '오사카성·전망대·크루즈를 묶는 교통·관광지 패스' },
-    { id: 'fukuoka-tourist-city-pass', type: 'ticket', highlightReason: '후쿠오카 시티패스' },
-  ],
 
-  // 24. 보조배터리 10000 vs 20000
-  'japan-powerbank-10000-vs-20000': [
-    { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: '하루 종일 사진 찍는 USJ 1일권' },
-    { id: 'usj-universal-express-pass', type: 'ticket', highlightReason: 'USJ 익스프레스 패스' },
-    { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '일몰-야경 촬영 명소 시부야 스카이' },
-    { id: 'park-front-hotel-usj', type: 'hotel', highlightReason: '파크 입구 가까이에서 중간에 쉬었다 가기 좋은 USJ 공식 호텔' },
-  ],
 
-  // 25. 보조배터리 2개 기내 반입
-  'japan-powerbank-two-carry-on': [
-    { id: 'usj-one-day-studio-pass', type: 'ticket', highlightReason: '종일 스마트폰 배터리 소모 큰 USJ 입장권' },
-    { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '도쿄 대표 포토존 시부야 스카이' },
-    { id: 'hotel-hankyu-respire-osaka', type: 'hotel', highlightReason: 'JR 오사카역 연결교 출구 도보 약 3분 호텔' },
-    { id: 'hotel-gracery-shinjuku', type: 'hotel', highlightReason: '신주쿠역 동쪽 출구 도보 약 5분 호텔' },
-  ],
 
   // 26. 신주쿠역 근처 호텔 그레이서리
   'tokyo-shinjuku-station-hotel-gracery': [

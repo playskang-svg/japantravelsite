@@ -923,13 +923,13 @@ export const cities: City[] = [
 export const universalTickets: TicketPick[] = [
   {
     id: 'japan-esim-klook',
-    name: '일본 eSIM(클룩, 소프트뱅크·도코모망 데이터 전용)',
+    name: '일본 eSIM(유심사, 세시간전 할인 링크)',
     category: '통신',
     image: { src: '/images/tickets/japan-esim.jpg', alt: '해질녘 도쿄 타워와 야경을 스마트폰으로 촬영하는 손' },
     fit: '유심 교체 없이 공항 도착 직후 바로 데이터를 쓰려는 eSIM 지원 단말 사용자, 포켓와이파이 반납이 번거로운 여행자',
     decision: '일수·용량(일 N GB vs 총량 vs 무제한)이 여행 패턴과 맞는지 먼저 고르고, 통신사 로밍 요금과 비교합니다. 무제한 플랜도 하루 상한 이후 속도제한 안내가 있으니 핫스팟 공유가 많다면 용량형이 나을 수 있습니다.',
     caution: '데이터 전용이라 전화·문자는 안 되고, eSIM 미지원·캐리어락 단말은 쓸 수 없습니다. 설치 기한(수령 후 29일 안내)과 활성화 시점(일본 현지망 접속 시)을 지키지 않으면 환불이 어려울 수 있습니다.',
-    official: { label: '클룩 eSIM 상품 페이지(판매처 공식 안내)', url: 'https://www.klook.com/ko/activity/109393-japan-esim-high-speed-internet-qr-code-voucher/', checkedAt: '2026-10-27' },
+    official: { label: '유심사 공식 사이트(판매처 안내)', url: 'https://www.usimsa.com/', checkedAt: '2026-12-10' },
   },
   {
     id: 'japan-jr-pass-7day',
