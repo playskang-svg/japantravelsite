@@ -29,10 +29,31 @@ export const COUPANG_ITEMS: Record<string, CoupangItem> = {
   pouch: { key: 'pouch', name: "다감컴퍼니 여행용 파우치 7종 세트", price: 7230, img: 'https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0d17/02ef9bb4c87009865574599af8293e6d95690ed482b5947c541ede81d2c1.jpg', href: 'https://link.coupang.com/a/iFQRBlUGdM' },
   neckpillow: { key: 'neckpillow', name: "마이워니 에어 목베개", price: 16400, img: 'https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/29722801989009-10592f37-4ca9-4bbe-8942-c6b50d1a4d01.jpg', href: 'https://link.coupang.com/a/iFQRB5ku16' },
   toiletry: { key: 'toiletry', name: "정리여왕 여행용 세면도구 파우치 3p", price: 5800, img: 'https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/d253/ea941cc8099e2fe17faac5e32806ea7139c06632573828cf2046048f2b2e.jpg', href: 'https://link.coupang.com/a/iFQREu7O5Q' },
+  powerbank20k: { key: 'powerbank20k', name: "팬톤 22.5W PD 케이블 일체형 보조배터리 20000mAh", price: 26900, img: 'https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/09ee/fd67541f2f55de4e6b141964414281d73e8c81c12322af16132f2e23d9cb.jpg', href: 'https://link.coupang.com/a/jnOdEDKlP2' },
   guidebook: { key: 'guidebook', name: "2026~2027 리얼 도쿄 (한빛라이프)", price: 18900, img: 'https://t2a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/01/06/11/3/7071c1b4-faee-4544-b3d7-fe215821a217.jpg', href: 'https://link.coupang.com/a/iFQRFhJ6Xc' },
 };
 
 export const COUPANG_PICKS: Record<string, CoupangPickConfig> = {
+  'japan-powerbank-10000-vs-20000': {
+    afterSection: 0,
+    picks: [
+      { key: 'powerbank', lead: "하루 일정에 휴대폰 1대를 한두 번 충전하는 정도라면 가벼운 10000mAh(약 37Wh)로 충분한지 먼저 비교해 보세요." },
+      { key: 'powerbank20k', lead: "둘이 함께 쓰거나 밤늦게까지 지도·카메라를 켜 둔다면 20000mAh(약 74Wh)를 보세요. 100Wh 이하라 기내 반입 기준 안입니다." },
+    ],
+  },
+  'japan-powerbank-two-carry-on': {
+    afterSection: 1,
+    picks: [
+      { key: 'powerbank', lead: "2개를 챙길 계획이라면 본체에 mAh와 Wh가 함께 찍힌 제품인지 확인하고 고르세요. 표기가 없으면 보안검색에서 설명하기 어렵습니다." },
+    ],
+  },
+  'tokyo-power-adapter-necessity': {
+    afterSection: 0,
+    picks: [
+      { key: 'adapter', lead: "충전기에 100~240V가 적혀 있다면 변압기 없이 이 돼지코(110V 11자 변환)만 있으면 됩니다." },
+      { key: 'multi', lead: "호텔 콘센트가 적을 때 휴대폰과 보조배터리를 함께 꽂으려면 USB 포트가 있는 멀티어댑터를 비교해 보세요." },
+    ],
+  },
   'japan-taxfree-refund-method-november-2026': {
     afterSection: 4,
     picks: [
