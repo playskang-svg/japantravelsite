@@ -3,13 +3,13 @@
   "label": "일본여행",
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "scannedAt": "2026-12-12T11:45:05.070Z",
+  "scannedAt": "2026-12-13T09:38:50.523Z",
   "pagesCrawled": 200,
   "sitemapUrls": 291,
   "externalChecked": 362,
   "summary": {
-    "medium": 16,
-    "low": 29
+    "medium": 17,
+    "low": 28
   },
   "occurrences": 45,
   "findings": [
@@ -90,6 +90,16 @@
       "status": 404,
       "refs": 1,
       "text": "JR西日本(JR서일본) 공식 — 간사이 패스 확인일 2026-09-15",
+      "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
+    },
+    {
+      "severity": "medium",
+      "kind": "dead-external-link",
+      "page": "https://japan.noluga.com/guide/japan-dcc-block-krw-payment",
+      "href": "https://eiec.kdi.re.kr/policy/materialView.do?num=215018",
+      "status": 400,
+      "refs": 1,
+      "text": "KDI 경제교육정보센터 — 카드 해외원화결제(DCC)에 대한 소비자 안내가 강화됩니다(금융감독원, 2021-06-17) 확인일 2026-09-1",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
     {
@@ -264,15 +274,6 @@
       "severity": "low",
       "kind": "external-unreachable",
       "page": "https://japan.noluga.com/guide/japan-esim-3n4d-data",
-      "href": "https://support.apple.com/ko-kr/118227",
-      "status": 429,
-      "error": null,
-      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/japan-esim-3n4d-data",
       "href": "https://support.apple.com/ko-kr/118669",
       "status": 429,
       "error": null,
@@ -299,6 +300,15 @@
     {
       "severity": "low",
       "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/japan-esim-not-working-fix",
+      "href": "https://support.apple.com/ko-kr/120000",
+      "status": 429,
+      "error": null,
+      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
       "page": "https://japan.noluga.com/guide/japan-pregnant-flight-checklist",
       "href": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/expectant-mothers",
       "status": 0,
@@ -308,11 +318,11 @@
     {
       "severity": "low",
       "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/japan-esim-hotspot-tethering",
-      "href": "https://support.apple.com/ko-kr/111785",
-      "status": 429,
+      "page": "https://japan.noluga.com/guide/galaxy-japan-esim-support",
+      "href": "https://www.samsungsvc.co.kr/solution/1314583",
+      "status": 502,
       "error": null,
-      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
+      "note": "502 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
       "severity": "low",
@@ -348,15 +358,6 @@
       "href": "https://www.tokyodisneyresort.jp/tdr/guide/app_service/standbypass.html",
       "status": 0,
       "error": "The operation was aborted due to timeout",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/japan-esim-call-text-receive-forwarding",
-      "href": "https://product.kt.com/wDic/productDetail.do?ItemCode=410",
-      "status": 0,
-      "error": "fetch failed",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
