@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { ArrowRight, Building2, ShieldCheck, TicketCheck } from 'lucide-react';
 import { ctaLabels, getTicketKind, microcopy } from '@/lib/booking-copy';
 import type { GuideAffiliateItem } from '@/lib/guide-affiliate-mapping';
-import { providerLabel, resolveItems, shortReason, sponsoredProps, type ResolvedItem } from './booking-utils';
+import { providerLabel, resolveItems, shortReason, sponsoredProps, ticketCtaLabel, ticketSeller, type ResolvedItem } from './booking-utils';
 
 export type BookingStripProps = {
   items: GuideAffiliateItem[];
@@ -73,14 +73,14 @@ function StripCell({ item, placement }: { item: ResolvedItem; placement: string 
         <div className="bk-strip__meta">
           <p className="bk-strip__pills">
             <span className="bk-pill bk-pill--kind">입장권</span>
-            <span className="bk-pill bk-pill--provider">{providerLabel(affiliate.provider) || '클룩'}</span>
+            <span className="bk-pill bk-pill--provider">{ticketSeller(affiliate)}</span>
           </p>
           <h3 className="bk-strip__name">{ticket.name}</h3>
           <p className="bk-strip__reason">{shortReason(item.reason, ticket.fit)}</p>
         </div>
       </div>
       <a className="bk-btn bk-btn--primary bk-strip__cta" {...sponsoredProps({ href: affiliate.url, provider: affiliate.provider, item: ticket.id, placement, tier: 1 })}>
-        <span className="bk-btn__label">{ctaLabels.ticketPrimary[getTicketKind(ticket.id)]}</span>
+        <span className="bk-btn__label">{ticketCtaLabel(ticket.id, affiliate, 'primary')}</span>
         <ArrowRight className="bk-btn__arrow" size={16} aria-hidden="true" />
       </a>
       <p className="bk-strip__foot">

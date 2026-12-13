@@ -3,7 +3,7 @@ import { ArrowRight, BadgeCheck, ChevronDown, ExternalLink, Hourglass, ListCheck
 import type { AffiliateLink } from '@/lib/affiliate-links';
 import { ctaLabels, getTicketKind, microcopy, ticketUrgency } from '@/lib/booking-copy';
 import type { TicketPick } from '@/lib/travel-data';
-import { providerLabel, shortReason, sponsoredProps } from './booking-utils';
+import { shortReason, sponsoredProps, ticketCtaLabel, ticketSeller } from './booking-utils';
 import { TypoPanel } from './typo-panel';
 
 export type TicketBookingCardProps = {
@@ -24,7 +24,7 @@ export function TicketBookingCard({ ticket, affiliate, placement, compact = fals
   if (!affiliate?.url) return null;
   const kind = getTicketKind(ticket.id);
   const urgency = ticketUrgency[ticket.id];
-  const provider = providerLabel(affiliate.provider) || '클룩';
+  const provider = ticketSeller(affiliate);
   const Heading = headingLevel;
   const dark = tone === 'dark';
   const link = sponsoredProps({ href: affiliate.url, provider: affiliate.provider, item: ticket.id, placement, tier: 1 });
@@ -48,7 +48,7 @@ export function TicketBookingCard({ ticket, affiliate, placement, compact = fals
           {urgency ? <p className="bk-tile__urgency">{urgency.short}</p> : null}
           <p className="bk-tile__reason">{shortReason(reason, ticket.fit)}</p>
           <a className={`bk-btn ${dark ? 'bk-btn--dark' : 'bk-btn--primary'} bk-tile__cta`} {...link}>
-            <span className="bk-btn__label">{ctaLabels.ticketShort[kind]}</span>
+            <span className="bk-btn__label">{ticketCtaLabel(ticket.id, affiliate, 'short')}</span>
             <ArrowRight className="bk-btn__arrow" size={16} aria-hidden="true" />
           </a>
           <a className="bk-tile__alt" href={ticket.official.url} target="_blank" rel="noopener noreferrer">
@@ -126,7 +126,7 @@ export function TicketBookingCard({ ticket, affiliate, placement, compact = fals
       </div>
       <div className="bk-ticket__actions">
         <a className={`bk-btn ${dark ? 'bk-btn--dark' : 'bk-btn--primary'} bk-btn--lg`} {...link}>
-          <span className="bk-btn__label">{ctaLabels.ticketPrimary[kind]}</span>
+          <span className="bk-btn__label">{ticketCtaLabel(ticket.id, affiliate, 'primary')}</span>
           <ArrowRight className="bk-btn__arrow" size={18} aria-hidden="true" />
         </a>
         <ul className="bk-chips" aria-label="예약 전 알아둘 것">

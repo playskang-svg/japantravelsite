@@ -27,6 +27,19 @@ export function providerSlug(provider: string | undefined): ProviderSlug {
 }
 
 /** 화면에 보이는 제공처 이름. 세시간전 단축 링크로 연결되는 입장권은 클룩 상품이다. */
+/** 입장권 카드에 보여 줄 판매처. seller 가 있으면 그것(유심사 등), 없으면 providerLabel. */
+export function ticketSeller(affiliate: Pick<AffiliateLink, 'provider' | 'seller'> | undefined): string {
+  return affiliate?.seller ?? (providerLabel(affiliate?.provider) || '클룩');
+}
+
+/** 입장권 버튼 문구. 클룩이 아닌 판매처(유심사 eSIM 등)에 '클룩 모바일 바우처' 문구가 붙지 않게 한다. */
+export function ticketCtaLabel(id: string, affiliate: Pick<AffiliateLink, 'provider' | 'seller' | 'label'> | undefined, variant: 'primary' | 'short'): string {
+  const seller = ticketSeller(affiliate);
+  if (seller !== '클룩') return variant === 'primary' ? (affiliate?.label ?? `${seller} 가격 보기`) : `${seller} 가격 보기`;
+  const kind = getTicketKind(id);
+  return variant === 'primary' ? ctaLabels.ticketPrimary[kind] : ctaLabels.ticketShort[kind];
+}
+
 export function providerLabel(provider: string | undefined): string {
   if (provider === '세시간전') return '클룩';
   return provider ?? '';
@@ -176,7 +189,7 @@ export function barLinkFromItem(item: ResolvedItem, labels: { hotel?: string; ti
   }
   return {
     href: item.affiliate.url,
-    label: labels.ticket ?? ctaLabels.ticketShort[getTicketKind(item.id)],
+    label: labels.ticket ?? ticketCtaLabel(item.id, item.affiliate, 'short'),
     provider: item.affiliate.provider,
     itemId: item.id,
     name: item.ticket.name,

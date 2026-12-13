@@ -13,6 +13,8 @@ export type AffiliateLink = {
   url: string;
   label?: string;
   offers?: HotelOtaOffer[];
+  /** 실제 판매처 이름. 세시간전 링크인데 클룩 상품이 아닐 때(예: 유심사 eSIM) 버튼·표시에 쓴다 */
+  seller?: string;
   /** 상품 페이지(제목)를 직접 확인하지 못한 링크. 운영자 확인 후 지운다. lib/affiliate-deeplinks.ts 참고 */
   unverified?: boolean;
 };
@@ -331,6 +333,7 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
   // 2026-12-10 세시간전 유심사 정식 제휴링크(playskang AID 136206, 구매 20% 할인 옵션)
   'japan-esim-klook': {
     provider: '세시간전',
+    seller: '유심사',
     url: 'https://3ha.in/r/802301',
     label: '유심사 일본 eSIM 할인가 보기',
   },
