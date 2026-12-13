@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { ctaLabels, getTicketKind, microcopy } from '@/lib/booking-copy';
 import type { GuideAffiliateItem } from '@/lib/guide-affiliate-mapping';
-import { resolveItem, shortReason, sponsoredProps } from './booking-utils';
+import { resolveItem, shortReason, sponsoredProps, ticketCtaLabel } from './booking-utils';
 
 export type GuideTocCardProps = {
   /** strip 1번 아이템(getGuideBookingContext().stripItems[0]) */
@@ -33,7 +33,7 @@ export function GuideTocCard({ item, placement = 'guide-toc' }: GuideTocCardProp
     provider = resolved.affiliate.provider;
     name = resolved.ticket.name;
     fit = resolved.ticket.fit;
-    label = ctaLabels.ticketShort[getTicketKind(resolved.id)];
+    label = ticketCtaLabel(resolved.id, resolved.affiliate, 'short');
   }
 
   return (
