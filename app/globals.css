@@ -488,6 +488,12 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .city-page .simple-card-grid > a:first-child { grid-row: span 2; display: flex; flex-direction: column; justify-content: end; min-height: 330px; background: var(--ink); color: white; }
 .city-page .simple-card-grid > a:first-child p { color: #d1dcda; }
 .city-page .simple-card-grid > a:first-child span { color: var(--yellow); }
+/* 도시 허브 상단 "먼저 읽을 글": 아래 대표 글 목록의 첫 카드 강조(어두운 대형 카드) 규칙을 물려받지 않게 한다. */
+.lead-guide-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.city-page .lead-guide-grid > a:first-child { grid-row: auto; min-height: 0; background: var(--white); color: inherit; }
+.city-page .lead-guide-grid > a:first-child p { color: var(--ink-soft); }
+.city-page .lead-guide-grid > a:first-child span { color: var(--red); }
+@media (max-width: 900px) { .lead-guide-grid { grid-template-columns: 1fr; } }
 
 /* landmark pages — ticket / venue briefing */
 .landmark-page { padding-top: 24px; }

@@ -120,7 +120,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             <div><p className="kicker">먼저 읽을 글</p><h2>{city.name}에서 결정이 남는 질문</h2></div>
             <p className="section-note">이 도시의 숙소 위치·이동·입장권 기준을 먼저 정리한 글입니다. {city.name} 관련 글 {cityGuides.length}편은 <a href="#city-guides">아래 목록</a>에 이어집니다.</p>
           </div>
-          <div className="simple-card-grid">
+          <div className="simple-card-grid lead-guide-grid">
             {leadGuides.map((guide) => (
               <Link href={`/guide/${guide.slug}`} key={guide.slug}>
                 <span>{guide.category}</span><h3>{guide.title}</h3><p>{guide.summary}</p>
