@@ -536,6 +536,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .article-dates span::before { content: '● '; color: var(--red); font-size: 8px; }
 .guide-page .article-column > section, .guide-page .article-column > div { scroll-margin-top: 24px; margin-bottom: 58px; }
 .guide-table-wrap { overflow-x: auto; border-top: 2px solid var(--ink); }
+.guide-detail-section .guide-table-wrap { margin: 18px 0 6px; }
+.guide-detail-section .guide-table caption { caption-side: top; text-align: left; font-size: 12px; font-weight: 700; color: #6b6458; padding: 10px 2px 12px; }
 .guide-table { width: 100%; min-width: 610px; border-collapse: collapse; font-size: 13px; }
 .guide-table th, .guide-table td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.6; }
 .guide-table th { background: var(--paper-deep); color: var(--red-dark); font-size: 12px; }

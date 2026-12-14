@@ -48,6 +48,8 @@ export type Guide = {
     title: string;
     paragraphs: string[];
     bullets?: string[];
+    /** 절 안에 넣는 표. 비교표(comparison)와 별개로 한 글에 여러 개를 둘 수 있다. */
+    table?: { caption?: string; headers: string[]; rows: string[][] };
     image?: GuideImage;
     button?: GuideButton;
   }[];

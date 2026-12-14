@@ -379,6 +379,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                   <h2>{section.title}</h2>
                   {section.image && <GuideFigure image={section.image} />}
                   {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {section.table && (
+                    <div className="guide-table-wrap">
+                      <table className="guide-table">
+                        {section.table.caption && <caption>{section.table.caption}</caption>}
+                        <thead><tr>{section.table.headers.map((header) => <th key={header}>{header}</th>)}</tr></thead>
+                        <tbody>{section.table.rows.map((row) => <tr key={row.join('-')}>{row.map((cell, cellIndex) => <td key={`${row[0]}-${cellIndex}`}>{cell}</td>)}</tr>)}</tbody>
+                      </table>
+                    </div>
+                  )}
                   {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
                   {section.button && <GuideCta button={section.button} />}
                 </section>

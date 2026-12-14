@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageShell } from '@/components/site-shell';
 import { cities, guides, landmarks } from '@/lib/travel-data';
+import { baseGuides, priorityGuides, seniorFilialGuides } from '@/lib/guides-loader';
 
 export const metadata: Metadata = {
   title: '사이트 소개 | 일본여행 준비의 모든 것',
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: '다루는 범위',
-    body: `도쿄·오사카·후쿠오카·교토·삿포로·나고야·오키나와·히로시마 ${cities.length}개 도시의 숙소 위치·공항 이동·입장권, 그리고 도시를 가리지 않는 통신·결제·준비물을 다룹니다. 지금 공개된 글은 ${guides.length}편이고, 도시 허브 ${cities.length}곳과 랜드마크 ${landmarks.length}곳에서 관련 글을 모아 봅니다.`,
+    body: `도쿄·오사카·후쿠오카·교토·삿포로·나고야·오키나와·히로시마 ${cities.length}개 도시의 숙소 위치·공항 이동·입장권, 그리고 도시를 가리지 않는 통신·결제·준비물을 다룹니다. 지금 공개된 전체 가이드는 ${guides.length}편으로, 주제 가이드 ${priorityGuides.length}편과 부모님 여행 ${seniorFilialGuides.length}편, 기본 안내 ${baseGuides.length}편을 합친 수입니다. 도시 허브 ${cities.length}곳과 랜드마크 ${landmarks.length}곳에서 관련 글을 모아 봅니다.`,
   },
   {
     title: '답하는 질문',
