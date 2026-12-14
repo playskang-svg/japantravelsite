@@ -15,7 +15,9 @@ import type { Metadata } from 'next';
 // 홈 캐노니컬 누락 보완(2026-11-13). 2026-12-14: 사이트맵과 같은 표기(끝 슬래시)로 맞춰
 // Search Console의 "사용자 선언 표준 URL"이 비어 보이지 않게 한다. 기존 metadata는 alternates만 병합한다.
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://japan.noluga.com').replace(/\/$/, '');
-export const metadata: Metadata = { alternates: { canonical: `${siteUrl}/` } };
+// vinext 메타데이터 정규화가 홈 canonical의 끝 슬래시를 지워서, 사이트맵과 같은 표기를
+// 그대로 내보내려고 link 태그로 직접 선언한다(React 19가 head로 올린다).
+export const metadata: Metadata = {};
 
 // priorityGuides는 order 오름차순 정렬이라 최신 글이 배열 끝에 있다.
 const latest = priorityGuides.slice(-8).reverse();
@@ -34,6 +36,7 @@ export default function Home() {
 
   return (
     <PageShell after={stickyBar}>
+      <link rel="canonical" href={`${siteUrl}/`} />
       <HomeExplorer
         afterHero={
           <div className="content-section" style={{ paddingTop: 16, paddingBottom: 0 }}>
