@@ -12,8 +12,10 @@ import { priorityGuides } from '@/lib/guides-loader';
 import { ctaLabels, heroCopy } from '@/lib/booking-copy';
 import type { Metadata } from 'next';
 
-// 홈 캐노니컬 누락 보완(2026-11-13).
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+// 홈 캐노니컬 누락 보완(2026-11-13). 2026-12-14: 사이트맵과 같은 표기(끝 슬래시)로 맞춰
+// Search Console의 "사용자 선언 표준 URL"이 비어 보이지 않게 한다. 기존 metadata는 alternates만 병합한다.
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://japan.noluga.com').replace(/\/$/, '');
+export const metadata: Metadata = { alternates: { canonical: `${siteUrl}/` } };
 
 // priorityGuides는 order 오름차순 정렬이라 최신 글이 배열 끝에 있다.
 const latest = priorityGuides.slice(-8).reverse();

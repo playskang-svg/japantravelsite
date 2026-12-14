@@ -12,6 +12,7 @@ type Entry = { path: string; lastmod: string; changefreq: string; priority: stri
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://japan.noluga.com').replace(/\/$/, '');
 
 const FALLBACK_DATE = '2026-09-01';
+const TRUST_PAGE_DATE = '2026-12-14';
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 function toDate(...candidates: (string | undefined)[]): string {
@@ -60,6 +61,10 @@ function buildEntries(): Entry[] {
     { path: '/essentials', lastmod: newest, changefreq: 'weekly', priority: '0.8' },
     { path: '/deals', lastmod: newest, changefreq: 'weekly', priority: '0.8' },
     { path: '/affiliate-policy', lastmod: FALLBACK_DATE, changefreq: 'yearly', priority: '0.3' },
+    // 신뢰·운영 정보_page (2026-12-14 신설). 색인 진입로를 위해 사이트맵에 포함한다.
+    { path: '/about', lastmod: TRUST_PAGE_DATE, changefreq: 'yearly', priority: '0.4' },
+    { path: '/editorial-policy', lastmod: TRUST_PAGE_DATE, changefreq: 'yearly', priority: '0.4' },
+    { path: '/contact', lastmod: TRUST_PAGE_DATE, changefreq: 'yearly', priority: '0.3' },
   ];
 
   return [...staticEntries, ...cityEntries, ...landmarkEntries, ...guideEntries];

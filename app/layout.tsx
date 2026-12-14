@@ -29,6 +29,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://japan.noluga.com').replace(/\/$/, '');
   // GA4 property japan.noluga.com (psaksg GA, account 놀러가). Hardcoded so the env var no longer points to the old unowned ID (deploy 2026-10-09).
   const gaId = 'G-KPWW603PKQ';
   const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
@@ -41,6 +42,37 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <meta name="naver-site-verification" content="ff018f33da5528596a1c71d10b4c57e589c2aa75" />
         <meta name="google-site-verification" content="anmxm8zNdfuFuegpE1ROSffkKu05F-dv56Xlw6hpqQ8" />
+        {/* 검색엔진이 사이트 주체를 운영 사이트(noluga.com)와 같은 단위로 인식하도록 하는 기본 구조화 데이터 */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'Organization',
+                  '@id': `${SITE_URL}/#organization`,
+                  name: '일본여행 준비의 모든 것',
+                  url: `${SITE_URL}/`,
+                  logo: `${SITE_URL}/og.png`,
+                  parentOrganization: { '@type': 'Organization', name: '놀러가', url: 'https://noluga.com/' },
+                  sameAs: ['https://noluga.com/'],
+                  contactPoint: [
+                    { '@type': 'ContactPoint', contactType: 'customer support', email: 'contact@noluga.com', availableLanguage: ['ko'] },
+                  ],
+                },
+                {
+                  '@type': 'WebSite',
+                  '@id': `${SITE_URL}/#website`,
+                  name: '일본여행 준비의 모든 것',
+                  url: `${SITE_URL}/`,
+                  inLanguage: 'ko-KR',
+                  publisher: { '@id': `${SITE_URL}/#organization` },
+                },
+              ],
+            }).replaceAll('<', '\\u003c'),
+          }}
+        />
         {gaId ? (
           <>
             <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />

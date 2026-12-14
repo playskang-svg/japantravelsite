@@ -42,6 +42,9 @@ export function SiteFooter() {
         <Link href="/affiliate-policy">광고·제휴 운영 원칙</Link>
         <Link href="/#cities">도시별 보기</Link>
         <Link href="/#landmarks">랜드마크</Link>
+        <Link href="/about">사이트 소개</Link>
+        <Link href="/editorial-policy">편집 원칙</Link>
+        <Link href="/contact">문의하기</Link>
       </div>
       <div className="footer-links" aria-label="함께 보면 좋은 정보">
         <a href="https://noluga.com/">놀러가 · 국내여행</a>

@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { PageShell } from '@/components/site-shell';
 import { cities, guides } from '@/lib/travel-data';
+import { representativeGuides } from '@/lib/editorial-picks';
 import { priorityGuides } from '@/lib/guides-loader';
 import { regionOrder } from '@/lib/site-nav';
 import { categoryAnchor, groupByCategory, groupByRegion, NATIONWIDE, regionAnchor, TOPICS, TOPIC_META, topicOfCategory } from '@/lib/taxonomy';
@@ -73,6 +74,23 @@ export default function GuidesPage() {
           <h1>일본여행 핵심 여행 주제글</h1>
           <p>누구나 읽는 도시 소개보다 “3박4일 eSIM 몇 GB?”, “난바와 우메다 중 어디?”, “USJ 입장권과 익스프레스 차이?”처럼 결제와 출발 직전의 질문에 답합니다. 지역별 매너·날씨·재해 대비·예약 타이밍까지 총 {priorityGuides.length}편을 아래에서 지역별로 모두 볼 수 있습니다.</p>
         </header>
+
+        <section className="content-section guide-lead-section" id="lead-guides">
+          <div className="section-heading">
+            <div><p className="kicker">처음이라면 이 순서</p><h2>출발 전에 답이 필요한 대표 가이드</h2></div>
+            <p className="section-note">준비물·통신·서류·결제·숙소 위치·공항 이동처럼 도시를 가리지 않고 결정이 남는 질문부터 정리했습니다. 아래에서 도시별·주제별 전체 {priorityGuides.length}편을 볼 수 있습니다.</p>
+          </div>
+          <div className="simple-card-grid">
+            {representativeGuides.map((guide) => (
+              <Link href={`/guide/${guide.slug}`} key={guide.slug}>
+                <span>{guide.category}</span>
+                <h3>{guide.title}</h3>
+                <p>{guide.summary}</p>
+                <strong>기준과 체크리스트 보기 <ArrowRight size={16} /></strong>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         <section className="content-section filial-cluster" id="filial-travel">
           <div className="section-heading">

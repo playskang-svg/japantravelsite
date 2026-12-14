@@ -398,7 +398,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             {shoppingConnect && <ShoppingConnectCard pick={shoppingConnect} />}
 
             {hasRecs && (
-              <AffiliateRecommendations items={affiliateItems} placement="guide-recs" max={4} excludeIds={stripIds} />
+              // 공통 제휴 블록 축소(2026-12-14): 카드·링크는 그대로 두고, 모든 글에 같은 문장으로 반복되던
+              // '먼저 잡아두는 이유' 일반 문단은 글 하단에서는 빼서 본문 비중을 높인다.
+              <AffiliateRecommendations items={affiliateItems} placement="guide-recs" max={4} excludeIds={stripIds} showWhy={false} />
             )}
 
             {!stripAfterSteps && <BookingStrip id="booking-strip" items={booking.stripItems} heading={booking.stripHeading} placement="guide-strip" />}
@@ -443,6 +445,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 <TriangleAlert size={22} />
                 <p>시간표·가격·입장·반입 규정은 바뀔 수 있습니다. 여행 날짜의 최신 조건을 아래 공식 페이지에서 다시 확인하세요.</p>
               </div>
+              <p className="guide-editorial-note">
+                이 글은 <Link href="/editorial-policy">편집 원칙</Link>에 따라 출처를 확인해 썼습니다. 확인일 이후 조건이 바뀌었거나 틀린 내용이 있으면 <Link href="/contact">문의하기</Link>로 알려 주세요.
+              </p>
               <div className="guide-sources">
                 {sources.map((entry) => <SourceLink key={entry.url} source={entry} />)}
               </div>

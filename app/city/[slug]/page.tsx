@@ -13,7 +13,7 @@ import { PageShell } from '@/components/site-shell';
 import { SourceLink } from '@/components/source-link';
 import { getHotelOffers, getTicketLink } from '@/lib/affiliate-links';
 import { ctaLabels, getTicketKind, heroCopy } from '@/lib/booking-copy';
-import { cities, getCity, getCityGuides, landmarks } from '@/lib/travel-data';
+import { cities, getCity, getCityGuides, getGuide, landmarks } from '@/lib/travel-data';
 
 export function generateStaticParams() {
   return cities.map((city) => ({ slug: city.slug }));
@@ -35,6 +35,12 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
   if (!city) notFound();
   const cityLandmarks = landmarks.filter((item) => city.landmarkSlugs.includes(item.slug));
   const cityGuides = getCityGuides(city);
+  // 손으로 고른 대표 글(guideSlugs)을 페이지 상단에 먼저 노출한다. 지금까지는 페이지 맨 아래
+  // 카드 목록에만 있어서 도시 허브에서 대표 글로 가는 내부링크가 약했다.
+  const leadGuides = city.guideSlugs
+    .map((slug) => getGuide(slug))
+    .filter((guide): guide is NonNullable<typeof guide> => Boolean(guide))
+    .slice(0, 3);
 
   // 링크가 있는 호텔·티켓만 예약 카드로 그린다(링크 없는 상품은 CTA 숨김 규칙 유지). 순위는 링크 있는 호텔 기준으로 다시 매긴다.
   const bookingHotels = city.hotels
@@ -107,6 +113,23 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       <div className="content-section" style={{ paddingTop: 0, paddingBottom: 0 }}>
         <CityUrgency citySlug={city.slug} />
       </div>
+
+      {leadGuides.length > 0 && (
+        <section className="content-section city-lead-guides" id="lead-guides">
+          <div className="section-heading">
+            <div><p className="kicker">먼저 읽을 글</p><h2>{city.name}에서 결정이 남는 질문</h2></div>
+            <p className="section-note">이 도시의 숙소 위치·이동·입장권 기준을 먼저 정리한 글입니다. {city.name} 관련 글 {cityGuides.length}편은 <a href="#city-guides">아래 목록</a>에 이어집니다.</p>
+          </div>
+          <div className="simple-card-grid">
+            {leadGuides.map((guide) => (
+              <Link href={`/guide/${guide.slug}`} key={guide.slug}>
+                <span>{guide.category}</span><h3>{guide.title}</h3><p>{guide.summary}</p>
+                <strong>기준 보기 <ArrowRight size={16} /></strong>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="content-section two-column-section">
         <div>
@@ -192,7 +215,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       </section>
       )}
 
-      <section className="content-section">
+      <section className="content-section" id="city-guides">
         <div className="section-heading">
           <div><p className="kicker">{city.name} 관련 글 {cityLandmarks.length + cityGuides.length}편</p><h2>소개보다 방문 판단에 필요한 정보</h2></div>
         </div>
