@@ -236,61 +236,61 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
   // unverified: true 로 표시해 두었으니, 운영자가 브라우저에서 한 번 열어 보고 확인되면 플래그를 지운다.
   'kyoto-subway-bus-1day-pass': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/118071-kyoto-city-subway-and-bus-ticket/'),
+    url: 'https://3ha.in/r/1077463', // 세시간전 클룩 118071
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'kyoto-sagano-romantic-train-ticket': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/17066-sagano-romantic-train-ticket-kyoto/'),
+    url: 'https://3ha.in/r/1077468', // 세시간전 클룩 17066
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'kyoto-kansai-railway-pass': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/1329-kansai-thru-pass-osaka/'),
+    url: 'https://3ha.in/r/1077471', // 세시간전 클룩 1329
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'sapporo-jr-hokkaido-rail-pass': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/3067-jr-hokkaido-rail-pass-jr-pass/'),
+    url: 'https://3ha.in/r/1077472', // 세시간전 클룩 3067
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'sapporo-furano-area-pass': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/71864-hokkaido-sapporo-furano-area-pass-4-day/'),
+    url: 'https://3ha.in/r/1077477', // 세시간전 클룩 71864
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'sapporo-otaru-shakotan-day-tour': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/118115-japan-hokkaido-shakotan-otaru-1day-bus-tour-raku-tour/'),
+    url: 'https://3ha.in/r/1077479', // 세시간전 클룩 118115
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'sapporo-biei-day-tour': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/139564-biei-bus-tour-departing-from-sapporo-hokkaido-japan/'),
+    url: 'https://3ha.in/r/1077481', // 세시간전 클룩 139564
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'nagoya-ghibli-park-ticket': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/132673-ghibli-park-ticket/'),
+    url: 'https://3ha.in/r/1077484', // 세시간전 클룩 132673
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'nagoya-takayama-shirakawago-day-tour': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/14117-takayama-shirakawa-go-day-trip-nagoya/'),
+    url: 'https://3ha.in/r/1077486', // 세시간전 클룩 14117
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'nagoya-meitetsu-centrair-train-ticket': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/15411-central-japan-international-airport-nagoya/'),
+    url: 'https://3ha.in/r/1077488', // 세시간전 클룩 15411
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
@@ -351,13 +351,13 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
   },
   'japan-keisei-skyliner': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/1410-skyliner-tokyo/'),
+    url: 'https://3ha.in/r/1077460', // 세시간전 클룩 1410
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'japan-tokyo-subway-ticket': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/1552-subway-ticket-tokyo/'),
+    url: 'https://3ha.in/r/1077456', // 세시간전 클룩 1552
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
