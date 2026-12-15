@@ -1,4 +1,4 @@
-import { agodaHotelLink, klookLink, tripLink } from '@/lib/affiliate-deeplinks';
+import { agodaHotelLink, tripLink } from '@/lib/affiliate-deeplinks';
 
 export type HotelOtaOffer = {
   provider: '아고다' | '트립닷컴' | '호텔스컴바인' | '호텔스닷컴';
@@ -296,37 +296,37 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
   },
   'okinawa-churaumi-aquarium-ticket': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/1421-churaumi-aquarium-okinawa/'),
+    url: 'https://3ha.in/r/1085034', // 세시간전 클룩 1421
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'okinawa-yui-rail-1day-pass': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/94557-okinawa-monorail-yuirail/'),
+    url: 'https://3ha.in/r/1085037', // 세시간전 클룩 94557
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'okinawa-north-bus-tour-churaumi': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/82595-okinawa-tour-with-aquarium-ticket/'),
+    url: 'https://3ha.in/r/1085038', // 세시간전 클룩 82595
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'hiroshima-miyajima-day-bus-tour': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/76852-hiroshima-miyajima-bus-tour/'),
+    url: 'https://3ha.in/r/1085043', // 세시간전 클룩 76852
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'hiroshima-yamaguchi-area-pass': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/2769-5-day-jr-hiroshima-yamaguchi-area-jr-pass/'),
+    url: 'https://3ha.in/r/1085044', // 세시간전 클룩 2769
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'hiroshima-setouchi-area-pass': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/2777-7-day-jr-setouchi-area-jr-pass/'),
+    url: 'https://3ha.in/r/1085045', // 세시간전 클룩 2777
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
@@ -339,13 +339,13 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
   },
   'japan-jr-pass-7day': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/1420-7-day-whole-japan-rail-pass-jr-pass/'),
+    url: 'https://3ha.in/r/1085047', // 세시간전 클룩 1420
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
   'japan-haruka-kansai-airport-express': {
     provider: '클룩',
-    url: klookLink('https://www.klook.com/ko/activity/18400-jr-haruka-airport-express-train-tickets-osaka/'),
+    url: 'https://3ha.in/r/1085048', // 세시간전 클룩 18400
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
@@ -360,6 +360,16 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     url: 'https://3ha.in/r/1077456', // 세시간전 클룩 1552
     label: '클룩 실시간 가격 조회',
     unverified: true,
+  },
+  'kannawaen-beppu': {
+    provider: '아고다',
+    url: 'https://3ha.in/r/1085065',
+    label: '아고다 실시간 가격 조회',
+  },
+  'jr-kyushu-rail-pass-north': {
+    provider: '클룩',
+    url: 'https://3ha.in/r/1085056',
+    label: '클룩 실시간 가격 조회',
   },
 };
 
