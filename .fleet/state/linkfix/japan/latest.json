@@ -3,22 +3,31 @@
   "label": "일본여행",
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "scannedAt": "2026-12-14T10:00:06.100Z",
+  "scannedAt": "2026-12-15T15:56:08.262Z",
   "pagesCrawled": 200,
-  "sitemapUrls": 291,
+  "sitemapUrls": 299,
   "externalChecked": 350,
   "summary": {
-    "medium": 16,
-    "low": 27
+    "medium": 18,
+    "low": 28
   },
-  "occurrences": 43,
+  "occurrences": 46,
   "findings": [
     {
       "severity": "medium",
       "kind": "http-to-https",
-      "page": "https://japan.noluga.com/guide/yokohama-cosmoworld-ferris-wheel-fee",
-      "href": "http://cosmoworld.jp/ticket/",
-      "text": "요코하마 코스모월드 공식 - 이용요금 안내 확인일 2026-09-16",
+      "page": "https://japan.noluga.com/hotels",
+      "href": "http://www.kannawaen.jp/en",
+      "text": "공식 위치·교통 안내",
+      "nav": false,
+      "note": "http 링크. https로 올려야 한다"
+    },
+    {
+      "severity": "medium",
+      "kind": "http-to-https",
+      "page": "https://japan.noluga.com/city/fukuoka",
+      "href": "http://www.kannawaen.jp/en",
+      "text": "공식 위치·교통 안내",
       "nav": false,
       "note": "http 링크. https로 올려야 한다"
     },
@@ -90,6 +99,16 @@
       "status": 404,
       "refs": 1,
       "text": "JR西日本(JR서일본) 공식 — 간사이 패스 확인일 2026-09-15",
+      "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
+    },
+    {
+      "severity": "medium",
+      "kind": "dead-external-link",
+      "page": "https://japan.noluga.com/guide/japan-dcc-block-krw-payment",
+      "href": "https://eiec.kdi.re.kr/policy/materialView.do?num=215018",
+      "status": 400,
+      "refs": 1,
+      "text": "KDI 경제교육정보센터 — 카드 해외원화결제(DCC)에 대한 소비자 안내가 강화됩니다(금융감독원, 2021-06-17) 확인일 2026-09-1",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
     {
@@ -263,15 +282,6 @@
     {
       "severity": "low",
       "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/japan-esim-3n4d-data",
-      "href": "https://support.apple.com/ko-kr/118669",
-      "status": 429,
-      "error": null,
-      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
       "page": "https://japan.noluga.com/guide/takamatsu-station-kawaramachi-port-hotel",
       "href": "https://www.art-takamatsu.com/themes/main/about/pdf/takamatsu-map_ko.pdf",
       "status": 503,
@@ -317,6 +327,15 @@
     {
       "severity": "low",
       "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/galaxy-japan-esim-support",
+      "href": "https://www.samsungsvc.co.kr/solution/1314583",
+      "status": 502,
+      "error": null,
+      "note": "502 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
       "page": "https://japan.noluga.com/guide/japan-liquid-jelly-carry-on",
       "href": "https://www.molit.go.kr/USR/policyData/m_34681/dtl.jsp?id=273",
       "status": 0,
@@ -331,6 +350,15 @@
       "status": 0,
       "error": "The operation was aborted due to timeout",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/japan-sim-tray-eject-alternative",
+      "href": "https://support.apple.com/en-us/109357",
+      "status": 429,
+      "error": null,
+      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
       "severity": "low",
