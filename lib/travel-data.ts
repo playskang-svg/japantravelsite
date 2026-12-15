@@ -381,8 +381,27 @@ export const cities: City[] = [
         caution: '공항선에서 바로 연결되는 숙소로 오해하지 말고 하카타역 환승을 포함해 계산하세요. 텐진 중심까지의 실제 도보거리도 확인합니다.',
         official: { label: '호텔 몬토레 후쿠오카 공식 교통안내', url: 'https://www.hotelmonterey.co.jp/kr/fukuoka/access/', checkedAt: '2026-09-01' },
       },
+      {
+        id: 'kannawaen-beppu',
+        name: '칸나와엔(유야산소 칸나와엔)',
+        localName: 'Yuya Sanso Kannawaen',
+        area: '벳푸 칸나와 온천가(하카타에서 특급 소닉 이용)',
+        fit: '대욕장 대신 객실 안 온천을 쓰고 싶은 여행자, 생리 중이거나 타투가 있어 공용탕이 부담스러운 경우',
+        decision: '안내 기준 전 객실에 원천 온천의 노천탕과 실내탕이 있고, 칸나와의 우미지옥 바로 옆에 있습니다. 공용 대욕장에 들어가지 않아도 온천을 즐길 수 있는지가 핵심입니다.',
+        caution: '아고다 목록은 벳푸 숙소 리스트로 열리고 칸나와엔이 맨 위에 표시됩니다. 같은 이름의 다른 숙소와 헷갈리지 않게 주소(칸나와 345)와 객실 온천 포함 여부를 예약 전에 확인하세요.',
+        official: { label: '칸나와엔 공식 사이트(영문)', url: 'http://www.kannawaen.jp/en', checkedAt: '2026-12-15' },
+      },
     ],
     tickets: [
+      {
+        id: 'jr-kyushu-rail-pass-north',
+        name: 'JR 큐슈 레일패스(북큐슈 3·5일)',
+        category: '외국인 관광객 철도패스',
+        fit: '하카타에서 벳푸·유후인·나가사키 등 북큐슈를 특급으로 왕복하는 여행자',
+        decision: 'JR 큐슈 공식 안내 기준 북큐슈 패스는 특급 소닉을 탈 수 있고, 3일권 성인 15,000엔·5일권 17,000엔입니다. 하카타~벳푸 왕복 운임과 다른 이동을 합산해 패스가 이득인지 비교하세요.',
+        caution: '단기체류 외국인용이며 여권 제시가 필요합니다. 온라인 구매 가격은 다를 수 있고, 지정석 이용 횟수 제한을 공식 안내에서 확인하세요.',
+        official: { label: 'JR 큐슈 공식 레일패스 안내(영문)', url: 'https://www.jrkyushu.co.jp/english/railpass/railpass.html', checkedAt: '2026-12-15' },
+      },
       {
         id: 'fukuoka-tourist-city-pass',
         name: 'FUKUOKA TOURIST CITY PASS',

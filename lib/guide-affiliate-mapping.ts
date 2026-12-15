@@ -9,6 +9,16 @@ export type GuideAffiliateItem = {
 
 // 가이드 글 슬러그별 맞춤형 제휴 아이템 추천 매핑
 const customGuideMap: Record<string, GuideAffiliateItem[]> = {
+  // 벳푸 온천 생리 중 입욕: 객실 온천 료칸 + 이동
+  'beppu-onsen-menstruation-policy': [
+    { id: 'kannawaen-beppu', type: 'hotel', highlightReason: '전 객실에 노천탕·실내탕, 대욕장 없이 온천을 쓰는 벳푸 칸나와 료칸' },
+    { id: 'jr-kyushu-rail-pass-north', type: 'ticket', highlightReason: '하카타~벳푸 특급 소닉을 탈 수 있는 북큐슈 레일패스' },
+  ],
+  // 하카타~벳푸 소닉 요금
+  'hakata-beppu-sonic-train-fare': [
+    { id: 'jr-kyushu-rail-pass-north', type: 'ticket', highlightReason: '특급 소닉 포함, 왕복 운임과 비교할 북큐슈 레일패스' },
+    { id: 'kannawaen-beppu', type: 'hotel', highlightReason: '벳푸에서 1박할 때 객실 온천이 있는 칸나와 료칸' },
+  ],
   // 1. 시부야 스카이 공홈 vs 클룩
   'shibuya-sky-official-vs-klook': [
     { id: 'shibuya-sky-ticket', type: 'ticket', highlightReason: '글에서 비교한 시부야 스카이 입장권(클룩)' },
