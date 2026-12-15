@@ -248,6 +248,16 @@ export const cities: City[] = [
         official: { label: '호텔 한큐 레스파이어 오사카 공식 교통안내', url: 'https://www.hankyu-hotel.com/ko/hotel/respire/osaka/access', checkedAt: '2026-09-01' },
       },
       {
+        id: 'apa-hotel-shin-osaka-ekimae',
+        name: 'APA 호텔 신오사카 에키마에',
+        localName: 'APA Hotel Shin Osaka Ekimae',
+        area: '신오사카역 동쪽 출구',
+        fit: '신칸센으로 오사카에 도착하거나 이른 아침 신칸센을 타야 하는 여행자',
+        decision: '공식 안내 기준 JR 신오사카역 동쪽 출구에서 도보 약 2분, 오사카메트로 미도스지선 신오사카역에서는 약 8분입니다. 신칸센 승하차가 일정의 중심이면 이동이 가장 짧습니다.',
+        caution: '같은 이름의 APA 신오사카 다른 지점(에키마에 타워·에키미나미)과 헷갈리지 않게 호텔명과 주소(히가시요도가와구 히가시나카지마 1-21-27)를 예약 화면에서 확인하세요.',
+        official: { label: 'APA 호텔 신오사카 에키마에 공식 안내(영문)', url: 'https://www3.apahotel.com/hotel/kansai/osaka/shinosaka-ekimae/', checkedAt: '2026-12-15' },
+      },
+      {
         id: 'park-front-hotel-usj',
         name: '더 파크 프론트 호텔 앳 유니버설 스튜디오 재팬',
         localName: 'The Park Front Hotel at Universal Studios Japan',
@@ -940,6 +950,15 @@ export const cities: City[] = [
  * getTicket 은 이 목록도 찾고, citySlug 'japan' · cityName '일본 전역'으로 돌려준다.
  */
 export const universalTickets: TicketPick[] = [
+  {
+    id: 'shinkansen-tokyo-shin-osaka',
+    name: '도카이도 신칸센 도쿄→신오사카 승차권',
+    category: '신칸센 승차권',
+    fit: '연말연시나 주말에 도쿄와 오사카 사이를 신칸센으로 이동하며 좌석을 미리 잡아 두려는 여행자',
+    decision: '도쿄역 출발 신오사카역 도착 열차의 시간표와 요금을 날짜별로 보고 예약합니다. 연말연시 노조미 전석 지정석 기간에는 지정석부터 확보하세요.',
+    caution: '반대 방향(신오사카→도쿄)은 별도 상품입니다. 수령 방법과 변경·취소 조건을 예약 전에 확인하세요.',
+    official: { label: 'JR 도카이 공식 노조미 안내', url: 'https://railway.jr-central.co.jp/nozomi/', checkedAt: '2026-12-15' },
+  },
   {
     id: 'japan-esim-klook',
     name: '일본 eSIM(유심사, 세시간전 할인 링크)',

@@ -9,6 +9,29 @@ export type GuideAffiliateItem = {
 
 // 가이드 글 슬러그별 맞춤형 제휴 아이템 추천 매핑
 const customGuideMap: Record<string, GuideAffiliateItem[]> = {
+  // 연말연시 글 5편(2026-12-15)
+  'tokyo-new-years-eve-last-train-2026': [
+    { id: 'hotel-gracery-shinjuku', type: 'hotel', highlightReason: '임시열차가 다니는 야마노테선 신주쿠역 도보권 호텔' },
+    { id: 'shibuya-excel-hotel-tokyu', type: 'hotel', highlightReason: '카운트다운 인파가 모이는 시부야역 바로 옆 호텔' },
+    { id: 'japan-tokyo-subway-ticket', type: 'ticket', highlightReason: '12/31~1/1에 걸쳐 지하철을 여러 번 탈 때 비교할 시간제 패스' },
+  ],
+  'meiji-jingu-hatsumode-crowd-time-2027': [
+    { id: 'hotel-gracery-shinjuku', type: 'hotel', highlightReason: '야마노테선으로 하라주쿠·요요기 문까지 한두 정거장인 신주쿠 호텔' },
+    { id: 'shibuya-excel-hotel-tokyu', type: 'hotel', highlightReason: '하라주쿠 문까지 야마노테선 한 정거장인 시부야 호텔' },
+    { id: 'japan-tokyo-subway-ticket', type: 'ticket', highlightReason: '메이지진구마에역 포함 도쿄메트로·도에이 시간제 패스' },
+  ],
+  'japan-new-year-atm-cash-withdrawal-2027': [
+    { id: 'hotel-gracery-shinjuku', type: 'hotel', highlightReason: '1/1 체크인을 미리 결제해 현장 현금 부담을 줄이는 도쿄 숙소' },
+    { id: 'hotel-hankyu-respire-osaka', type: 'hotel', highlightReason: '연휴 중 오사카 숙박을 미리 결제해 둘 우메다 호텔' },
+  ],
+  'japan-department-store-new-year-hatsuuri-2027': [
+    { id: 'hotel-gracery-shinjuku', type: 'hotel', highlightReason: '이세탄 신주쿠까지 걸어갈 수 있는 신주쿠 호텔' },
+    { id: 'hotel-hankyu-respire-osaka', type: 'hotel', highlightReason: '한큐·다이마루 우메다까지 가까운 우메다 호텔' },
+  ],
+  'tokaido-shinkansen-nozomi-all-reserved-year-end-2026': [
+    { id: 'shinkansen-tokyo-shin-osaka', type: 'ticket', highlightReason: '도쿄역 출발 신오사카역 도착 신칸센 날짜별 승차권' },
+    { id: 'apa-hotel-shin-osaka-ekimae', type: 'hotel', highlightReason: 'JR 신오사카역 동쪽 출구 도보 약 2분 호텔' },
+  ],
   // 벳푸 온천 생리 중 입욕: 객실 온천 료칸 + 이동
   'beppu-onsen-menstruation-policy': [
     { id: 'kannawaen-beppu', type: 'hotel', highlightReason: '전 객실에 노천탕·실내탕, 대욕장 없이 온천을 쓰는 벳푸 칸나와 료칸' },

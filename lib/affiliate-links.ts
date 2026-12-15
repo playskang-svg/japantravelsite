@@ -361,6 +361,16 @@ export const affiliateLinks: Record<string, AffiliateLink> = {
     label: '클룩 실시간 가격 조회',
     unverified: true,
   },
+  'apa-hotel-shin-osaka-ekimae': {
+    provider: '아고다',
+    url: 'https://3ha.in/r/1085059',
+    label: '아고다 실시간 가격 조회',
+  },
+  'shinkansen-tokyo-shin-osaka': {
+    provider: '클룩',
+    url: 'https://3ha.in/r/1085051',
+    label: '클룩 실시간 가격 조회',
+  },
   'kannawaen-beppu': {
     provider: '아고다',
     url: 'https://3ha.in/r/1085065',
