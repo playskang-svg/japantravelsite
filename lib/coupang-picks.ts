@@ -65,6 +65,44 @@ export const COUPANG_PICKS: Record<string, CoupangPickConfig> = {
     afterSection: 0,
     picks: [
       { key: 'pouch', lead: "여권·결제 카드·영수증을 한 파우치에 모아 두면 면세 카운터에서 명의를 확인받을 때 찾기 쉽습니다." },
+      { key: 'carrier', lead: "면세로 산 물건까지 담으면 귀국 짐이 늘 수 있어요. 용량을 늘릴 수 있는 캐리어를 비교해 보세요." },
+    ],
+  },
+  'beppu-onsen-menstruation-policy': {
+    afterSection: 1,
+    picks: [
+      { key: 'toiletry', lead: "객실 온천이나 가족탕을 쓸 때 필요한 세면용품·생리용품을 따로 담아 두면 짐에서 꺼내기 편합니다." },
+    ],
+  },
+  'japan-coin-locker-finder-apps': {
+    afterSection: 2,
+    picks: [
+      { key: 'pouch', lead: "큰 짐은 락커에 넣고 여권·지갑·충전기만 파우치에 따로 챙기면 하루 동선이 가벼워집니다." },
+      { key: 'powerbank', lead: "빈자리 앱과 지도를 계속 켜 두는 날에는 배터리가 빨리 줄 수 있어 보조배터리를 비교해 보세요." },
+    ],
+  },
+  'japan-bus-coin-change-machine': {
+    afterSection: 2,
+    picks: [
+      { key: 'pouch', lead: "동전과 교통카드를 작은 파우치에 따로 두면 버스에서 내릴 때 허둥대지 않고 꺼낼 수 있습니다." },
+    ],
+  },
+  'japan-liquid-jelly-carry-on': {
+    afterSection: 0,
+    picks: [
+      { key: 'toiletry', lead: "기내 반입이 애매한 세면용품·젤리류는 위탁 수하물용 파우치에 따로 모아 두면 공항에서 다시 싸지 않아도 됩니다." },
+    ],
+  },
+  'japan-passport-validity': {
+    afterSection: 1,
+    picks: [
+      { key: 'pouch', lead: "여권과 항공권·숙소 예약 확인서를 한 파우치에 모아 두면 공항과 입국 심사에서 바로 꺼낼 수 있습니다." },
+    ],
+  },
+  'kakaopay-paypay-japan-usage': {
+    afterSection: 0,
+    picks: [
+      { key: 'powerbank', lead: "결제·지도·번역을 휴대폰 하나로 하면 배터리가 빨리 닳을 수 있어요. 결제 직전에 꺼지지 않게 보조배터리를 비교해 보세요." },
     ],
   },
   'japan-golf-trip-cost-checklist': {

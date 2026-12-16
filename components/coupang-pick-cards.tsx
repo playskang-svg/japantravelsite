@@ -19,7 +19,7 @@ export function CoupangPickCards({ picks }: Props) {
             <h3>{item.name}</h3>
             <p className="coupang-pick-price">참고가 {new Intl.NumberFormat('ko-KR').format(item.price)}원 · {COUPANG_CHECKED_AT} 확인</p>
             <p className="coupang-pick-lead">{lead}</p>
-            <a href={item.href} target="_blank" rel="sponsored nofollow noopener">
+            <a href={item.href} target="_blank" rel="sponsored nofollow noopener" data-provider="coupang" data-item={item.key} data-placement="inline_card">
               쿠팡에서 가격·배송 확인 <ArrowRight size={15} aria-hidden="true" />
             </a>
           </article>
