@@ -3,15 +3,15 @@
   "label": "일본여행",
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "scannedAt": "2026-12-16T10:01:31.468Z",
+  "scannedAt": "2026-12-17T02:19:29.001Z",
   "pagesCrawled": 200,
   "sitemapUrls": 299,
   "externalChecked": 350,
   "summary": {
     "medium": 18,
-    "low": 28
+    "low": 27
   },
-  "occurrences": 46,
+  "occurrences": 45,
   "findings": [
     {
       "severity": "medium",
@@ -274,6 +274,15 @@
       "severity": "low",
       "kind": "external-unreachable",
       "page": "https://japan.noluga.com/guide/japan-esim-3n4d-data",
+      "href": "https://support.apple.com/ko-kr/118227",
+      "status": 429,
+      "error": null,
+      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/japan-esim-3n4d-data",
       "href": "https://support.apple.com/ko-kr/118669",
       "status": 429,
       "error": null,
@@ -309,15 +318,6 @@
     {
       "severity": "low",
       "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/japan-esim-hotspot-tethering",
-      "href": "https://support.apple.com/ko-kr/111785",
-      "status": 429,
-      "error": null,
-      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
       "page": "https://japan.noluga.com/guide/japan-liquid-jelly-carry-on",
       "href": "https://www.molit.go.kr/USR/policyData/m_34681/dtl.jsp?id=273",
       "status": 0,
@@ -332,15 +332,6 @@
       "status": 0,
       "error": "The operation was aborted due to timeout",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/japan-sim-tray-eject-alternative",
-      "href": "https://support.apple.com/en-us/109357",
-      "status": 429,
-      "error": null,
-      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
       "severity": "low",
@@ -363,11 +354,11 @@
     {
       "severity": "low",
       "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/japan-esim-call-text-receive-forwarding",
-      "href": "https://product.kt.com/wDic/productDetail.do?ItemCode=410",
-      "status": 0,
-      "error": "fetch failed",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
+      "page": "https://japan.noluga.com/guide/tokyo-banana-shelf-life",
+      "href": "https://www.paqtomog.com/shop/c/cbanana",
+      "status": 503,
+      "error": null,
+      "note": "503 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
       "severity": "low",
