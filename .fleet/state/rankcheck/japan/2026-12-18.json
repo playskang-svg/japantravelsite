@@ -1,52 +1,52 @@
 {
   "site": "japan",
   "domain": "japan.noluga.com",
-  "checkedAt": "2026-12-11T09:15:39.962Z",
+  "checkedAt": "2026-12-18T22:01:43.034Z",
   "engine": "naver",
   "results": [
     {
       "keyword": "후쿠오카 3인 호텔",
-      "hit": false
+      "error": "HTTP 403"
     },
     {
       "keyword": "후쿠오카 다다미 호텔",
-      "hit": false
+      "error": "HTTP 403"
     },
     {
       "keyword": "후쿠오카 가족 숙소 추천",
-      "hit": false
+      "error": "HTTP 403"
     },
     {
       "keyword": "오사카 가족 호텔 추천",
-      "hit": false
+      "error": "HTTP 403"
     },
     {
       "keyword": "유후인 가족탕 료칸",
-      "hit": false
+      "error": "HTTP 403"
     },
     {
       "keyword": "후쿠오카 혼자 숙소",
-      "hit": false
+      "error": "HTTP 403"
     },
     {
       "keyword": "오사카 다다미 호텔",
-      "hit": false
+      "error": "HTTP 403"
     },
     {
       "keyword": "후쿠오카 시내 온천 호텔",
-      "hit": false
+      "error": "HTTP 403"
     },
     {
       "keyword": "후쿠오카 온천 료칸",
-      "hit": false
+      "error": "HTTP 403"
     },
     {
       "keyword": "오사카 난바 온천 호텔",
-      "hit": false
+      "error": "HTTP 403"
     },
     {
       "keyword": "오사카 료칸 추천",
-      "hit": false
+      "error": "HTTP 403"
     }
   ]
 }
