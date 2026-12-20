@@ -3,73 +3,82 @@
   "label": "일본여행",
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "scannedAt": "2026-10-03T01:11:46.739Z",
+  "scannedAt": "2026-12-20T00:24:32.786Z",
   "pagesCrawled": 200,
-  "sitemapUrls": 268,
-  "externalChecked": 321,
+  "sitemapUrls": 299,
+  "externalChecked": 350,
   "summary": {
-    "medium": 13,
-    "low": 30
+    "medium": 18,
+    "low": 26
   },
-  "occurrences": 43,
+  "occurrences": 44,
   "findings": [
     {
       "severity": "medium",
       "kind": "http-to-https",
-      "page": "https://japan.noluga.com/guide/yokohama-cosmoworld-ferris-wheel-fee",
-      "href": "http://cosmoworld.jp/ticket/",
-      "text": "요코하마 코스모월드 공식 - 이용요금 안내 확인일 2026-09-16",
+      "page": "https://japan.noluga.com/hotels",
+      "href": "http://www.kannawaen.jp/en",
+      "text": "공식 위치·교통 안내",
+      "nav": false,
+      "note": "http 링크. https로 올려야 한다"
+    },
+    {
+      "severity": "medium",
+      "kind": "http-to-https",
+      "page": "https://japan.noluga.com/city/fukuoka",
+      "href": "http://www.kannawaen.jp/en",
+      "text": "공식 위치·교통 안내",
       "nav": false,
       "note": "http 링크. https로 올려야 한다"
     },
     {
       "severity": "medium",
       "kind": "dead-external-link",
-      "page": "https://japan.noluga.com/city/osaka",
+      "page": "https://japan.noluga.com/hotels",
       "href": "https://www.hotelmonterey.co.jp/kr/grasmere_osaka/access",
       "status": 404,
-      "refs": 18,
+      "refs": 2,
       "text": "공식 위치·교통 안내",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
     {
       "severity": "medium",
       "kind": "dead-external-link",
-      "page": "https://japan.noluga.com/city/fukuoka",
+      "page": "https://japan.noluga.com/hotels",
       "href": "https://www.hotelmonterey.co.jp/kr/fukuoka/access",
       "status": 404,
-      "refs": 5,
+      "refs": 2,
       "text": "공식 위치·교통 안내",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
     {
       "severity": "medium",
       "kind": "dead-external-link",
-      "page": "https://japan.noluga.com/city/nagoya",
+      "page": "https://japan.noluga.com/hotels",
       "href": "https://www.hotespa.net/hotels/nagoyasakae",
       "status": 404,
-      "refs": 1,
+      "refs": 2,
       "text": "공식 위치·교통 안내",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
     {
       "severity": "medium",
       "kind": "dead-external-link",
-      "page": "https://japan.noluga.com/city/okinawa",
-      "href": "https://www.tokyuhotels.co.jp/ko/naha-r/access/index.html",
-      "status": 404,
-      "refs": 1,
-      "text": "공식 위치·교통 안내",
-      "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
-    },
-    {
-      "severity": "medium",
-      "kind": "dead-external-link",
-      "page": "https://japan.noluga.com/city/hiroshima",
+      "page": "https://japan.noluga.com/hotels",
       "href": "https://washingtonhotel.co.jp/hiroshima/access",
       "status": 404,
-      "refs": 1,
+      "refs": 2,
       "text": "공식 위치·교통 안내",
+      "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
+    },
+    {
+      "severity": "medium",
+      "kind": "dead-external-link",
+      "page": "https://japan.noluga.com/guide/sapporo-station-odori-susukino-hotel",
+      "href": "https://www.city.sapporo.jp/st/korean/documents/rosenzu_ko.pdf",
+      "status": 404,
+      "refs": 1,
+      "text": "삿포로시 공식 지하철 노선도 확인일 2026-09-02",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
     {
@@ -80,6 +89,36 @@
       "status": 404,
       "refs": 1,
       "text": "오바나자와시 관광 안내 확인일 2026-09-15",
+      "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
+    },
+    {
+      "severity": "medium",
+      "kind": "dead-external-link",
+      "page": "https://japan.noluga.com/guide/kansai-transit-pass-now",
+      "href": "https://www.westjr.co.jp/travel-information/kr/tickets-passes/jrwest-rail-pass/kansai",
+      "status": 404,
+      "refs": 1,
+      "text": "JR西日本(JR서일본) 공식 — 간사이 패스 확인일 2026-09-15",
+      "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
+    },
+    {
+      "severity": "medium",
+      "kind": "dead-external-link",
+      "page": "https://japan.noluga.com/guide/japan-dcc-block-krw-payment",
+      "href": "https://eiec.kdi.re.kr/policy/materialView.do?num=215018",
+      "status": 400,
+      "refs": 1,
+      "text": "KDI 경제교육정보센터 — 카드 해외원화결제(DCC)에 대한 소비자 안내가 강화됩니다(금융감독원, 2021-06-17) 확인일 2026-09-1",
+      "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
+    },
+    {
+      "severity": "medium",
+      "kind": "dead-external-link",
+      "page": "https://japan.noluga.com/guide/pasmo-card-refund-deposit",
+      "href": "https://www.pasmo.co.jp/procedure/repayment",
+      "status": 404,
+      "refs": 1,
+      "text": "PASMO 공식 - 환불 안내 확인일 2026-09-15",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
     {
@@ -143,9 +182,14 @@
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
     {
-      "severity": "low",
-      "kind": "no-canonical",
-      "page": "https://japan.noluga.com"
+      "severity": "medium",
+      "kind": "dead-external-link",
+      "page": "https://japan.noluga.com/guide/shin-hakodate-hokuto-to-hakodate-station",
+      "href": "https://www.hakobura.jp/news/448",
+      "status": 404,
+      "refs": 1,
+      "text": "하코다테시 관광정보(하코부라) - 하코다테라이너 안내 확인일 2026-09-16",
+      "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
     },
     {
       "severity": "low",
@@ -220,78 +264,6 @@
     {
       "severity": "low",
       "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/deals",
-      "href": "https://kr.hotels.com/Hotel-Search?destination=Hotel+Hankyu+RESPIRE+OSAKA",
-      "status": 0,
-      "error": "The operation was aborted due to timeout",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/deals",
-      "href": "https://kr.hotels.com/Hotel-Search?destination=Hotel+Gracery+Shinjuku",
-      "status": 0,
-      "error": "The operation was aborted due to timeout",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/city/tokyo",
-      "href": "https://kr.hotels.com/Hotel-Search?destination=Shibuya+Excel+Hotel+Tokyu",
-      "status": 0,
-      "error": "The operation was aborted due to timeout",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/city/osaka",
-      "href": "https://kr.hotels.com/Hotel-Search?destination=Hotel+Monterey+Grasmere+Osaka",
-      "status": 0,
-      "error": "The operation was aborted due to timeout",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/city/osaka",
-      "href": "https://kr.hotels.com/Hotel-Search?destination=The+Park+Front+Hotel+at+Universal+Studios+Japan",
-      "status": 0,
-      "error": "The operation was aborted due to timeout",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/city/fukuoka",
-      "href": "https://kr.hotels.com/Hotel-Search?destination=JR+Kyushu+Hotel+Blossom+Hakata+Chuo",
-      "status": 0,
-      "error": "The operation was aborted due to timeout",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/city/fukuoka",
-      "href": "https://kr.hotels.com/Hotel-Search?destination=THE+BLOSSOM+HAKATA+Premier",
-      "status": 0,
-      "error": "The operation was aborted due to timeout",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/city/fukuoka",
-      "href": "https://kr.hotels.com/Hotel-Search?destination=Hotel+Monterey+Fukuoka",
-      "status": 0,
-      "error": "The operation was aborted due to timeout",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
       "page": "https://japan.noluga.com/guide/japan-powerbank-two-carry-on",
       "href": "https://www.molit.go.kr/portal/common/download/DownloadMltm2.jsp?FileName=%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC+%EB%B0%8F+%EC%A0%84%EC%9E%90%EB%8B%B4%EB%B0%B0+%EA%B8%B0%EB%82%B4%EB%B0%98%EC%9E%85%EC%A0%88%EC%B0%A8+%EA%B4%80%EB%A6%AC%EA%B0%95%ED%99%94+%EB%B0%A9%EC%95%88+%EC%9D%B4%ED%96%89+%EC%A7%80%EC%B9%A8%EC%84%9C%283%ED%8C%90%29.pdf&FilePath=portal%2FDextUpload%2F202503%2F20250326_163451_226.pdf",
       "status": 0,
@@ -301,11 +273,38 @@
     {
       "severity": "low",
       "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/takamatsu-station-kawaramachi-port-hotel",
+      "href": "https://www.art-takamatsu.com/themes/main/about/pdf/takamatsu-map_ko.pdf",
+      "status": 503,
+      "error": null,
+      "note": "503 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/takamatsu-station-kawaramachi-port-hotel",
+      "href": "https://www.art-takamatsu.com/themes/main/about/pdf/takamatsu_guide_book.pdf",
+      "status": 503,
+      "error": null,
+      "note": "503 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
       "page": "https://japan.noluga.com/guide/japan-pregnant-flight-checklist",
       "href": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/expectant-mothers",
       "status": 0,
       "error": "The operation was aborted due to timeout",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/galaxy-japan-esim-support",
+      "href": "https://www.samsungsvc.co.kr/solution/1314583",
+      "status": 502,
+      "error": null,
+      "note": "502 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
       "severity": "low",
@@ -323,6 +322,24 @@
       "href": "https://www.tokyodisneyresort.jp/ticket/index.html",
       "status": 0,
       "error": "The operation was aborted due to timeout",
+      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/osaka-ferry-from-busan",
+      "href": "https://www.busanpa.com/index.bpa?menuCd=DOM_000000401003000000",
+      "status": 0,
+      "error": "fetch failed",
+      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/osaka-ferry-from-busan",
+      "href": "https://www.busanpa.com/index.bpa?menuCd=DOM_000000401008000000",
+      "status": 0,
+      "error": "fetch failed",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
