@@ -3,15 +3,15 @@
   "label": "일본여행",
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "scannedAt": "2026-12-21T00:59:58.637Z",
+  "scannedAt": "2026-12-22T03:10:39.096Z",
   "pagesCrawled": 200,
   "sitemapUrls": 299,
   "externalChecked": 350,
   "summary": {
     "medium": 18,
-    "low": 27
+    "low": 24
   },
-  "occurrences": 45,
+  "occurrences": 42,
   "findings": [
     {
       "severity": "medium",
@@ -273,15 +273,6 @@
     {
       "severity": "low",
       "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/japan-esim-3n4d-data",
-      "href": "https://support.apple.com/ko-kr/118227",
-      "status": 429,
-      "error": null,
-      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
       "page": "https://japan.noluga.com/guide/takamatsu-station-kawaramachi-port-hotel",
       "href": "https://www.art-takamatsu.com/themes/main/about/pdf/takamatsu-map_ko.pdf",
       "status": 503,
@@ -296,15 +287,6 @@
       "status": 503,
       "error": null,
       "note": "503 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/japan-esim-not-working-fix",
-      "href": "https://support.apple.com/ko-kr/120000",
-      "status": 429,
-      "error": null,
-      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
       "severity": "low",
@@ -336,20 +318,11 @@
     {
       "severity": "low",
       "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/osaka-ferry-from-busan",
-      "href": "https://www.busanpa.com/index.bpa?menuCd=DOM_000000401003000000",
-      "status": 0,
-      "error": "fetch failed",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/osaka-ferry-from-busan",
-      "href": "https://www.busanpa.com/index.bpa?menuCd=DOM_000000401008000000",
-      "status": 0,
-      "error": "fetch failed",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
+      "page": "https://japan.noluga.com/guide/japan-sim-tray-eject-alternative",
+      "href": "https://support.apple.com/en-us/109357",
+      "status": 429,
+      "error": null,
+      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
       "severity": "low",
