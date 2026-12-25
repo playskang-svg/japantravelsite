@@ -3,13 +3,13 @@
   "label": "일본여행",
   "domain": "japan.noluga.com",
   "repo": "playskang-svg/japantravelsite",
-  "scannedAt": "2026-12-23T01:57:35.349Z",
+  "scannedAt": "2026-12-25T01:54:01.811Z",
   "pagesCrawled": 200,
   "sitemapUrls": 299,
   "externalChecked": 350,
   "summary": {
-    "medium": 18,
-    "low": 26
+    "medium": 17,
+    "low": 27
   },
   "occurrences": 44,
   "findings": [
@@ -174,16 +174,6 @@
     {
       "severity": "medium",
       "kind": "dead-external-link",
-      "page": "https://japan.noluga.com/guide/teamlab-planets-tokyo-ticket-price",
-      "href": "https://teamlabplanets.dmm.com/en",
-      "status": 404,
-      "refs": 1,
-      "text": "teamLab Planets TOKYO 공식 티켓스토어 확인일 2026-09-16",
-      "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
-    },
-    {
-      "severity": "medium",
-      "kind": "dead-external-link",
       "page": "https://japan.noluga.com/guide/shin-hakodate-hokuto-to-hakodate-station",
       "href": "https://www.hakobura.jp/news/448",
       "status": 404,
@@ -274,7 +264,7 @@
       "severity": "low",
       "kind": "external-unreachable",
       "page": "https://japan.noluga.com/guide/japan-esim-3n4d-data",
-      "href": "https://support.apple.com/ko-kr/118669",
+      "href": "https://support.apple.com/ko-kr/118227",
       "status": 429,
       "error": null,
       "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
@@ -300,11 +290,38 @@
     {
       "severity": "low",
       "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/japan-esim-not-working-fix",
+      "href": "https://support.apple.com/ko-kr/120000",
+      "status": 429,
+      "error": null,
+      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
       "page": "https://japan.noluga.com/guide/japan-pregnant-flight-checklist",
       "href": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/expectant-mothers",
       "status": 0,
       "error": "The operation was aborted due to timeout",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/japan-esim-hotspot-tethering",
+      "href": "https://support.apple.com/ko-kr/111785",
+      "status": 429,
+      "error": null,
+      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
+    },
+    {
+      "severity": "low",
+      "kind": "external-unreachable",
+      "page": "https://japan.noluga.com/guide/galaxy-japan-esim-support",
+      "href": "https://www.samsungsvc.co.kr/solution/1314583",
+      "status": 502,
+      "error": null,
+      "note": "502 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
       "severity": "low",
@@ -323,15 +340,6 @@
       "status": 0,
       "error": "The operation was aborted due to timeout",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/japan-sim-tray-eject-alternative",
-      "href": "https://support.apple.com/en-us/109357",
-      "status": 429,
-      "error": null,
-      "note": "429 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
       "severity": "low",
@@ -356,15 +364,6 @@
       "kind": "external-unreachable",
       "page": "https://japan.noluga.com/guide/uniqlo-japan-korea-price-compare",
       "href": "https://www.uniqlo.com/kr/ko/products/E461001-000/00",
-      "status": 0,
-      "error": "The operation was aborted due to timeout",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://japan.noluga.com/guide/goryokaku-tower-admission-fee",
-      "href": "https://www.goryokaku-tower.co.jp/price",
       "status": 0,
       "error": "The operation was aborted due to timeout",
       "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
